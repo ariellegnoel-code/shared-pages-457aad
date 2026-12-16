@@ -112,23 +112,27 @@ body.prog .topline{opacity:1}
 /* the curve: Meadowhawk's performance curve as a sample, built of fine lines as in the Figma.
    A turquoise fill rises inside it with each answer. No marker, no axis words:
    nothing here stands for the person until their device is paired. */
-.curvebox{position:relative}
-.curvebox svg{display:block;width:100%;height:auto;overflow:visible}
+/* Arielle, 2026-12-16: on every screen the curve fills the open space, and a vertical line marks its peak
+   in place of the level line. The rising fill shows progress. */
+.curvebox{position:relative;flex:1 1 0}
+.curvebox svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .curvebox .ghost{fill:none;stroke:var(--ghost);stroke-width:2.4}
 .curvebox .area{opacity:.46}
 .curvebox .bars{fill:none;stroke-width:2.6}
-.curvebox .surf{fill:var(--fill-top)}
+.curvebox .surf{display:none}
+.curvebox .peak{fill:none;stroke:var(--fill-top);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .curvebox .s-top{stop-color:var(--fill-top)}
 .curvebox .s-bot{stop-color:var(--fill-bot)}
-.tag{position:absolute;left:0;top:0;font-size:12px;color:var(--text3)}
+.tag{position:absolute;left:0;top:6px;z-index:1;font-size:12px;color:var(--text3)}
 
 /* welcome */
 #welcome{padding-left:28px;padding-right:28px}
 #welcome h1{margin:28px 0 0;font-size:34px}
 #welcome .sub{margin:12px 0 0;font-size:16px;line-height:1.35;color:var(--text2);text-align:center}
-#welcome .spacer{flex:1 0 14px}
-#welcome .curvebox{margin:0 -6px}
-.already{margin:8px 0 0;font-size:13px;color:var(--accent);text-align:center}
+#welcome .spacer{flex:0 0 12px}
+#welcome .curvebox{margin:0 -18px;min-height:96px}
+#welcome .curvebox .tag{left:18px}
+.already{margin:10px 0 0;font-size:15px;color:var(--accent);text-align:center}
 #welcome .value{margin:14px 0 16px;text-align:center}
 #welcome .pace{text-align:center;margin-top:11px;font-size:13px;color:var(--text3)}
 .rev{display:block;margin:4px auto 0;font-size:13px;color:var(--text3);padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
@@ -139,8 +143,10 @@ body.prog .topline{opacity:1}
 .backbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-6px}
 .backbtn svg{width:12px;height:21px}
 #skip{font-size:15px;color:var(--text2);padding:10px 6px}
-#flow .curvebox{margin:2px 26px 0}
-#stage{position:relative;flex:1 1 0;min-height:0}
+#flow .curvebox{margin:2px 8px 0;min-height:64px}
+#flow .curvebox .tag{left:18px}
+/* the stage is as tall as the question on screen needs (set in fitStage); the curve gets the rest */
+#stage{position:relative;flex:0 0 auto;height:70%;min-height:0;transition:height .46s var(--ease)}
 .q{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px 22px 0;opacity:0;pointer-events:none;
   transform:translateX(46px);transition:transform .46s var(--ease), opacity .3s ease}
 .q > *{flex-shrink:0}
@@ -167,7 +173,8 @@ body.prog .topline{opacity:1}
 /* the read */
 #reward{padding-left:26px;padding-right:26px}
 #reward .mark.wings{display:block;height:17px;width:auto;margin:13px auto 0}
-#reward .curvebox{margin:12px 0 0}
+#reward .curvebox{margin:12px -8px 0;min-height:90px}
+#reward .curvebox .tag{left:8px}
 #reward .check{margin-top:16px}
 #reward .done{margin:12px 0 0;font-size:40px}
 #reward .start{margin:6px 0 0;font-size:16px;color:var(--accent);text-align:center}
@@ -177,15 +184,15 @@ body.prog .topline{opacity:1}
 #read li.in{opacity:1;transform:none}
 #read li.keep{color:var(--text2);font-size:15px;font-weight:400}
 #reward .unlock{margin:10px 2px 0;font-size:12.5px;line-height:1.35;color:var(--text3);text-align:center}
-#reward .spacer{flex:1 0 16px}
+#reward .spacer{flex:0 0 16px}
 #reward .next{text-align:center;margin-top:11px;font-size:13px;color:var(--text3)}
 
 /* pairing, after the Figma: the full curve sits low, the button over its base */
 #pair,#search,#paired,#agility{padding-left:26px;padding-right:26px}
 #pair h1{margin:0;font-size:36px}
 #pair .spacer{flex:1 0 20px}
-#pair .spacer.low{flex:1.25 0 16px}
-#pair .curvebox{margin:0 -26px}
+#pair .spacer.low{flex:.5 0 14px}
+#pair .curvebox{margin:0 -26px;flex:4 1 0;min-height:120px}
 #pair .curvebox .tag{left:26px}
 #later{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:14px;color:var(--text);padding:6px 16px;
   border-radius:999px;background:var(--bg)}
@@ -250,11 +257,11 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 @media (max-height:720px){
   .mark.lockup{width:132px;margin-top:6px}
   #welcome h1{font-size:29px;margin-top:16px} #welcome .sub{font-size:15px;margin-top:8px}
-  #welcome .curvebox svg{height:64px} #welcome .value{margin:9px 0 12px}
-  #flow .curvebox svg{height:54px}
+  #welcome .curvebox{min-height:72px} #welcome .value{margin:9px 0 12px}
+  #flow .curvebox{min-height:54px}
   .q{padding-top:8px} .q h2{font-size:27px;margin-top:6px} .q .hint{margin-top:5px}
   .opts{gap:7px} .opt{min-height:45px;font-size:18px} .opts.two .opt{min-height:47px;font-size:15.5px}
-  #reward .curvebox{margin-top:8px} #reward .curvebox svg{height:54px}
+  #reward .curvebox{margin-top:8px;min-height:54px}
   #reward .check{width:38px;height:38px;margin-top:10px} #reward .done{font-size:33px;margin-top:8px}
   #read{margin-top:12px} #read li{font-size:16.5px;margin-bottom:8px}
   #pair h1,#paired h1,#agility h1{font-size:31px}
@@ -262,7 +269,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   .cta{height:50px}
 }
 @media (max-height:580px){
-  #flow .curvebox svg{height:38px} #welcome .curvebox svg{height:46px} #reward .curvebox svg{height:40px}
+  #flow .curvebox{min-height:38px} #welcome .curvebox{min-height:52px} #reward .curvebox{min-height:40px} #pair .curvebox{min-height:90px}
   .q h2{font-size:24px} .opt{min-height:42px} .opts.two .opt{min-height:43px}
   .pad-bot{padding-bottom:max(14px, env(safe-area-inset-bottom))}
 }
@@ -285,9 +292,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="spacer"></div>
     <div class="curvebox">
       <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" aria-hidden="true"></svg>
+      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
-    <div class="already">You're already in.</div>
+    <div class="already">Let's unlock your curve</div>
     <p class="value">The better I know you, the better I can coach you.</p>
     <button class="cta" id="begin">Begin</button>
     <div class="pace">You set the pace.</div>
@@ -303,7 +310,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     </div>
     <div class="curvebox">
       <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" aria-hidden="true"></svg>
+      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
     <div id="stage"></div>
   </section>
@@ -313,7 +320,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <img class="mark wings" alt="" data-copy="wings">
     <div class="curvebox">
       <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" aria-hidden="true"></svg>
+      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
     <svg class="check" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 23.6l6.2 6.2L32.4 16.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="done caps">Level 1 complete</div>
@@ -334,7 +341,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="spacer low"></div>
     <div class="curvebox">
       <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" aria-hidden="true"></svg>
+      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
       <button id="later">Later</button>
     </div>
     <button class="cta" id="find">Find device</button>
@@ -468,7 +475,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       + '<clipPath id="b'+n+'"><path d="'+area+'"/></clipPath></defs>'
       + '<path class="ghost" d="'+lines+'"/>'
       + '<g clip-path="url(#c'+n+')"><path class="area" d="'+area+'" fill="url(#g'+n+')"/><path class="bars" d="'+lines+'" stroke="url(#g'+n+')"/></g>'
-      + '<g clip-path="url(#b'+n+')"><rect class="surf" x="0" y="'+BASE+'" width="340" height="1.3"/></g>';
+      + '<g clip-path="url(#b'+n+')"><rect class="surf" x="0" y="'+BASE+'" width="340" height="1.3"/></g>'
+      + '<path class="peak" d="M170 '+BASE+'V'+(TOP-8)+'"/>';
     return {lvl:$(".lvl", svg), surf:$(".surf", svg)};
   });
   var cur = 0, raf = 0;
@@ -556,7 +564,18 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       el.classList.toggle("on", k === n);
       el.classList.toggle("gone", k < n);
     });
-    setProgress(progressFor(n));
+    setProgress(progressFor(n)); fitStage();
+  }
+  /* the stage takes the height the question on screen needs, and no more than the screen has
+     after the smallest curve; the curve above it grows into everything left over */
+  function fitStage(){
+    var flow = $("#flow"), stage = $("#stage"), q = $(".q.on", stage) || $(".q", stage);
+    if (!q) return;
+    var scroll = $(".scroll", q), opts = $(".opts", q), box = $(".curvebox", flow), cs = getComputedStyle(scroll);
+    var need = q.offsetHeight - scroll.offsetHeight + opts.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    var floor = parseFloat(getComputedStyle(box).minHeight) || 0;
+    var free = flow.clientHeight - parseFloat(getComputedStyle(flow).paddingTop) - $(".nav", flow).offsetHeight - floor - 2;
+    stage.style.height = Math.max(120, Math.min(need, free)) + "px";
   }
   function next(){ if (i < QS.length-1){ i++; showQ(i); } else finish(); }
 
@@ -634,7 +653,6 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function reset(){
     ans = {}; i = 0; taps = 0; busy = false;
     theme();
-    $(".already").style.visibility = opt.start === "filled" ? "" : "hidden";
     buildQuestions(); show("welcome"); cur = 0; setProgress(progressFor(0));
   }
   $("#begin").addEventListener("click", function(){ t0 = performance.now(); taps = 0; i = 0; busy = false; show("flow"); showQ(0); });
@@ -680,7 +698,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     if (window.innerWidth >= 520 && window.innerHeight >= 620){ var s = Math.min(1, (window.innerHeight-36)/868); p.style.transform = "scale("+s+")"; }
     else p.style.transform = "";
   }
-  window.addEventListener("resize", fit); fit();
+  window.addEventListener("resize", function(){ fit(); fitStage(); }); fit(); fitStage();
 
   /* a link can open one version directly: ?bg=light&picks=1&value=1&start=empty   (picks: 3, any or 1)
      and ?clean=1 hides every reviewer control, for a test with someone outside the team */
