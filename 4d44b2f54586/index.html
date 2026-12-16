@@ -16,6 +16,7 @@
 :root{
   color-scheme:dark;
   --bg:#000;
+  --bg-rgb:0,0,0;
   --text:#fff;
   --text2:rgba(235,235,245,.66);
   --text3:rgba(235,235,245,.42);
@@ -40,6 +41,7 @@
 :root.light{
   color-scheme:light;
   --bg:#F4F6F6;
+  --bg-rgb:244,246,246;
   --text:#0A1516;
   --text2:rgba(10,21,22,.68);
   --text3:rgba(10,21,22,.48);
@@ -68,6 +70,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #room{height:100%;display:flex;align-items:center;justify-content:center}
 #phone{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg)}
 .bar{display:none}
+/* the ambient background (Arielle, 2026-12-16): soft pools of red, orange, yellow, green, blue, indigo and violet
+   that circle slowly behind every screen, so each part of the screen drifts through the whole spectrum.
+   It is painted on a tiny canvas and stretched, which is what makes it soft and keeps it light on a phone.
+   The veil over it keeps the type and the curve the brightest things on screen. */
+#aura{position:absolute;left:-14%;top:-9%;width:128%;height:118%;z-index:0;pointer-events:none;opacity:.7}
+.veil{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(130% 80% at 50% 46%, rgba(var(--bg-rgb),.62) 0%, rgba(var(--bg-rgb),.40) 58%, rgba(var(--bg-rgb),.16) 100%)}
+.light #aura{opacity:.55}
+.light .veil{background:radial-gradient(130% 80% at 50% 46%, rgba(var(--bg-rgb),.60) 0%, rgba(var(--bg-rgb),.36) 58%, rgba(var(--bg-rgb),.12) 100%)}
 .topline{position:absolute;left:18px;right:18px;top:max(9px, env(safe-area-inset-top));height:3px;border-radius:2px;background:var(--track);
   z-index:20;opacity:0;transition:opacity .3s}
 .topline b{display:block;height:100%;width:0;border-radius:2px;background:var(--accent);transition:width .62s var(--ease)}
@@ -99,7 +110,7 @@ body.prog .topline{opacity:1}
 .caps{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.02;text-align:center}
 .level{display:inline-block;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;line-height:1;
   padding:8px 12px 5px;border:1px solid var(--pill);border-radius:999px;color:var(--accent)}
-.cta{display:block;width:100%;height:54px;border-radius:10px;border:1.3px solid var(--btn);background:var(--bg);color:var(--accent);
+.cta{display:block;width:100%;height:54px;border-radius:10px;border:1.3px solid var(--btn);background:rgba(var(--bg-rgb),.5);color:var(--accent);
   font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.24em;text-transform:uppercase;padding:4px 0 0 .24em;
   transition:transform .18s var(--ease), opacity .2s}
 .cta:active{transform:scale(.975)}
@@ -281,6 +292,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 </head>
 <body>
 <div id="room"><div id="phone">
+  <canvas id="aura" width="54" height="117" aria-hidden="true"></canvas><div class="veil"></div>
   <div class="bar"><span>9:41</span><i></i><span>Mockup</span></div>
   <div class="topline"><b></b></div>
 
@@ -479,6 +491,36 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       + '<path class="peak" d="M170 '+BASE+'V'+(TOP-8)+'"/>';
     return {lvl:$(".lvl", svg), surf:$(".surf", svg)};
   });
+  /* the ambient background: seven pools, one for each color of the spectrum, on a slow ring.
+     One turn of the ring takes about two minutes; each pool also wanders and breathes a little. */
+  (function(){
+    var cv = $("#aura"); if (!cv || !cv.getContext) return;
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    var hues = [[255,59,48],[255,149,0],[255,214,10],[48,209,88],[10,132,255],[94,92,230],[191,90,242]];
+    function paint(t){
+      g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = "lighter";
+      for (var k = 0; k < 7; k++){
+        var a = t*0.052 + k*Math.PI*2/7;
+        var x = W*(.5 + .40*Math.cos(a) + .07*Math.sin(t*.11 + k*1.9));
+        var y = H*(.5 + .40*Math.sin(a) + .06*Math.cos(t*.09 + k*2.3));
+        var r = W*(.74 + .10*Math.sin(t*.13 + k));
+        var c = hues[k], gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, "rgba("+c[0]+","+c[1]+","+c[2]+",.60)");
+        gr.addColorStop(.55, "rgba("+c[0]+","+c[1]+","+c[2]+",.20)");
+        gr.addColorStop(1, "rgba("+c[0]+","+c[1]+","+c[2]+",0)");
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      }
+    }
+    var t0a = Math.random()*120, last = 0;
+    paint(t0a);
+    if (reduce) return;
+    function tick(now){
+      if (now - last > 40) { last = now; paint(t0a + now/1000); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
   var cur = 0, raf = 0;
   function drawCurve(p){
     var y = BASE - (BASE-TOP)*p;
