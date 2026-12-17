@@ -1172,8 +1172,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function ask(text){ if (!text) return; $("#starters").style.display = "none"; bub("me", text); coachReply(); }
   function greetCoach(){
     if (!coachStarted){ coachStarted = true; var nm = (window.__mhBasics && window.__mhBasics().name) || "";
-      bub("ai", "Hi, I'm Nova, your mental fitness coach.");
-      setTimeout(function(){ bub("ai", "What's on your mind today?"); }, reduce ? 0 : 900); }
+      nm = String(nm).trim();
+      bub("ai", (nm ? "Hi, " + nm + "." : "Hi.") + " I'm Nova, your mental fitness coach.");
+      var dl = drainLine(ans.drains || []);
+      setTimeout(function(){ bub("ai", "What's on your mind today?" + (dl ? " You told me " + dl.charAt(0).toLowerCase() + dl.slice(1) + " Are you feeling like this right now? Let's talk about it." : "")); }, reduce ? 0 : 900); }
   }
   var showBase = show;
   show = function(id){ showBase(id); if (id === "levels") greetCoach(); };
