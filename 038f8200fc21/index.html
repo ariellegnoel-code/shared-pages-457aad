@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-next>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -320,7 +320,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   .rings i{animation:none;opacity:.6}
 }
 
-/* ---- the next screens (test copy only) ---- */
+/* ---- the next screens (next_screens.py) ---- */
 .lvlabel{margin-top:24px;text-align:center;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.17em;line-height:1;color:var(--accent)}
 #welcome .lvlabel + h1{margin-top:10px}
 #basics{padding-left:26px;padding-right:26px;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -372,7 +372,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <button class="rev" data-open="versions" data-pin="picks-per-question">For reviewers: try another version</button>
   </section>
 
-  <!-- THE BASICS: everything in Cris's Figma questionnaire, plus first name and city, on one screen, shown first (test copy only) -->
+  <!-- THE BASICS: everything in Cris's Figma questionnaire, plus first name and city, on one screen, shown first (next_screens.py) -->
   <section class="view pad-top pad-bot" id="basics">
     <img class="mark lockup" alt="Meadowhawk" data-copy="lockup">
     <h2 class="caps">The basics, one screen</h2>
@@ -932,7 +932,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     if (at === "search") clearTimeout(searching);
   }
   try { var at = qs && qs.get("at"); if (at) sample(at); } catch(e){}
-  /* ---- the next screens (test copy only): the basics screen comes first, then the five questions ---- */
+  /* ---- the next screens (next_screens.py): the basics screen comes first, then the five questions ---- */
   var tb = 0, basics = {}, basicsNote = "";
   function basicsDone(skipped){
     var secs = Math.max(1, Math.round((performance.now()-tb)/1000)), n = 0;
