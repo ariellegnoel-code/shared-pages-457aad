@@ -389,12 +389,27 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 @keyframes mhfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){#askcoach{animation:none}}
 
-#reward .curvebox.full .wbox{animation:mhglow 1.6s ease-out 1}
 .curvebox.logo{container-type:size}
 .curvebox.logo .wbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88cqw,300cqh);height:min(27.8cqw,94.7cqh)}
 .curvebox.logo .wm{position:absolute;inset:0;-webkit-mask:var(--wings) center/100% 100% no-repeat;mask:var(--wings) center/100% 100% no-repeat}
-.curvebox.logo .wg{background:var(--ghost)}
-.curvebox.logo .wf{background:linear-gradient(var(--fill-top),var(--fill-bot));clip-path:inset(100% 0 0 0)}
+.curvebox.logo .wg{background:repeating-linear-gradient(90deg,var(--ghost) 0 2px,transparent 2px 5px)}
+.curvebox.logo .wf{background:repeating-linear-gradient(90deg,var(--fill-top) 0 2px,rgba(0,0,0,0) 2px 5px),linear-gradient(color-mix(in srgb,var(--fill-top) 38%,transparent),color-mix(in srgb,var(--fill-bot) 38%,transparent));clip-path:inset(100% 0 0 0)}
+#flow .curvebox.logo{min-height:150px}
+#flow .curvebox.logo .wbox{top:58px;transform:translateX(-50%);width:250px;height:79px}
+@media (max-height:720px){ #flow .curvebox.logo{min-height:96px} #flow .curvebox.logo .wbox{top:30px;width:190px;height:60px} }
+@media (max-height:580px){ #flow .curvebox.logo{min-height:52px} #flow .curvebox.logo .wbox{top:2px;width:140px;height:44px} }
+#reward .curvebox.full .wbox{animation:mhlight 2.2s ease-out 1 both}
+@keyframes mhlight{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0)) brightness(1);transform:translate(-50%,-50%) scale(1)}
+  22%{filter:drop-shadow(0 0 26px var(--accent)) drop-shadow(0 0 8px var(--accent)) brightness(1.6);transform:translate(-50%,-50%) scale(1.05)}
+  44%{filter:drop-shadow(0 0 12px var(--accent)) brightness(1.2);transform:translate(-50%,-50%) scale(1)}
+  60%{filter:drop-shadow(0 0 20px var(--accent)) brightness(1.4)}
+  100%{filter:drop-shadow(0 0 10px var(--accent)) brightness(1.15);transform:translate(-50%,-50%) scale(1)}}
+#reward .curvebox.logo{margin-bottom:22px;min-height:66px}
+.haptic{position:absolute;left:50%;bottom:-24px;margin-left:-92px;width:184px;justify-content:center;white-space:nowrap;display:flex;align-items:center;gap:5px;font-size:11.5px;letter-spacing:.02em;color:var(--text2);
+  border:1px dashed var(--line, rgba(255,255,255,.28));border-radius:999px;padding:3px 9px;opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s;pointer-events:none}
+.haptic svg{width:13px;height:13px}
+#reward .curvebox.full .haptic{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#reward .curvebox.full .wbox{animation:none;filter:drop-shadow(0 0 10px var(--accent))}}
 .curvebox.logo .ws{position:absolute;left:0;right:0;top:100%;height:3px;transform:translateY(-50%);background:var(--accent);opacity:0;transition:opacity .3s}
 #reward .mark.wings{display:none}
 #pair #later{position:static;transform:none;background:none;display:block;margin:4px auto 0;color:var(--text2);font-size:15px;padding:10px 6px}
@@ -644,7 +659,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   var curves = $$(".curvebox").map(function(box, n){
     if (box.classList.contains("logo")){
       box.style.setProperty("--wings", 'url("' + wingsSrc + '")');
-      box.innerHTML = '<div class="wbox"><div class="wm wg"></div><div class="wm wf"></div><div class="wm"><i class="ws"></i></div></div>';
+      box.innerHTML = '<div class="wbox"><div class="wm wg"></div><div class="wm wf"></div><div class="wm"><i class="ws"></i></div></div>'
+        + (box.closest("#reward") ? '<span class="haptic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5" y="2" width="6" height="12" rx="1.5"/><path d="M2.5 5.5v5M13.5 5.5v5"/></svg>Haptic: a short vibration</span>' : '');
       return {logo:true, f:$(".wf", box), s:$(".ws", box)};
     }
     var svg = $("svg", box);
@@ -923,7 +939,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     var keep = document.createElement("li"); keep.className = "keep"; keep.textContent = "I'll keep learning about you as we go.";
     ul.appendChild(keep);
     if (opt.value === "3"){ var v = document.createElement("li"); v.className = "keep"; v.textContent = VALUE; ul.appendChild(v); }
-    show("reward"); var rb = $("#reward .curvebox"); rb.classList.remove("full"); cur = Math.min(cur, progressFor(0)); drawCurve(cur); setTimeout(function(){ setProgress(1, 1800, function(){ rb.classList.add("full"); }); }, 300);
+    show("reward"); var rb = $("#reward .curvebox"); rb.classList.remove("full"); cur = Math.min(cur, progressFor(0)); drawCurve(cur); setTimeout(function(){ setProgress(1, 1800, function(){ rb.classList.add("full"); try { if (navigator.vibrate) navigator.vibrate([35, 70, 60]); } catch(e){} }); }, 300);
     $$("li", ul).forEach(function(li, n){ setTimeout(function(){ li.classList.add("in"); }, reduce ? 0 : 520 + n*380); });
   }
 
