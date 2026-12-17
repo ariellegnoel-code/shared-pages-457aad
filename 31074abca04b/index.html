@@ -277,6 +277,27 @@ body.prog .topline{opacity:1}
 .coachdock .starters{flex:none;margin-top:0}
 .coachdock .starters button{font-size:13.5px;padding:7px 11px}
 .coachdock .askbar{position:static;flex:none;padding:8px 0 12px}
+/* Nova's daily check-in (approved mockup b93118bdcb75, 2026-12-17): typing dots, tap answers, the day's card */
+.coachdock .chat{display:flex;flex-direction:column;gap:7px}
+.coachdock .bub em{font-style:normal;color:var(--accent);font-weight:600}
+.coachdock .when{margin-left:auto;font-family:var(--body);font-weight:500;letter-spacing:0;text-transform:none;font-size:12px;color:var(--text3)}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:18px;border-bottom-left-radius:6px;background:var(--wash);border:1px solid var(--pill)}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--text2);animation:nblink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes nblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.daycard{align-self:stretch;margin-top:2px;padding:11px 12px 10px;border:1px solid var(--accent);border-radius:14px;background:rgba(0,0,0,.35)}
+.daycard b{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+.daycard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px;text-align:left}
+.daycard dt{color:var(--text3)}
+.daycard dd{margin:0;color:var(--text)}
+.nchoices{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.nchoices:empty{display:none}
+.nchoices button{padding:7px 12px;border-radius:999px;border:1px solid var(--pill);font-size:13.5px;color:var(--text)}
+.nchoices button.go{border-color:var(--accent);color:var(--accent)}
+.nchoices.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.nchoices.scale button{padding:8px 0;border-radius:9px;font-family:var(--display);font-weight:700;font-size:16px}
+.nchoices .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11px;color:var(--text3);padding:0 2px}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}}
 .coachdock .askbar input,.coachdock .askbar button{height:42px}
 .coachdock .askbar button{width:42px}
 #levels .rev{flex:none;margin-top:6px}
@@ -629,10 +650,11 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="lv cog"><span class="n">&#9733;</span><span class="t">Cognitive age<small>About day 30</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
     </div>
     <div class="coachdock" id="coachdock" aria-label="Your daily check-in with Nova">
-      <div class="cdh"><span class="dot"></span>Your daily check-in with Nova</div>
+      <div class="cdh"><span class="dot"></span>Your daily check-in with Nova<span class="when" id="nwhen">Morning</span></div>
       <div class="chat" id="chat"></div>
       <div class="starters" id="starters" hidden></div>
-      <form class="askbar" id="askform"><input id="askin" type="text" placeholder="Ask anything" enterkeyhint="send" autocomplete="off"><button type="button" aria-label="Speak"><svg width="16" height="22" viewBox="0 0 16 22"><rect x="4.5" y="1" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M1.5 10.5a6.5 6.5 0 0013 0M8 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+      <div class="nchoices" id="nchoices"></div>
+      <form class="askbar" id="askform"><input id="askin" type="text" placeholder="Or type your answer" enterkeyhint="send" autocomplete="off"><button type="button" aria-label="Speak"><svg width="16" height="22" viewBox="0 0 16 22"><rect x="4.5" y="1" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M1.5 10.5a6.5 6.5 0 0013 0M8 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
     </div>
     <button class="rev" id="seerun">For reviewers: see your run time</button>
   </section>
@@ -1034,7 +1056,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   }
   function reset(){
     ans = {}; i = 0; taps = 0; busy = false;
-    if (typeof coachStarted !== "undefined"){ coachStarted = false; $("#chat").innerHTML = ""; $("#starters").style.display = ""; }
+    if (typeof coachStarted !== "undefined"){ coachStarted = false; novaRun++; novaStep = null; $("#chat").innerHTML = ""; $("#nchoices").innerHTML = ""; $("#starters").style.display = ""; }
     theme();
     buildQuestions(); show("welcome"); cur = 0; setProgress(progressFor(0));
   }
@@ -1170,20 +1192,101 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     setTimeout(function(){ bub("ai", "Once your device has a few days of readings, I can answer that from your own patterns." + hint); }, 600);
   }
   function ask(text){ if (!text) return; $("#starters").style.display = "none"; bub("me", text); coachReply(); }
-  function greetCoach(){
-    if (!coachStarted){ coachStarted = true; var nm = (window.__mhBasics && window.__mhBasics().name) || "";
-      nm = String(nm).trim();
-      bub("ai", (nm ? "Hi, " + nm + "." : "Hi.") + " I'm Nova, your mental fitness coach.");
-      var dl = drainLine(ans.drains || []);
-      setTimeout(function(){ bub("ai", "What's on your mind today?" + (dl ? " You told me " + dl.charAt(0).toLowerCase() + dl.slice(1) + " Are you feeling like this right now? Let's talk about it." : "")); }, reduce ? 0 : 900); }
+  /* Nova's daily check-in: a coach, not a therapist (research in the Meadowhawk superproject, 2026-12-17).
+     Readiness 1 to 10, the drain they named, sleep, the day's big moment, one play, an if-then plan, the evening win. */
+  var novaRun = 0, novaStep = null, nlog = {};
+  function nscroll(){ var c = $("#chat"); c.scrollTo({top: c.scrollHeight, behavior: reduce ? "auto" : "smooth"}); }
+  function nadd(el){ $("#chat").appendChild(el); nscroll(); }
+  function nsay(lines, then){
+    var my = novaRun, k = 0;
+    (function next(){
+      if (my !== novaRun) return;
+      if (k >= lines.length){ if (then) then(); return; }
+      var t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>"; nadd(t);
+      setTimeout(function(){
+        if (my !== novaRun) return;
+        t.remove(); var b = document.createElement("div"); b.className = "bub ai"; b.innerHTML = lines[k++]; nadd(b);
+        setTimeout(next, reduce ? 0 : 350);
+      }, reduce ? 0 : 750);
+    })();
   }
+  function nask(opts, scale, onPick){
+    var box = $("#nchoices"); box.innerHTML = ""; box.className = "nchoices" + (scale ? " scale" : ""); novaStep = onPick;
+    opts.forEach(function(o, k){ var b = document.createElement("button"); b.type = "button"; b.textContent = o;
+      if (!scale && k === 0) b.className = "go"; b.addEventListener("click", function(){ npick(o); }); box.appendChild(b); });
+    if (scale){ var e = document.createElement("div"); e.className = "ends"; e.innerHTML = "<span>Running on empty</span><span>Ready for anything</span>"; box.appendChild(e); }
+    requestAnimationFrame(nscroll);
+  }
+  function npick(v){ if (!novaStep) return; var f = novaStep; novaStep = null; $("#nchoices").innerHTML = ""; bub("me", v); setTimeout(function(){ f(v); }, reduce ? 0 : 300); }
+  function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function nmName(){ return String((window.__mhBasics && window.__mhBasics().name) || "").trim(); }
+  function novaMorning(){
+    novaRun++; nlog = {}; $("#chat").innerHTML = ""; $("#nchoices").innerHTML = ""; novaStep = null; $("#nwhen").textContent = "Morning";
+    var nm = nmName();
+    nsay([(nm ? "Hi, " + esc(nm) + "." : "Hi.") + " I'm Nova, your mental fitness coach.", "How ready do you feel for today?"], function(){
+      nask(["1","2","3","4","5","6","7","8","9","10"], true, function(r){
+        nlog.ready = r; var n = parseInt(r, 10);
+        var ack = isNaN(n) ? "Got it." : n >= 8 ? "Strong start." : n >= 5 ? "Solid. Let's sharpen it." : "Thanks for being straight with me. We'll keep today simple.";
+        var dl = drainLine(ans.drains || []);
+        var dq = dl ? "You told me " + dl.charAt(0).toLowerCase() + dl.slice(0, -1).slice(1) + ". How heavy is that today?" : "How heavy is your load today?";
+        nsay([ack, dq], function(){
+          nask(["Light","Some","Heavy"], false, function(load){
+            nlog.load = load;
+            nsay(["How did you sleep?"], function(){
+              nask(["Great","OK","Rough"], false, function(sleep){
+                nlog.sleep = sleep;
+                var bw = (ans.best || []).filter(function(x){ return BEST[x]; }).map(function(x){ return BEST[x]; });
+                var mq = bw.length ? "You said you need to be at your best " + join(bw) + ". What's the big one today?" : "What's the big moment today you need to be at your best for?";
+                nsay([mq], function(){
+                  nask(["A big meeting","A hard conversation","A big decision","Nothing big today"], false, function(m){ nlog.moment = m; novaPlay(); });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+  function novaPlay(){
+    var m = nlog.moment || "", before = /nothing/i.test(m) ? "your first task" : /^an? /i.test(m) ? "that " + m.replace(/^an? /i, "").toLowerCase() : "that";
+    var word = nlog.load === "Heavy" || nlog.sleep === "Rough" ? "steady" : "sharp"; nlog.word = word;
+    nsay(["Here's your play for today: two minutes of box breathing before " + esc(before) + ". Your word for today is <em>" + word + "</em>."], function(){
+      nask(["Do it now","Remind me before","Pick another"], false, function(c){
+        nlog.play = c === "Pick another" ? "5 minute walk, no phone" : "2 minutes of box breathing";
+        var reply = c === "Do it now" ? "Breathe in for 4, hold for 4, out for 4, hold for 4. Four rounds. I'll count you through it."
+          : c === "Remind me before" ? "Done. I'll nudge you 10 minutes before."
+          : "Try this instead: a 5 minute walk with no phone, then write down the one thing that matters most today.";
+        nsay([reply, "Your plan: when the pressure builds, you'll pause for two minutes before you answer. I'll check in tonight."], novaCard);
+      });
+    });
+  }
+  function novaCard(){
+    var c = document.createElement("div"); c.className = "daycard";
+    c.innerHTML = "<b>Today's check-in</b><dl><dt>Readiness</dt><dd>" + esc(nlog.ready) + " of 10</dd><dt>Load</dt><dd>" + esc(nlog.load) +
+      "</dd><dt>Sleep</dt><dd>" + esc(nlog.sleep) + "</dd><dt>Big moment</dt><dd>" + esc(nlog.moment) + "</dd><dt>Your play</dt><dd>" + nlog.play +
+      "</dd><dt>Word</dt><dd>" + nlog.word + "</dd></dl>";
+    nadd(c);
+    nask(["See tonight's check-in"], false, novaEvening); novaStep = function(){ novaEvening(); };
+  }
+  function novaEvening(){
+    novaRun++; $("#chat").innerHTML = ""; $("#nchoices").innerHTML = ""; novaStep = null; $("#nwhen").textContent = "Evening";
+    var nm = nmName();
+    nsay(["Evening" + (nm ? ", " + esc(nm) : "") + ". What went right today?"], function(){
+      nask(["I stayed calm under pressure","I got the big thing done","I took my two minutes"], false, function(){
+        nsay(["That's a win. Logged.", "Day 1 of your streak. Tomorrow I'll start setting your answers beside your device readings, and that's how we build your rhythm."], function(){
+          nask(["Start tomorrow's check-in"], false, novaMorning); novaStep = function(){ novaMorning(); };
+        });
+      });
+    });
+  }
+  function greetCoach(){ if (!coachStarted){ coachStarted = true; novaMorning(); } }
   var showBase = show;
   show = function(id){ showBase(id); if (id === "levels") greetCoach(); };
   if ($("#levels").classList.contains("on")) greetCoach();
   $("#seerun").addEventListener("click", function(){ show("run"); });
   $("#runback").addEventListener("click", function(){ show("levels"); });
   $$("#starters button").forEach(function(b){ b.addEventListener("click", function(){ ask(b.textContent); }); });
-  $("#askform").addEventListener("submit", function(e){ e.preventDefault(); var v = $("#askin").value.trim(); $("#askin").value = ""; $("#askin").blur(); ask(v); });
+  $("#askform").addEventListener("submit", function(e){ e.preventDefault(); var v = $("#askin").value.trim(); $("#askin").value = ""; $("#askin").blur(); if (!v) return; if (novaStep) npick(v); else ask(v); });
   /* the pairing screen: the real curve starts pending and takes only its first small fill
      (John, 2026-10-23: results within 24 hours at about 12.5 percent confidence, full over the first week) */
   show = (function(orig){ return function(id){ orig(id);
