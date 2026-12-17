@@ -360,11 +360,11 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .perm{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--pill);border-radius:12px;margin-top:9px;text-align:left}
 .perm .t{flex:1;font-size:16.5px;line-height:1.2}
 .perm .t small{display:block;margin-top:3px;font-size:12.5px;color:var(--text2)}
-.sw{flex:none;width:51px;height:31px;border-radius:16px;background:var(--pill);position:relative;transition:background .2s;cursor:pointer;border:0;padding:0}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
-.sw[aria-checked=true]{background:var(--accent)}
-.sw[aria-checked=true]::after{transform:translateX(20px)}
-.sw.fixed{opacity:.55;cursor:default}
+.tog{flex:none;width:51px;height:31px;border-radius:16px;background:var(--pill);position:relative;transition:background .2s;cursor:pointer;border:0;padding:0}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.tog[aria-checked=true]{background:var(--accent)}
+.tog[aria-checked=true]::after{transform:translateX(20px)}
+.tog.fixed{opacity:.55;cursor:default}
 #coach{display:flex;flex-direction:column}
 #coach h2{margin:4px 0 0;font-size:30px;text-align:center}
 .chat{flex:1;display:flex;flex-direction:column;gap:9px;margin-top:16px;padding-bottom:10px}
@@ -377,6 +377,12 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .askbar input{flex:1;min-width:0;height:44px;border-radius:22px;border:1px solid var(--pill);background:rgba(var(--bg-rgb),.6);color:var(--text);padding:0 16px;font-size:16px;font-family:var(--body);outline:0}
 .askbar button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--pill);color:var(--accent);display:flex;align-items:center;justify-content:center;background:transparent}
 #askcoach{margin:6px 0 12px}
+
+/* the phone frame never scrolls, and a closed sheet is fully hidden */
+#phone{overflow:clip}
+.sheet{transition:transform .46s cubic-bezier(.32,.72,0,1), visibility 0s linear .46s}
+.sheet:not(.on){visibility:hidden}
+.sheet.on{visibility:visible;transition:transform .46s cubic-bezier(.32,.72,0,1), visibility 0s}
 @media (max-height:700px){ #basics h2{font-size:26px;margin-top:12px} .rw{min-height:44px;margin-top:5px} #basics .value{display:none} }
 </style>
 </head>
@@ -507,10 +513,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <img class="mark lockup" alt="Meadowhawk" data-copy="lockup">
     <h1 class="caps">Your coach learns more only when you say</h1>
     <p class="sub">Each one opens with its level. Nothing is read until you turn it on, and you can turn it off anytime.</p>
-    <div class="perm"><span class="t">Heart and brain readings<small>From your Meadowhawk device</small></span><button class="sw fixed" role="switch" aria-checked="true" aria-label="Heart and brain readings" disabled></button></div>
-    <div class="perm"><span class="t">Location<small>Level 3 &middot; Your places</small></span><button class="sw" role="switch" aria-checked="false" aria-label="Location"></button></div>
-    <div class="perm"><span class="t">Calendar<small>Level 4 &middot; Your day</small></span><button class="sw" role="switch" aria-checked="false" aria-label="Calendar"></button></div>
-    <div class="perm"><span class="t">Messages and social<small>Later, only if you choose</small></span><button class="sw" role="switch" aria-checked="false" aria-label="Messages and social"></button></div>
+    <div class="perm"><span class="t">Heart and brain readings<small>From your Meadowhawk device</small></span><button class="tog fixed" role="switch" aria-checked="true" aria-label="Heart and brain readings" disabled></button></div>
+    <div class="perm"><span class="t">Location<small>Level 3 &middot; Your places</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Location"></button></div>
+    <div class="perm"><span class="t">Calendar<small>Level 4 &middot; Your day</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Calendar"></button></div>
+    <div class="perm"><span class="t">Messages and social<small>Later, only if you choose</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Messages and social"></button></div>
     <div class="spacer"></div>
     <button class="cta" id="connectgo">Continue</button>
     <button class="quiet" id="connectlater">Not now</button>
@@ -1035,7 +1041,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       .forEach(function(p){ $("#b-"+p[0]).value = p[1]; }); $("#b-sexchips .chip[data-v=Male]").click(); } } catch(e){}
   /* Cris's plan screens: connect, then the coach the user opens */
   $("#agilitygo").addEventListener("click", function(e){ e.stopImmediatePropagation(); show("connect"); }, true);
-  $$("#connect .sw:not(.fixed)").forEach(function(b){ b.addEventListener("click", function(){ b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true"); }); });
+  $$("#connect .tog:not(.fixed)").forEach(function(b){ b.addEventListener("click", function(){ b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true"); }); });
   $("#connectgo").addEventListener("click", function(){ show("levels"); });
   $("#connectlater").addEventListener("click", function(){ show("levels"); });
   var coachStarted = false;
@@ -1054,6 +1060,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   $("#coachback").addEventListener("click", function(){ show("levels"); });
   $$("#starters button").forEach(function(b){ b.addEventListener("click", function(){ ask(b.textContent); }); });
   $("#askform").addEventListener("submit", function(e){ e.preventDefault(); var v = $("#askin").value.trim(); $("#askin").value = ""; $("#askin").blur(); ask(v); });
+  (function(){ var ph = document.getElementById("phone"); if (ph) ph.addEventListener("scroll", function(){ if (ph.scrollTop) ph.scrollTop = 0; }); })();
   window.__mhBasics = function(){ return basics; };
   window.__mh = {answers:function(){ return ans; }, read:readFor, questions:QS, sample:sample,
     set:function(k, v){ opt[k] = v; reset(); }, lines:{world:worldLine, drain:drainLine, want:wantWords, style:styleLine}};
