@@ -629,8 +629,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <button class="lv" data-open="l2"><span class="n">2</span><span class="t">Your rhythm<small>After week 1</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
     <div class="lv cog"><span class="n">&#9733;</span><span class="t">Cognitive age<small>Day 30</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
     </div>
-    <div class="coachdock" id="coachdock" aria-label="Your coach">
-      <div class="cdh"><span class="dot"></span>Your coach</div>
+    <div class="coachdock" id="coachdock" aria-label="Your daily check-in with Avi">
+      <div class="cdh"><span class="dot"></span>Your daily check-in with Avi</div>
       <div class="chat" id="chat"></div>
       <div class="starters" id="starters" hidden></div>
       <form class="askbar" id="askform"><input id="askin" type="text" placeholder="Ask anything" enterkeyhint="send" autocomplete="off"><button type="button" aria-label="Speak"><svg width="16" height="22" viewBox="0 0 16 22"><rect x="4.5" y="1" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M1.5 10.5a6.5 6.5 0 0013 0M8 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
@@ -649,7 +649,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       <p id="runtime">Your run: 0 seconds</p>
       <p class="ver" id="runver"></p>
     </div>
-    <p class="runnote">The coach is open on the last screen from day one. Later, a vibration from the device can prompt them to come and ask.</p>
+    <p class="runnote">Avi is open on the last screen from day one. Later, a vibration from the device can prompt them to come and ask.</p>
     <div class="spacer"></div>
     <button class="cta" id="again">Run it again</button>
     <button class="quiet" data-open="versions">Try another version</button>
@@ -1163,7 +1163,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function ask(text){ if (!text) return; $("#starters").style.display = "none"; bub("me", text); coachReply(); }
   function greetCoach(){
     if (!coachStarted){ coachStarted = true; var nm = (window.__mhBasics && window.__mhBasics().name) || "";
-      bub("ai", "Hi, I'm Nova, your mental fitness coach.");
+      bub("ai", "Hi, I'm Avi, your mental fitness coach.");
       setTimeout(function(){ bub("ai", "What's on your mind today?"); }, reduce ? 0 : 900); }
   }
   var showBase = show;
