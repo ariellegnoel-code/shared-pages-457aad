@@ -886,7 +886,6 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function show(id){
     $$(".view").forEach(function(v){ v.classList.toggle("on", v.id === id); });
     document.body.classList.toggle("prog", !!PROG[id]);
-    if (id === "welcome") $(".topline b").style.width = "0";
     clearTimeout(searching);
     if (id === "search") searching = setTimeout(function(){ show("paired"); }, reduce ? 500 : 2800);
   }
