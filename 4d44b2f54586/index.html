@@ -70,15 +70,46 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #room{height:100%;display:flex;align-items:center;justify-content:center}
 #phone{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg)}
 .bar{display:none}
-/* the ambient background (Arielle, 2026-12-16): soft pools of red, orange, yellow, green, blue, indigo and violet
-   that circle slowly behind every screen, so each part of the screen drifts through the whole spectrum.
-   It is painted on a tiny canvas and stretched, which is what makes it soft and keeps it light on a phone.
-   The veil over it keeps the type and the curve the brightest things on screen. */
+/* the ambient background, first link (Arielle, 2026-12-16, later the same day): "a turquoise and golden gradient
+   thats more subtle and wavy looking versus all the colors", then: "turquoise on the bottom left and then the gold
+   at the top, but very minimalistic and not all over the place because I want the focus to be on the words and
+   the questions." Two quiet glows with slowly rolling edges, and black everywhere else. It is painted on a tiny
+   canvas and stretched, which keeps it soft and light on a phone. The veil over it keeps the type and the curve
+   the brightest things on screen. The drifting color copy (data-ambient="spectrum") keeps the earlier ring of
+   seven colors here, which it shows only on its Light switch. */
 #aura{position:absolute;left:-14%;top:-9%;width:128%;height:118%;z-index:0;pointer-events:none;opacity:.7}
 .veil{position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(130% 80% at 50% 46%, rgba(var(--bg-rgb),.62) 0%, rgba(var(--bg-rgb),.40) 58%, rgba(var(--bg-rgb),.16) 100%)}
 .light #aura{opacity:.55}
 .light .veil{background:radial-gradient(130% 80% at 50% 46%, rgba(var(--bg-rgb),.60) 0%, rgba(var(--bg-rgb),.36) 58%, rgba(var(--bg-rgb),.12) 100%)}
+/* the wallpaper (Marcus, 2026-12-16), switched on by data-ambient="spectrum" on the html tag: a black ground and
+   pools of the spectrum that float and change color slowly. It is a landscape sheet that fills the whole window,
+   behind the phone. The dragonfly wing lines came off the shared link the same day ("Remove the Dragonfly. You can
+   keep the gradient effect."). They stay here as an option, drawn only when the html tag also carries
+   data-wing-lines: a drawing used as a mask (--wings, written in by the build from wings.py) whose lines carry a
+   brighter copy of the same drifting color. */
+:root{--wings:none}
+#wall{display:none}
+html[data-ambient="spectrum"] body{background:#000}
+html[data-ambient="spectrum"] #room{position:relative;z-index:1}
+html[data-ambient="spectrum"] #wall{display:block;position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;overflow:hidden;background:#000;pointer-events:none}
+#wall canvas{position:absolute;left:-5%;top:-5%;width:110%;height:110%}
+#sky{opacity:.5}
+#veinbox{display:none}
+@supports ((-webkit-mask-image:none) or (mask-image:none)){
+  html[data-wing-lines] #veinbox{display:block;position:absolute;left:0;top:0;right:0;bottom:0;opacity:.5;
+    -webkit-mask-image:var(--wings);mask-image:var(--wings);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:50% 50%;mask-position:50% 50%;-webkit-mask-size:cover;mask-size:cover}
+  /* a phone held upright sees one pair of wings, larger, in place of a thin strip of the middle */
+  @media (max-aspect-ratio:1/1){
+    html[data-wing-lines] #veinbox{opacity:.34;-webkit-mask-size:auto 118%;mask-size:auto 118%;-webkit-mask-position:17% 50%;mask-position:17% 50%}
+  }
+}
+/* on black the screens are see-through, so the wallpaper is their background; on light they stay as they were */
+html[data-ambient="spectrum"]:not(.light) #phone{background:transparent}
+html[data-ambient="spectrum"]:not(.light) #aura{display:none}
+html[data-ambient="spectrum"]:not(.light) .veil{background:radial-gradient(120% 74% at 50% 46%, rgba(0,0,0,.56) 0%, rgba(0,0,0,.38) 60%, rgba(0,0,0,.16) 100%)}
+html[data-ambient="spectrum"]:not(.light) #later{background:rgba(0,0,0,.72)}
 .topline{position:absolute;left:18px;right:18px;top:max(9px, env(safe-area-inset-top));height:3px;border-radius:2px;background:var(--track);
   z-index:20;opacity:0;transition:opacity .3s}
 .topline b{display:block;height:100%;width:0;border-radius:2px;background:var(--accent);transition:width .62s var(--ease)}
@@ -291,6 +322,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 </style>
 </head>
 <body>
+<div id="wall" aria-hidden="true"><canvas id="sky" width="96" height="54"></canvas><div id="veinbox"><canvas id="veins" width="96" height="54"></canvas></div></div>
 <div id="room"><div id="phone">
   <canvas id="aura" width="54" height="117" aria-hidden="true"></canvas><div class="veil"></div>
   <div class="bar"><span>9:41</span><i></i><span>Mockup</span></div>
@@ -491,13 +523,44 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       + '<path class="peak" d="M170 '+BASE+'V'+(TOP-8)+'"/>';
     return {lvl:$(".lvl", svg), surf:$(".surf", svg)};
   });
-  /* the ambient background: seven pools, one for each color of the spectrum, on a slow ring.
-     One turn of the ring takes about two minutes; each pool also wanders and breathes a little. */
+  /* the ambient background. First link: a turquoise glow in the bottom left and a gold glow along the top.
+     Drifting color copy: the earlier ring of seven colors. */
   (function(){
     var cv = $("#aura"); if (!cv || !cv.getContext) return;
     var g = cv.getContext("2d"), W = cv.width, H = cv.height;
     var hues = [[255,59,48],[255,149,0],[255,214,10],[48,209,88],[10,132,255],[94,92,230],[191,90,242]];
-    function paint(t){
+    /* two quiet glows and nothing else: turquoise rising from the bottom left corner, gold lying along the top.
+       Each has a soft edge that rolls slowly, like a low wave. The middle of the screen stays black. */
+    function waves(t){
+      g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = "lighter";
+      /* the canvas is larger than the screen (see #aura), so M is how much of it hangs off each edge */
+      var MX = .109, MY = .076;
+      for (var x = 0; x < W; x++){
+        var u = Math.min(1, Math.max(0, (x/W - MX)/(1 - 2*MX))), gr, m;
+        /* gold, along the top: a shallow band, a little deeper toward the right */
+        var d = H*(MY + .17 + .05*u + .030*Math.sin(u*6.283*1.1 + t*.16) + .012*Math.sin(u*6.283*2.6 - t*.11));
+        var ga = .62*(.60 + .40*u); m = H*MY/d;
+        gr = g.createLinearGradient(0, 0, 0, d);
+        gr.addColorStop(0, "rgba(255,190,64,"+ga.toFixed(3)+")");
+        gr.addColorStop(m, "rgba(255,190,64,"+ga.toFixed(3)+")");
+        gr.addColorStop(m + (1 - m)*.45, "rgba(255,190,64,"+(ga*.36).toFixed(3)+")");
+        gr.addColorStop(1, "rgba(255,190,64,0)");
+        g.fillStyle = gr; g.fillRect(x, 0, 1, d);
+        /* turquoise, from the bottom left: tallest in the corner, gone by about two thirds of the way across */
+        var f = Math.max(0, 1 - u/.72); f = f*f*(3 - 2*f);
+        if (f <= 0) continue;
+        var h = H*(MY + f*(.30 + .034*Math.sin(u*6.283*1.3 - t*.14) + .014*Math.sin(u*6.283*2.9 + t*.09)));
+        var ta = .58*f; m = H*MY/h;
+        gr = g.createLinearGradient(0, H, 0, H - h);
+        gr.addColorStop(0, "rgba(0,222,228,"+ta.toFixed(3)+")");
+        gr.addColorStop(m, "rgba(0,222,228,"+ta.toFixed(3)+")");
+        gr.addColorStop(m + (1 - m)*.45, "rgba(0,222,228,"+(ta*.36).toFixed(3)+")");
+        gr.addColorStop(1, "rgba(0,222,228,0)");
+        g.fillStyle = gr; g.fillRect(x, H - h, 1, h);
+      }
+    }
+    function ring(t){
       g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H);
       g.globalCompositeOperation = "lighter";
       for (var k = 0; k < 7; k++){
@@ -512,11 +575,56 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
         g.fillStyle = gr; g.fillRect(0, 0, W, H);
       }
     }
+    var paint = document.documentElement.getAttribute("data-ambient") === "spectrum" ? ring : waves;
     var t0a = Math.random()*120, last = 0;
     paint(t0a);
+    window.__aura = {paint:function(t){ paint(t); }, start:t0a};
     if (reduce) return;
     function tick(now){
-      if (now - last > 40) { last = now; paint(t0a + now/1000); }
+      if (now - last > 40 && cv.offsetWidth) { last = now; paint(t0a + now/1000); }   /* not while the wallpaper hides it */
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  /* the wallpaper: seven pools on black. Each floats on its own slow path and turns through red, orange, yellow,
+     green, blue, indigo and violet, one color about every 40 seconds, so no part of the sheet keeps a color.
+     Painted small and stretched, which is what makes it soft. The wing lines, when they are switched on, get
+     the same picture, brighter. */
+  (function(){
+    if (document.documentElement.getAttribute("data-ambient") !== "spectrum") return;
+    var sky = $("#sky"), vn = $("#veins"); if (!sky || !sky.getContext) return;
+    var g = sky.getContext("2d"), v = vn.getContext("2d"), W = sky.width, H = sky.height;
+    var lines = document.documentElement.hasAttribute("data-wing-lines");
+    var hues = [[255,45,40],[255,140,0],[255,214,10],[40,205,90],[10,132,255],[88,86,235],[180,80,245]];
+    function color(u){
+      var k = Math.floor(u), f = u - k, a = hues[((k%7)+7)%7], b = hues[(((k+1)%7)+7)%7];
+      f = f*f*(3-2*f);
+      return [Math.round(a[0]+(b[0]-a[0])*f), Math.round(a[1]+(b[1]-a[1])*f), Math.round(a[2]+(b[2]-a[2])*f)];
+    }
+    function paint(t){
+      g.globalCompositeOperation = "source-over"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = "lighter";
+      for (var k = 0; k < 7; k++){
+        var x = W*(.5 + .47*Math.sin(t*(.021 + .004*k) + k*2.4) + .05*Math.sin(t*.083 + k));
+        var y = H*(.5 + .44*Math.cos(t*(.027 - .003*k) + k*1.7) + .06*Math.cos(t*.071 + k*2.1));
+        var r = H*(.58 + .09*Math.sin(t*.06 + k*1.3));
+        var c = color(k + t/40), gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, "rgba("+c[0]+","+c[1]+","+c[2]+",.58)");
+        gr.addColorStop(.5, "rgba("+c[0]+","+c[1]+","+c[2]+",.17)");
+        gr.addColorStop(1, "rgba("+c[0]+","+c[1]+","+c[2]+",0)");
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      }
+      /* the wing lines: a faint pale ground so they never quite vanish, then the color twice over */
+      if (!lines) return;
+      v.globalCompositeOperation = "source-over"; v.fillStyle = "rgb(30,40,42)"; v.fillRect(0, 0, W, H);
+      v.globalCompositeOperation = "lighter"; v.drawImage(sky, 0, 0); v.drawImage(sky, 0, 0);
+    }
+    var t0w = Math.random()*600, lastw = 0;
+    paint(t0w);
+    window.__wall = {paint:function(t){ paint(t); }, start:t0w};
+    if (reduce) return;
+    function tick(now){
+      if (now - lastw > 50 && !document.hidden) { lastw = now; paint(t0w + now/1000); }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
