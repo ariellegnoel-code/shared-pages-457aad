@@ -18,8 +18,8 @@
   --bg:#000;
   --bg-rgb:0,0,0;
   --text:#fff;
-  --text2:rgba(235,235,245,.66);
-  --text3:rgba(235,235,245,.42);
+  --text2:rgba(235,235,245,.80);
+  --text3:rgba(235,235,245,.62);
   --accent:#00F0F4;
   --on-accent:#001314;
   --pill:rgba(235,235,245,.24);
@@ -43,8 +43,8 @@
   --bg:#F4F6F6;
   --bg-rgb:244,246,246;
   --text:#0A1516;
-  --text2:rgba(10,21,22,.68);
-  --text3:rgba(10,21,22,.48);
+  --text2:rgba(10,21,22,.80);
+  --text3:rgba(10,21,22,.64);
   --accent:#007C82;
   --on-accent:#fff;
   --pill:rgba(10,21,22,.24);
@@ -503,10 +503,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="curvebox logo" aria-hidden="true"></div>
     <div class="map" aria-label="Your three levels">
       <div class="st now"><span class="n">1</span><b>Get started</b><small>Today</small></div>
-      <div class="st"><span class="n">2</span><b>Your rhythm</b><small>After week 1</small></div>
-      <div class="st"><span class="n">&#9733;</span><b>Cognitive age</b><small>Day 30</small></div>
+      <div class="st"><span class="n">2</span><b>Your rhythm</b><small>About week 1</small></div>
+      <div class="st"><span class="n">&#9733;</span><b>Cognitive age</b><small>About day 30</small></div>
     </div>
-    <div class="already">Only Level 1 takes your time. The rest unlock as you wear it.</div>
+    <div class="already">Only Level 1 takes your time. The rest unlock once your readings are ready.</div>
     <p class="value">The better I know you, the better I can train your mental fitness.</p>
     <button class="cta" id="begin">Begin</button>
     <div class="pace">You set the pace.</div>
@@ -559,7 +559,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="spacer"></div>
     <button class="cta" id="go">Continue</button>
     <button class="quiet" id="edit">Edit my answers</button>
-    <div class="next">Level 2 unlocks after your first week.</div>
+    
   </section>
 
   <!-- PAIR -->
@@ -611,7 +611,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <img class="mark lockup" alt="Meadowhawk" data-copy="lockup">
     <h1 class="caps">Your coach learns more only when you say</h1>
     <p class="sub">Each one opens with its level. Nothing is read until you turn it on, and you can turn it off anytime.</p>
-    <div class="perm"><span class="t">Heart and brain readings<small>From your Meadowhawk device</small></span><button class="tog fixed" role="switch" aria-checked="true" aria-label="Heart and brain readings" disabled></button></div>
+    <div class="perm"><span class="t">Heart and brain readings<small>From your Meadowhawk device. Turn on to start your curve</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Heart and brain readings"></button></div>
     <div class="perm"><span class="t">Location<small>Opens with Level 2</small></span><button class="tog later" role="switch" aria-checked="false" aria-label="Location, not yet available" disabled></button></div>
     <div class="perm"><span class="t">Calendar<small>Opens after Level 2</small></span><button class="tog later" role="switch" aria-checked="false" aria-label="Calendar, not yet available" disabled></button></div>
     <div class="perm"><span class="t">Messages and social<small>Later, only if you choose</small></span><button class="tog later" role="switch" aria-checked="false" aria-label="Messages and social, not yet available" disabled></button></div>
@@ -627,8 +627,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="lvrow">
     <button class="lv done"><span class="n">1</span><span class="t">Get started<small>Done today</small></span>
       <svg class="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l3 3 5.8-6.6" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="lv" data-open="l2"><span class="n">2</span><span class="t">Your rhythm<small>After week 1</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-    <div class="lv cog"><span class="n">&#9733;</span><span class="t">Cognitive age<small>Day 30</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+    <button class="lv" data-open="l2"><span class="n">2</span><span class="t">Your rhythm<small>About week 1</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="lv cog"><span class="n">&#9733;</span><span class="t">Cognitive age<small>About day 30</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
     </div>
     <div class="coachdock" id="coachdock" aria-label="Your daily check-in with Nova">
       <div class="cdh"><span class="dot"></span>Your daily check-in with Nova</div>
