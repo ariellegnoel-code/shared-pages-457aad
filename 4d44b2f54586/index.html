@@ -192,6 +192,7 @@ body.prog .topline{opacity:1}
   transform:translateX(46px);transition:transform .46s var(--ease), opacity .3s ease}
 .q > *{flex-shrink:0}
 .q.on{opacity:1;pointer-events:auto;transform:none}
+.view:not(.on) .q.on,.view:not(.on) .q.on *{pointer-events:none}
 .q.gone{transform:translateX(-46px)}
 .q .meta{font-size:12.5px;color:var(--text3);text-align:center}
 .q h2{margin:9px 4px 0;font-size:31px}
@@ -959,13 +960,15 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function fmtB(d){ var o=d.slice(0,2); if (d.length>2) o+=" / "+d.slice(2,4); if (d.length>4) o+=" / "+d.slice(4); return o; }
   function backKey(el, fmt){ el.addEventListener("keydown", function(e){ if (e.key==="Backspace"){ var d=digits(el); if (d.length){ e.preventDefault(); el.value=fmt(d.slice(0,-1)); } } }); }
   $("#b-name").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("#b-city").focus(); } });
-  $("#b-city").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); e.target.blur(); } });
+  $("#b-city").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("#b-bday").focus(); } });
+  [["#b-bday","#b-height"],["#b-height","#b-weight"]].forEach(function(p){ $(p[0]).addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $(p[1]).focus(); } }); });
+  $("#b-weight").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); e.target.blur(); $("#basicsgo").click(); } });
   $$("#b-sexchips .chip").forEach(function(c){ c.addEventListener("click", function(){
     $$("#b-sexchips .chip").forEach(function(o){ o.classList.toggle("on", o===c); });
     $("#b-sex").value = c.dataset.v; var a=document.activeElement; if (a && a.blur && a!==document.body) a.blur(); }); });
   $("#b-bday").addEventListener("input", function(e){ var d=digits(e.target).slice(0,8); e.target.value=fmtB(d); if (d.length===8) $("#b-height").focus(); });
   backKey($("#b-bday"), fmtB);
-  $("#b-height").addEventListener("input", function(e){ var d=digits(e.target).slice(0,3); e.target.value=fmtH(d);
+  $("#b-height").addEventListener("input", function(e){ var d=digits(e.target).slice(0,3); if (d.length===3 && +d.slice(1)>11) d=d.slice(0,2); e.target.value=fmtH(d);
     if (d.length===3 || (d.length===2 && d[1]!=="1")) $("#b-weight").focus(); });
   backKey($("#b-height"), fmtH);
   $("#b-weight").addEventListener("input", function(e){ var d=digits(e.target).slice(0,3); e.target.value = d ? d+" lb" : ""; if (d.length===3) e.target.blur(); });
