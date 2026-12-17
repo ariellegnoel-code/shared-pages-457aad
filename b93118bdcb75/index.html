@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Nova Daily Check-In</title>
+<meta name="description" content="Tap through Nova's new daily check-in: a mental fitness coach, not a therapist. A mockup for approval.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:image" content="https://ariellegnoel-code.github.io/shared-pages-457aad/b93118bdcb75/preview.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ariellegnoel-code.github.io/shared-pages-457aad/b93118bdcb75/">
+<meta property="og:title" content="Nova Daily Check-In mockup">
+<meta property="og:description" content="Tap through Nova's new daily check-in: a mental fitness coach, not a therapist.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;
+  --text:#fff;
+  --text2:rgba(235,235,245,.80);
+  --text3:rgba(235,235,245,.62);
+  --accent:#00F0F4;
+  --on-accent:#001314;
+  --pill:rgba(235,235,245,.24);
+  --wash:rgba(0,240,244,.10);
+  --display:"DIN Condensed","Avenir Next Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;overscroll-behavior:none;
+  background:#000 radial-gradient(90% 70% at 15% 20%, rgba(120,40,30,.28), transparent 60%),
+             radial-gradient(80% 60% at 90% 85%, rgba(30,90,40,.22), transparent 60%),
+             radial-gradient(70% 60% at 85% 10%, rgba(20,60,110,.22), transparent 60%) fixed}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+#room{height:100%;display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;
+  padding:max(14px, env(safe-area-inset-top)) 16px 0}
+@media (min-width:600px) and (min-height:760px){
+  #phone{width:390px;height:844px;border-radius:54px;border:12px solid #1b1b1d;box-shadow:0 0 0 2px #333, 0 30px 80px rgba(0,0,0,.6);
+    padding:16px 18px 0;background:rgba(0,0,0,.55)}
+  .status{display:flex}
+}
+.status{display:none;justify-content:space-between;align-items:center;padding:4px 14px 0;font-size:15px;font-weight:600;flex:none}
+.status span:last-child{font-size:12px;font-weight:500;color:var(--text2)}
+
+h1{margin:14px 0 12px;text-align:center;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:22px;letter-spacing:.03em;line-height:1;flex:none}
+.lvrow{flex:none;display:flex;gap:8px}
+.lv{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:8px 4px 7px;text-align:center;border:1px solid var(--pill);border-radius:10px}
+.lv .n{font-family:var(--display);font-weight:700;font-size:16px;line-height:1;color:var(--text3)}
+.lv .t{font-size:12.5px;font-weight:600;line-height:1.2;margin-top:4px;color:var(--text3)}
+.lv .t small{display:block;font-size:11px;font-weight:400;margin-top:1px}
+.lv.done{border-color:var(--accent);background:var(--wash)}
+.lv.done .n{color:var(--accent)}
+.lv.done .t{color:var(--text)}
+.lv.done .t small{color:var(--text2)}
+.lv.cog{border-style:dashed}
+.lv svg{position:absolute;top:7px;right:7px;width:12px;height:12px}
+.lv .lock{width:10px;opacity:.5;color:var(--text3)}
+.lv .ck{color:var(--accent)}
+
+.coachdock{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:10px;padding:12px 12px 0;border:1px solid var(--accent);border-radius:16px;background:var(--wash)}
+.cdh{flex:none;display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--accent)}
+.cdh .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--wash)}
+.cdh .when{margin-left:auto;font-family:var(--body);font-weight:500;letter-spacing:0;text-transform:none;font-size:12px;color:var(--text3)}
+.chat{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:8px;padding-bottom:6px;display:flex;flex-direction:column;gap:7px;scrollbar-width:none}
+.chat::-webkit-scrollbar{display:none}
+.chat > :first-child{margin-top:auto}
+.bub{max-width:86%;padding:9px 12px;border-radius:18px;font-size:15px;line-height:1.38;animation:in .25s ease-out}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:6px}
+.bub.ai{align-self:flex-start;background:rgba(0,40,42,.55);border:1px solid var(--pill);border-bottom-left-radius:6px}
+.bub em{font-style:normal;color:var(--accent);font-weight:600}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:18px;border-bottom-left-radius:6px;background:rgba(0,40,42,.55);border:1px solid var(--pill)}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--text2);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{align-self:stretch;margin-top:2px;padding:11px 12px 10px;border:1px solid var(--accent);border-radius:14px;background:rgba(0,0,0,.35);animation:in .25s ease-out}
+.card b{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px}
+.card dt{color:var(--text3)}
+.card dd{margin:0;color:var(--text)}
+
+.choices{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.choices:empty{display:none}
+.choices button{padding:7px 12px;border-radius:999px;border:1px solid var(--pill);font-size:13.5px;color:var(--text);animation:in .2s ease-out}
+.choices button.go{border-color:var(--accent);color:var(--accent)}
+.choices.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.choices.scale button{padding:8px 0;border-radius:9px;font-family:var(--display);font-weight:700;font-size:16px}
+.choices .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11px;color:var(--text3);padding:0 2px}
+
+.askbar{flex:none;display:flex;gap:8px;align-items:center;padding:8px 0 12px}
+.askbar input{flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid var(--pill);background:rgba(0,0,0,.6);color:var(--text);padding:0 16px;font-size:16px;font-family:var(--body);outline:0}
+.askbar button{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--pill);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.foot{flex:none;display:flex;justify-content:center;gap:18px;padding:6px 0 max(10px, env(safe-area-inset-bottom))}
+.foot button{font-size:13px;color:var(--text3);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.bub,.card,.choices button{animation:none}.typing i{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<div id="room">
+<main id="phone" aria-label="Nova daily check-in mockup">
+  <div class="status"><span>9:41</span><span>Mockup</span></div>
+  <h1>Your Mental Fitness Levels</h1>
+  <div class="lvrow">
+    <div class="lv done"><span class="n">1</span><span class="t">Get started<small>Done today</small></span>
+      <svg class="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l3 3 5.8-6.6" fill="none" stroke="#001314" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="lv"><span class="n">2</span><span class="t">Your rhythm<small>About week 1</small></span>
+      <svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+    <div class="lv cog"><span class="n">&#9733;</span><span class="t">Cognitive age<small>About day 30</small></span>
+      <svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+  </div>
+  <section class="coachdock" aria-label="Your daily check-in with Nova">
+    <div class="cdh"><span class="dot"></span><span id="dockname">Your daily check-in with Nova</span><span class="when" id="when">Morning</span></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="choices" id="choices"></div>
+    <form class="askbar" id="askform"><input id="askin" type="text" placeholder="Or type your answer" enterkeyhint="send" autocomplete="off" aria-label="Type your answer"><button type="button" aria-label="Speak"><svg width="16" height="22" viewBox="0 0 16 22"><rect x="4.5" y="1" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M1.5 10.5a6.5 6.5 0 0013 0M8 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+  </section>
+  <div class="foot"><button id="restart">Start over</button><button id="evening">Jump to evening</button></div>
+</main>
+</div>
+<script>
+(function(){
+  /* Sample person: what they told us in onboarding */
+  var P = {name:"Jordan", drain:"too many demands", drainVerb:"take", best:"meetings and big decisions"};
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var chat = document.getElementById("chat"), box = document.getElementById("choices");
+  var log = {}, step = null, run = 0;
+
+  function scroll(){ chat.scrollTo({top:chat.scrollHeight, behavior: reduce ? "auto" : "smooth"}); }
+  function add(el){ chat.appendChild(el); scroll(); }
+  function say(lines, then){
+    var my = run, i = 0;
+    (function next(){
+      if (my !== run) return;
+      if (i >= lines.length){ if (then) then(); return; }
+      var t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>"; add(t);
+      setTimeout(function(){
+        if (my !== run) return;
+        t.remove(); var b = document.createElement("div"); b.className = "bub ai"; b.innerHTML = lines[i++]; add(b);
+        setTimeout(next, reduce ? 0 : 350);
+      }, reduce ? 0 : 750);
+    })();
+  }
+  function me(text){ var b = document.createElement("div"); b.className = "bub me"; b.textContent = text; add(b); }
+  function ask(opts, scale, onPick){
+    box.innerHTML = ""; box.className = "choices" + (scale ? " scale" : "");
+    step = onPick;
+    opts.forEach(function(o, k){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = o;
+      if (!scale && k === 0) b.className = "go";
+      b.addEventListener("click", function(){ pick(o); }); box.appendChild(b);
+    });
+    if (scale){ var e = document.createElement("div"); e.className = "ends"; e.innerHTML = "<span>Running on empty</span><span>Ready for anything</span>"; box.appendChild(e); }
+    requestAnimationFrame(scroll);
+  }
+  function pick(v){ if (!step) return; var f = step; step = null; box.innerHTML = ""; me(v); setTimeout(function(){ f(v); }, reduce ? 0 : 300); }
+
+  function morning(){
+    run++; log = {}; chat.innerHTML = ""; box.innerHTML = ""; step = null;
+    document.getElementById("when").textContent = "Morning";
+    say(["Hi, " + P.name + ". I'm Nova, your mental fitness coach.", "How ready do you feel for today?"], function(){
+      ask(["1","2","3","4","5","6","7","8","9","10"], true, function(r){
+        log.ready = r; var n = parseInt(r, 10);
+        var ack = isNaN(n) ? "Got it." : n >= 8 ? "Strong start." : n >= 5 ? "Solid. Let's sharpen it." : "Thanks for being straight with me. We'll keep today simple.";
+        say([ack, "You told me " + P.drain + " " + P.drainVerb + " the most out of you. How heavy is that today?"], function(){
+          ask(["Light","Some","Heavy"], false, function(load){
+            log.load = load;
+            say(["How did you sleep?"], function(){
+              ask(["Great","OK","Rough"], false, function(sleep){
+                log.sleep = sleep;
+                say(["You said you need to be at your best in " + P.best + ". What's the big one today?"], function(){
+                  ask(["Board meeting at 2","A hard conversation","A big decision","Nothing big today"], false, function(m){
+                    log.moment = m; play();
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+  function momentWords(){
+    var m = log.moment || "";
+    if (/nothing/i.test(m)) return "your first task";
+    if (/^board meeting/i.test(m)) return "your board meeting";
+    if (/^a /i.test(m)) return "that " + m.slice(2).toLowerCase();
+    return "that";
+  }
+  function play(){
+    var word = log.load === "Heavy" || log.sleep === "Rough" ? "steady" : "sharp";
+    log.word = word;
+    say(["Here's your play for today: two minutes of box breathing before " + momentWords() + ". Your word for today is <em>" + word + "</em>."], function(){
+      ask(["Do it now","Remind me before","Pick another"], false, function(c){
+        log.play = c === "Pick another" ? "5 minute walk, no phone" : "2 minutes of box breathing";
+        var reply = c === "Do it now" ? "Breathe in for 4, hold for 4, out for 4, hold for 4. Four rounds. I'll count you through it."
+          : c === "Remind me before" ? "Done. I'll nudge you 10 minutes before."
+          : "Try this instead: a 5 minute walk with no phone, then write down the one thing that matters most today.";
+        log.when = c === "Remind me before" ? "Reminder set" : c === "Do it now" ? "Done now" : "Chosen";
+        say([reply, "Your plan: when the demands pile up, you'll pause for two minutes before you answer. I'll check in tonight."], summary);
+      });
+    });
+  }
+  function summary(){
+    var c = document.createElement("div"); c.className = "card";
+    c.innerHTML = "<b>Today's check-in</b><dl>" +
+      "<dt>Readiness</dt><dd>" + log.ready + " of 10</dd>" +
+      "<dt>Demands</dt><dd>" + log.load + "</dd>" +
+      "<dt>Sleep</dt><dd>" + log.sleep + "</dd>" +
+      "<dt>Big moment</dt><dd>" + log.moment + "</dd>" +
+      "<dt>Your play</dt><dd>" + log.play + "</dd>" +
+      "<dt>Word</dt><dd>" + log.word + "</dd></dl>";
+    add(c);
+    ask(["See tonight's check-in"], false, evening);
+    step = function(){ evening(); };
+  }
+  function evening(){
+    run++; var my = run; chat.innerHTML = ""; box.innerHTML = ""; step = null;
+    document.getElementById("when").textContent = "Evening";
+    say(["Evening, " + P.name + ". What went right today?"], function(){
+      ask(["I stayed calm in the meeting","I got the big thing done","I took my two minutes"], false, function(w){
+        say(["That's a win. Logged.", "Day 1 of your streak. Tomorrow I'll start setting your answers beside your device readings, and that's how we build your rhythm."], function(){
+          ask(["Start over"], false, morning); step = function(){ morning(); };
+        });
+      });
+    });
+  }
+
+  document.getElementById("askform").addEventListener("submit", function(e){
+    e.preventDefault(); var i = document.getElementById("askin"), v = i.value.trim(); i.value = ""; i.blur(); if (v) pick(v);
+  });
+  document.getElementById("restart").addEventListener("click", morning);
+  document.getElementById("evening").addEventListener("click", evening);
+  morning();
+})();
+</script>
+</body>
+</html>
