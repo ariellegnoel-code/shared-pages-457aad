@@ -387,7 +387,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .sheet:not(.on){visibility:hidden}
 .sheet.on{visibility:visible;transition:transform .46s cubic-bezier(.32,.72,0,1), visibility 0s}
 
-#reward .curvebox.full svg{animation:mhglow 1.6s ease-out 1}
+#reward .curvebox.full svg,#pair .curvebox.full svg{animation:mhglow 1.6s ease-out 1}
+#pair #later{position:static;transform:none;background:none;display:block;margin:4px auto 0;color:var(--text2);font-size:15px;padding:10px 6px}
+#pair .cta{margin-top:10px}
 @keyframes mhglow{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}35%{filter:drop-shadow(0 0 16px var(--accent))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
 @media (max-height:700px){ #basics h2{font-size:26px;margin-top:12px} .rw{min-height:44px;margin-top:5px} #basics .value{display:none} }
 </style>
@@ -480,9 +482,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="curvebox">
       <span class="tag">Sample curve</span>
       <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <button id="later">Later</button>
     </div>
     <button class="cta" id="find">Find device</button>
+    <button class="quiet" id="later">Later</button>
   </section>
 
   <section class="view pad-top pad-bot" id="search">
@@ -1062,6 +1064,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   $$("#starters button").forEach(function(b){ b.addEventListener("click", function(){ ask(b.textContent); }); });
   $("#askform").addEventListener("submit", function(e){ e.preventDefault(); var v = $("#askin").value.trim(); $("#askin").value = ""; $("#askin").blur(); ask(v); });
   (function(){ var ph = document.getElementById("phone"); if (ph) ph.addEventListener("scroll", function(){ if (ph.scrollTop) ph.scrollTop = 0; }); })();
+  /* the pairing screen fills its curve the same way Level 1 complete does */
+  show = (function(orig){ return function(id){ orig(id);
+    if (id === "pair"){ var pb = $("#pair .curvebox"); pb.classList.remove("full"); cur = progressFor(0); drawCurve(cur);
+      setTimeout(function(){ setProgress(1, 1800, function(){ pb.classList.add("full"); }); }, 300); } }; })(show);
   window.__mhBasics = function(){ return basics; };
   window.__mh = {answers:function(){ return ans; }, read:readFor, questions:QS, sample:sample,
     set:function(k, v){ opt[k] = v; reset(); }, lines:{world:worldLine, drain:drainLine, want:wantWords, style:styleLine}};
