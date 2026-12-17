@@ -423,6 +423,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .tog[aria-checked=true]{background:var(--accent)}
 .tog[aria-checked=true]::after{transform:translateX(20px)}
 .tog.fixed{opacity:.55;cursor:default}
+.tog.later{opacity:.3;cursor:default}
 #coach{display:flex;flex-direction:column}
 #coach h2{margin:4px 0 0;font-size:30px;text-align:center}
 .chat{flex:1;display:flex;flex-direction:column;gap:9px;margin-top:16px;padding-bottom:10px}
@@ -611,9 +612,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <h1 class="caps">Your coach learns more only when you say</h1>
     <p class="sub">Each one opens with its level. Nothing is read until you turn it on, and you can turn it off anytime.</p>
     <div class="perm"><span class="t">Heart and brain readings<small>From your Meadowhawk device</small></span><button class="tog fixed" role="switch" aria-checked="true" aria-label="Heart and brain readings" disabled></button></div>
-    <div class="perm"><span class="t">Location<small>Opens with Level 2</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Location"></button></div>
-    <div class="perm"><span class="t">Calendar<small>Opens after Level 2</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Calendar"></button></div>
-    <div class="perm"><span class="t">Messages and social<small>Later, only if you choose</small></span><button class="tog" role="switch" aria-checked="false" aria-label="Messages and social"></button></div>
+    <div class="perm"><span class="t">Location<small>Opens with Level 2</small></span><button class="tog later" role="switch" aria-checked="false" aria-label="Location, not yet available" disabled></button></div>
+    <div class="perm"><span class="t">Calendar<small>Opens after Level 2</small></span><button class="tog later" role="switch" aria-checked="false" aria-label="Calendar, not yet available" disabled></button></div>
+    <div class="perm"><span class="t">Messages and social<small>Later, only if you choose</small></span><button class="tog later" role="switch" aria-checked="false" aria-label="Messages and social, not yet available" disabled></button></div>
     <div class="spacer"></div>
     <button class="cta" id="connectgo">Continue</button>
     <button class="quiet" id="connectlater">Not now</button>
