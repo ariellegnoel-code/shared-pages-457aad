@@ -427,6 +427,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 #connect,#coach{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-left:24px;padding-right:24px}
 #connect h1{font-size:30px;margin-top:22px}
 .qnote{margin-top:12px;text-align:center}.qnote u{text-underline-offset:3px}
+.langpick{position:relative;display:inline-block;cursor:pointer}.langpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
 @media (max-height:720px){ #stage:not(.measure) .opts{grid-auto-rows:auto} .opt{min-height:40px} .opts.two .opt{min-height:40px} .opts{gap:6px} .q .qnote{margin-top:5px} .q h2{margin-top:4px} }
 #pair .sub{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--text2);text-align:center}
 #connect .sub,#coach .sub{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--text2);text-align:center}
@@ -585,7 +586,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   <section class="view pad-top pad-bot" id="pair">
     <img class="mark lockup" alt="Meadowhawk" data-copy="lockup">
     <div class="spacer"></div>
-    <h1 class="caps">Great. Now let's pair your device</h1>
+    <h1 class="caps">Great. Now let’s pair your device</h1>
     <p class="sub">Your Meadowhawk reads your mental fitness from your heart and brain.</p>
     <div class="spacer low"></div>
     <div class="curvebox">
@@ -622,7 +623,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <p>A short test of how quickly your mind shifts. It gives your curve its first real reading.</p>
     <div class="standin"><p>Stand-in screen. The agility screens from the app go here. They were not in the Figma picture this mockup was matched to.</p></div>
     <div class="spacer"></div>
-    <button class="cta" id="agilitygo">See your levels</button>
+    <button class="cta" id="agilitygo">Continue</button>
   </section>
 
   <!-- CONNECT: more data, a little at a time, each when its level opens (Cris's plan, 2026-12-16) -->
@@ -718,7 +719,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       a:["Focus","Calm","Energy","Confidence","Mental sharpness","Better sleep","Consistency","Balance"], two:true},
     {id:"best", q:"When do you most need to be at your best?",
       a:["Competition and game day","Meetings and big decisions","Creating and performing","Learning and exams","Time with loved ones","Every day"], two:true},
-    {id:"style", q:"How should I coach you?", note:"Coaching in English. <u>Change</u>",
+    {id:"style", q:"How should I coach you?", note:"Coaching in <span class='lang'>English</span>. <label class='langpick'><u>Change</u><select aria-label='Coaching language' onchange='this.parentNode.previousElementSibling.textContent=this.value'><option>English</option><option>Spanish</option><option>French</option><option>Portuguese</option><option>German</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Arabic</option><option>Hindi</option></select></label>",
       a:["Warm and steady","Straight and direct","Challenge me","Light and playful"]}
   ];
   /* The read: words for every answer. Each question can hold several. A drain is [words, 1 for singular or 2 for plural]. */
@@ -907,6 +908,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function show(id){
     $$(".view").forEach(function(v){ v.classList.toggle("on", v.id === id); });
     document.body.classList.toggle("prog", !!PROG[id]);
+    if (id === "welcome") $(".topline b").style.width = "0";
     clearTimeout(searching);
     if (id === "search") searching = setTimeout(function(){ show("paired"); }, reduce ? 500 : 2800);
   }
