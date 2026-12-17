@@ -368,6 +368,15 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .perm{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--pill);border-radius:12px;margin-top:9px;text-align:left}
 .perm .t{flex:1;font-size:16.5px;line-height:1.2}
 .perm .t small{display:block;margin-top:3px;font-size:12.5px;color:var(--text2)}
+/* a screen or sheet that is sliding away never catches a tap meant for the one arriving */
+.view:not(.on),.view:not(.on) *{pointer-events:none}
+.sheet:not(.on),.sheet:not(.on) *{pointer-events:none}
+@media (max-height:720px){
+  #connect h1{font-size:26px;margin-top:10px}
+  #connect .sub{font-size:13.5px;margin-top:6px;line-height:1.35}
+  .perm{padding:9px 14px;margin-top:7px} .perm .t{font-size:15.5px} .perm .t small{margin-top:2px}
+  #connect .standin{margin-top:10px}
+}
 .tog{flex:none;width:51px;height:31px;border-radius:16px;background:var(--pill);position:relative;transition:background .2s;cursor:pointer;border:0;padding:0}
 .tog::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 .tog[aria-checked=true]{background:var(--accent)}
@@ -948,7 +957,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   }
   function finish(){
     var secs = Math.max(1, Math.round((performance.now()-t0)/1000));
-    $("#runtime").textContent = "Your run: " + secs + " seconds, " + taps + " taps";
+    $("#runtime").textContent = "Your run: " + secs + (secs===1?" second, ":" seconds, ") + taps + (taps===1?" tap":" taps");
     $("#runver").textContent = "Version: " + versionWords() + ". Begin to last tap, these five questions only.";
     var ul = $("#read"); ul.innerHTML = "";
     readFor(ans).forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
@@ -1047,7 +1056,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     ["name","city","sex","height","weight"].forEach(function(k){ if (basics[k]) n++; });
     if ((basics.bday||"").replace(/\D/g,"").length === 8) n++;
     n += 2; /* quiet hours start filled */
-    basicsNote = "Basics screen: " + (skipped ? "skipped" : secs + " seconds, " + n + " of 8 filled");
+    basicsNote = "Basics screen: " + (skipped ? "skipped" : secs + (secs===1?" second, ":" seconds, ") + n + " of 8 filled");
     var rt = $("#runtime"); if (rt) rt.textContent = rt.textContent + ". " + basicsNote;
     show("pair");
   }
@@ -1056,21 +1065,24 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   $$("#basics select").forEach(function(s){ s.addEventListener("change", function(){ s.classList.toggle("empty", !s.value); }); });
   $$("#basics input").forEach(function(el){ el.addEventListener("keydown", function(e){ if (e.key === "Enter") el.blur(); }); });
   /* fast fields: one tap or a few digits each, and the keyboard moves on by itself */
+  var autoAt = {el:null, t:0};
+  function autoTo(sel){ var el=$(sel); autoAt={el:el, t:Date.now()}; el.focus(); }
+  function justAuto(el){ return autoAt.el===el && !el.value && Date.now()-autoAt.t < 1500; }
   function digits(el){ return el.value.replace(/\D/g,""); }
   function fmtH(d){ return d.length ? d[0]+" ft"+(d.length>1 ? " "+d.slice(1)+" in" : "") : ""; }
   function fmtB(d){ var o=d.slice(0,2); if (d.length>2) o+=" / "+d.slice(2,4); if (d.length>4) o+=" / "+d.slice(4); return o; }
   function backKey(el, fmt){ el.addEventListener("keydown", function(e){ if (e.key==="Backspace"){ var d=digits(el); if (d.length){ e.preventDefault(); el.value=fmt(d.slice(0,-1)); } } }); }
   $("#b-name").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("#b-city").focus(); } });
   $("#b-city").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("#b-bday").focus(); } });
-  [["#b-bday","#b-height"],["#b-height","#b-weight"]].forEach(function(p){ $(p[0]).addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $(p[1]).focus(); } }); });
-  $("#b-weight").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); e.target.blur(); $("#basicsgo").click(); } });
+  [["#b-bday","#b-height"],["#b-height","#b-weight"]].forEach(function(p){ $(p[0]).addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); if (justAuto(e.target)) return; $(p[1]).focus(); } }); });
+  $("#b-weight").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); if (justAuto(e.target)) return; e.target.blur(); } });
   $$("#b-sexchips .chip").forEach(function(c){ c.addEventListener("click", function(){
     $$("#b-sexchips .chip").forEach(function(o){ o.classList.toggle("on", o===c); });
     $("#b-sex").value = c.dataset.v; var a=document.activeElement; if (a && a.blur && a!==document.body) a.blur(); }); });
-  $("#b-bday").addEventListener("input", function(e){ var d=digits(e.target).slice(0,8); e.target.value=fmtB(d); if (d.length===8) $("#b-height").focus(); });
+  $("#b-bday").addEventListener("input", function(e){ var d=digits(e.target).slice(0,8); e.target.value=fmtB(d); if (d.length===8) autoTo("#b-height"); });
   backKey($("#b-bday"), fmtB);
   $("#b-height").addEventListener("input", function(e){ var d=digits(e.target).slice(0,3); if (d.length===3 && +d.slice(1)>11) d=d.slice(0,2); e.target.value=fmtH(d);
-    if (d.length===3 || (d.length===2 && d[1]!=="1")) $("#b-weight").focus(); });
+    if (d.length===3 || (d.length===2 && d[1]!=="1")) autoTo("#b-weight"); });
   backKey($("#b-height"), fmtH);
   $("#b-weight").addEventListener("input", function(e){ var d=digits(e.target).slice(0,3); e.target.value = d ? d+" lb" : ""; if (d.length===3) e.target.blur(); });
   backKey($("#b-weight"), function(d){ return d ? d+" lb" : ""; });
