@@ -161,7 +161,7 @@ body.prog .topline{opacity:1}
 .curvebox .ghost{fill:none;stroke:var(--ghost);stroke-width:2.4}
 .curvebox .area{opacity:.46}
 .curvebox .bars{fill:none;stroke-width:2.6}
-.curvebox .surf{display:none}
+.curvebox .surf{display:block;fill:var(--accent);transition:opacity .3s}
 .curvebox .s-top{stop-color:var(--fill-top)}
 .curvebox .s-bot{stop-color:var(--fill-bot)}
 .tag{position:absolute;left:0;top:6px;z-index:1;font-size:12px;color:var(--text3)}
@@ -373,7 +373,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .bub.ai{align-self:flex-start;background:var(--wash);border:1px solid var(--pill);border-bottom-left-radius:6px}
 .starters{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
 .starters button{padding:9px 13px;border-radius:999px;border:1px solid var(--pill);font-size:14.5px;color:var(--text);background:transparent;cursor:pointer}
-.askbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 0 max(10px, env(safe-area-inset-bottom));background:linear-gradient(to bottom, rgba(var(--bg-rgb),0), rgba(var(--bg-rgb),.94) 16px)}
+.askbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 0 max(10px, env(safe-area-inset-bottom));background:transparent}
 .askbar input{flex:1;min-width:0;height:44px;border-radius:22px;border:1px solid var(--pill);background:rgba(var(--bg-rgb),.6);color:var(--text);padding:0 16px;font-size:16px;font-family:var(--body);outline:0}
 .askbar button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--pill);color:var(--accent);display:flex;align-items:center;justify-content:center;background:transparent}
 #askcoach{margin:6px 0 12px}
@@ -383,6 +383,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .sheet{transition:transform .46s cubic-bezier(.32,.72,0,1), visibility 0s linear .46s}
 .sheet:not(.on){visibility:hidden}
 .sheet.on{visibility:visible;transition:transform .46s cubic-bezier(.32,.72,0,1), visibility 0s}
+
+#reward .curvebox.full svg{animation:mhglow 1.6s ease-out 1}
+@keyframes mhglow{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}35%{filter:drop-shadow(0 0 16px var(--accent))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
 @media (max-height:700px){ #basics h2{font-size:26px;margin-top:12px} .rw{min-height:44px;margin-top:5px} #basics .value{display:none} }
 </style>
 </head>
@@ -639,7 +642,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       + '<clipPath id="b'+n+'"><path d="'+area+'"/></clipPath></defs>'
       + '<path class="ghost" d="'+lines+'"/>'
       + '<g clip-path="url(#c'+n+')"><path class="area" d="'+area+'" fill="url(#g'+n+')"/><path class="bars" d="'+lines+'" stroke="url(#g'+n+')"/></g>'
-      + '<g clip-path="url(#b'+n+')"><rect class="surf" x="0" y="'+BASE+'" width="340" height="1.3"/></g>';
+      + '<g clip-path="url(#b'+n+')"><rect class="surf" x="0" y="'+BASE+'" width="340" height="2.2"/></g>';
     return {lvl:$(".lvl", svg), surf:$(".surf", svg)};
   });
   /* the ambient background. First link: a turquoise glow in the bottom left and a gold glow along the top.
@@ -757,18 +760,18 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     var y = BASE - (BASE-TOP)*p;
     curves.forEach(function(c){
       c.lvl.setAttribute("y", y.toFixed(2)); c.lvl.setAttribute("height", (BASE-y+1).toFixed(2));
-      c.surf.setAttribute("y", y.toFixed(2)); c.surf.style.opacity = (p > .02 && p < .98) ? .9 : 0;
+      c.surf.setAttribute("y", y.toFixed(2)); c.surf.style.opacity = (p > .02 && p < .995) ? 1 : 0;
     });
   }
-  function setProgress(p){
+  function setProgress(p, d, done){
     $(".topline b").style.width = (p*100).toFixed(1) + "%";
     cancelAnimationFrame(raf);
-    if (reduce) { cur = p; drawCurve(p); return; }
-    var from = cur, start = performance.now(), dur = 720;
+    if (reduce) { cur = p; drawCurve(p); if (done) done(); return; }
+    var from = cur, start = performance.now(), dur = d || 720;
     (function step(now){
       var t = Math.min(1, (now-start)/dur), e = 1-Math.pow(1-t,3);
       cur = from + (p-from)*e; drawCurve(cur);
-      if (t < 1) raf = requestAnimationFrame(step);
+      if (t < 1) raf = requestAnimationFrame(step); else if (done) done();
     })(start);
   }
   function progressFor(k){ var base = opt.start === "filled" ? 0.2 : 0; return base + (1-base)*(k/QS.length); }
@@ -910,7 +913,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     var keep = document.createElement("li"); keep.className = "keep"; keep.textContent = "I'll keep learning about you as we go.";
     ul.appendChild(keep);
     if (opt.value === "3"){ var v = document.createElement("li"); v.className = "keep"; v.textContent = VALUE; ul.appendChild(v); }
-    show("reward"); setProgress(1);
+    show("reward"); var rb = $("#reward .curvebox"); rb.classList.remove("full"); cur = Math.min(cur, progressFor(0)); drawCurve(cur); setTimeout(function(){ setProgress(1, 1800, function(){ rb.classList.add("full"); }); }, 300);
     $$("li", ul).forEach(function(li, n){ setTimeout(function(){ li.classList.add("in"); }, reduce ? 0 : 520 + n*380); });
   }
 
