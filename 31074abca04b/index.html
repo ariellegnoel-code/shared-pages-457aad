@@ -154,15 +154,14 @@ body.prog .topline{opacity:1}
 /* the curve: Meadowhawk's performance curve as a sample, built of fine lines as in the Figma.
    A turquoise fill rises inside it with each answer. No marker, no axis words:
    nothing here stands for the person until their device is paired. */
-/* Arielle, 2026-12-16: on every screen the curve fills the open space, and a vertical line marks its peak
-   in place of the level line. The rising fill shows progress. */
+/* Arielle, 2026-12-16: on every screen the curve fills the open space. The rising fill shows progress.
+   Later the same day she had the bold vertical line at the peak taken off every curve, so no curve carries a marker. */
 .curvebox{position:relative;flex:1 1 0}
 .curvebox svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .curvebox .ghost{fill:none;stroke:var(--ghost);stroke-width:2.4}
 .curvebox .area{opacity:.46}
 .curvebox .bars{fill:none;stroke-width:2.6}
 .curvebox .surf{display:none}
-.curvebox .peak{fill:none;stroke:var(--fill-top);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .curvebox .s-top{stop-color:var(--fill-top)}
 .curvebox .s-bot{stop-color:var(--fill-bot)}
 .tag{position:absolute;left:0;top:6px;z-index:1;font-size:12px;color:var(--text3)}
@@ -572,8 +571,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       + '<clipPath id="b'+n+'"><path d="'+area+'"/></clipPath></defs>'
       + '<path class="ghost" d="'+lines+'"/>'
       + '<g clip-path="url(#c'+n+')"><path class="area" d="'+area+'" fill="url(#g'+n+')"/><path class="bars" d="'+lines+'" stroke="url(#g'+n+')"/></g>'
-      + '<g clip-path="url(#b'+n+')"><rect class="surf" x="0" y="'+BASE+'" width="340" height="1.3"/></g>'
-      + '<path class="peak" d="M170 '+BASE+'V'+(TOP-8)+'"/>';
+      + '<g clip-path="url(#b'+n+')"><rect class="surf" x="0" y="'+BASE+'" width="340" height="1.3"/></g>';
     return {lvl:$(".lvl", svg), surf:$(".surf", svg)};
   });
   /* the ambient background. First link: a turquoise glow in the bottom left and a gold glow along the top.
