@@ -265,9 +265,32 @@ body.prog .topline{opacity:1}
 .standin p{margin:0 !important;font-size:13.5px !important;text-align:left !important;color:var(--text3) !important}
 
 /* levels */
-#levels{padding-left:22px;padding-right:22px}
-#levels h2{margin:14px 6px 16px;font-size:34px}
-.lv{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border:1px solid var(--pill);border-radius:12px;margin-bottom:9px;text-align:left}
+#levels{padding-left:22px;padding-right:22px;display:flex;flex-direction:column;overflow:hidden}
+#levels .lv{flex:none}
+.coachdock{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:6px;padding:12px 14px 0;border:1px solid var(--accent);border-radius:16px;background:var(--wash)}
+.coachdock .cdh{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--accent)}
+.coachdock .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--wash)}
+.coachdock .chat{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:8px;padding-bottom:6px}
+.coachdock .bub{font-size:15px;padding:9px 12px}
+.coachdock .chat > :first-child{margin-top:auto}
+.coachdock .starters{flex:none;margin-top:0}
+.coachdock .starters button{font-size:13.5px;padding:7px 11px}
+.coachdock .askbar{position:static;flex:none;padding:8px 0 12px}
+.coachdock .askbar input,.coachdock .askbar button{height:42px}
+.coachdock .askbar button{width:42px}
+#levels .rev{flex:none;margin-top:6px}
+#run{text-align:center;padding-left:28px;padding-right:28px;display:flex;flex-direction:column}
+#run .lvlabel{margin-top:18px}
+#run h2{margin:8px 0 0;font-size:30px}
+#run .big{margin:14px 0 0;font-family:var(--display);font-weight:700;font-size:72px;line-height:1;color:var(--accent);letter-spacing:-.01em}
+#run .runsub{margin:8px 0 0;font-size:15px;color:var(--text2)}
+#run .runlines{margin:18px 0 0;padding:12px 14px;border:1px dashed var(--pill);border-radius:12px;text-align:left}
+#run .runlines p{margin:0 0 4px;font-size:13.5px;line-height:1.4;color:var(--text2)}
+#run .runnote{margin:12px 2px 0;font-size:13px;line-height:1.4;color:var(--text3)}
+#run .quiet{display:block;margin:2px auto 0;padding:9px 14px}
+body.clean #seerun{display:none}
+#levels h2{margin:10px 6px 12px;font-size:30px;flex:none}
+.lv{display:flex;align-items:center;gap:14px;width:100%;padding:11px 16px;border:1px solid var(--pill);border-radius:12px;margin-bottom:7px;text-align:left}
 .lv .n{font-family:var(--display);font-weight:700;font-size:25px;line-height:1;width:30px;height:30px;padding-top:5px;text-align:center;color:var(--text3)}
 .lv .t{flex:1;font-size:17px;line-height:1.2}
 .lv .t small{display:block;margin-top:3px;font-size:13px;color:var(--text2)}
@@ -589,21 +612,6 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <div class="standin revnote"><p>For reviewers: the first release uses only the device readings. The others follow the release plan, one level at a time.</p></div>
   </section>
 
-  <!-- COACH: in the first release the user opens the coach and starts the talk -->
-  <section class="view pad-top" id="coach">
-    <div class="top"><button class="backbtn" id="coachback" aria-label="Back"><svg viewBox="0 0 12 21"><path d="M10 2L2 10.5 10 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <h2 class="caps">Your mental fitness coach</h2>
-    <p class="sub">Ask about any day. I read it with you.</p>
-    <div class="chat" id="chat"></div>
-    <div class="starters" id="starters">
-      <button>What should I focus on today?</button>
-      <button>What patterns are you noticing?</button>
-      <button>Help me get ready for a big moment</button>
-    </div>
-    <div class="standin revnote"><p>For reviewers: in the first release the user taps the Coach button and asks. Later, a vibration from the device can prompt them to tap it and hear what is going on.</p></div>
-    <form class="askbar" id="askform"><input id="askin" type="text" placeholder="Ask anything" enterkeyhint="send" autocomplete="off"><button type="button" aria-label="Speak"><svg width="16" height="22" viewBox="0 0 16 22"><rect x="4.5" y="1" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M1.5 10.5a6.5 6.5 0 0013 0M8 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
-  </section>
-
   <!-- LEVELS -->
   <section class="view pad-top pad-bot" id="levels">
     <h2 class="caps">Your mental fitness levels</h2>
@@ -611,16 +619,35 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       <svg class="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l3 3 5.8-6.6" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="lv" data-open="l2"><span class="n">2</span><span class="t">Your rhythm<small>Unlocks after your first week</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
     <div class="lv cog"><span class="n">&#9733;</span><span class="t">Cognitive age<small>Unlocks after 30 days of steady use</small></span><svg class="lock" viewBox="0 0 15 18"><rect x="1" y="7.5" width="13" height="9.5" rx="2.4" fill="currentColor"/><path d="M4 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-    <button id="askcoach" aria-label="Talk to your coach"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3C7.5 3 3 6.9 3 11.7c0 2.7 1.4 5.1 3.6 6.7L6 23l4.6-2.6c.8.2 1.6.3 2.4.3 5.5 0 10-3.9 10-8.7S18.5 3 13 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="11.8" r="1.4" fill="currentColor"/><circle cx="13" cy="11.8" r="1.4" fill="currentColor"/><circle cx="17" cy="11.8" r="1.4" fill="currentColor"/></svg><span>Coach</span></button>
-    <div class="revcard">
-      <p>For reviewers, not part of the app</p>
-      <div class="time" id="runtime">Your run: 0 seconds</div>
-      <p class="ver" id="runver"></p>
-      <div class="row">
-        <button class="ghostbtn" id="again">Run it again</button>
-        <button class="ghostbtn" data-open="versions">Try another version</button>
+    <div class="coachdock" id="coachdock" aria-label="Your coach">
+      <div class="cdh"><span class="dot"></span>Your coach</div>
+      <div class="chat" id="chat"></div>
+      <div class="starters" id="starters">
+        <button>What should I focus on today?</button>
+        <button>What patterns are you noticing?</button>
+        <button>Help me get ready for a big moment</button>
       </div>
+      <form class="askbar" id="askform"><input id="askin" type="text" placeholder="Ask anything" enterkeyhint="send" autocomplete="off"><button type="button" aria-label="Speak"><svg width="16" height="22" viewBox="0 0 16 22"><rect x="4.5" y="1" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M1.5 10.5a6.5 6.5 0 0013 0M8 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
     </div>
+    <button class="rev" id="seerun">For reviewers: see your run time</button>
+  </section>
+
+  <!-- THE RUN: for reviewers, how fast this run was -->
+  <section class="view pad-top pad-bot" id="run">
+    <img class="mark lockup" alt="Meadowhawk" data-copy="lockup">
+    <div class="lvlabel">For reviewers, not part of the app</div>
+    <h2 class="caps">Your run</h2>
+    <div class="big" id="runbig">&ndash;</div>
+    <p class="runsub" id="runtaps">From Begin to the last answer.</p>
+    <div class="runlines">
+      <p id="runtime">Your run: 0 seconds</p>
+      <p class="ver" id="runver"></p>
+    </div>
+    <p class="runnote">The coach is open on the last screen from day one. Later, a vibration from the device can prompt them to come and ask.</p>
+    <div class="spacer"></div>
+    <button class="cta" id="again">Run it again</button>
+    <button class="quiet" data-open="versions">Try another version</button>
+    <button class="quiet" id="runback">Back to the levels</button>
   </section>
 
   <div id="scrim"></div>
@@ -977,7 +1004,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function finish(){
     var secs = Math.max(1, Math.round((performance.now()-t0)/1000));
     $("#runtime").textContent = "Your run: " + secs + (secs===1?" second, ":" seconds, ") + taps + (taps===1?" tap":" taps");
-    $("#runver").textContent = "Version: " + versionWords() + ". Begin to last tap, these five questions only.";
+    $("#runbig").textContent = secs + (secs===1?" second":" seconds");
+    $("#runtaps").textContent = taps + (taps===1?" tap":" taps") + ", from Begin to the last answer.";
+    $("#runver").textContent = "Version: " + versionWords() + ".";
     var ul = $("#read"); ul.innerHTML = "";
     readFor(ans).forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
     var keep = document.createElement("li"); keep.className = "keep"; keep.textContent = "I'll keep learning about you as we go.";
@@ -993,6 +1022,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   }
   function reset(){
     ans = {}; i = 0; taps = 0; busy = false;
+    if (typeof coachStarted !== "undefined"){ coachStarted = false; $("#chat").innerHTML = ""; $("#starters").style.display = ""; }
     theme();
     buildQuestions(); show("welcome"); cur = 0; setProgress(progressFor(0));
   }
@@ -1118,19 +1148,22 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   $("#connectgo").addEventListener("click", function(){ show("levels"); });
   $("#connectlater").addEventListener("click", function(){ show("levels"); });
   var coachStarted = false;
-  function bub(cls, text){ var d = document.createElement("div"); d.className = "bub " + cls; d.textContent = text; $("#chat").appendChild(d); d.scrollIntoView({block:"end", behavior:"smooth"}); }
+  function bub(cls, text){ var d = document.createElement("div"); d.className = "bub " + cls; d.textContent = text; var c = $("#chat"); c.appendChild(d); c.scrollTo({top: c.scrollHeight, behavior: reduce ? "auto" : "smooth"}); }
   function coachReply(){
     var dr = (ans.drains || []).filter(function(x){ return DRAIN[x]; })[0];
     var hint = dr ? " You told me " + DRAIN[dr][0] + " takes the most out of you, so that is the first thing I will look for." : "";
     setTimeout(function(){ bub("ai", "Once your device has a few days of readings, I can answer that from your own patterns." + hint); }, 600);
   }
   function ask(text){ if (!text) return; $("#starters").style.display = "none"; bub("me", text); coachReply(); }
-  $("#askcoach").addEventListener("click", function(){
-    show("coach");
+  function greetCoach(){
     if (!coachStarted){ coachStarted = true; var nm = (window.__mhBasics && window.__mhBasics().name) || "";
       bub("ai", "Hi" + (nm ? " " + nm : "") + ". I'm your mental fitness coach. What can I do for you?"); }
-  });
-  $("#coachback").addEventListener("click", function(){ show("levels"); });
+  }
+  var showBase = show;
+  show = function(id){ showBase(id); if (id === "levels") greetCoach(); };
+  if ($("#levels").classList.contains("on")) greetCoach();
+  $("#seerun").addEventListener("click", function(){ show("run"); });
+  $("#runback").addEventListener("click", function(){ show("levels"); });
   $$("#starters button").forEach(function(b){ b.addEventListener("click", function(){ ask(b.textContent); }); });
   $("#askform").addEventListener("submit", function(e){ e.preventDefault(); var v = $("#askin").value.trim(); $("#askin").value = ""; $("#askin").blur(); ask(v); });
   /* the pairing screen: the real curve starts pending and takes only its first small fill
