@@ -342,6 +342,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 .rw input::placeholder{color:var(--text3);opacity:1}
 .rw select option{color:#000;text-transform:none;font-family:-apple-system,system-ui,sans-serif;font-weight:400}
 .rw .to{font-size:13px;color:var(--text3)}
+#b-user{text-transform:none;letter-spacing:.01em}
+#b-user::placeholder{text-transform:uppercase;letter-spacing:.06em}
 .rw:focus-within{border-color:var(--accent)}
 .lv.cog{border-style:dashed}
 
@@ -441,7 +443,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 #pair #later{position:static;transform:none;background:none;display:block;margin:4px auto 0;color:var(--text2);font-size:15px;padding:10px 6px}
 #pair .cta{margin-top:10px}
 @keyframes mhglow{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}35%{filter:drop-shadow(0 0 16px var(--accent))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
-@media (max-height:700px){ #basics h2{font-size:26px;margin-top:12px} .rw{min-height:44px;margin-top:5px} #basics .value{display:none} }
+@media (max-height:700px){ #basics h2{font-size:26px;margin-top:12px} .rw{min-height:40px;margin-top:4px;padding-top:3px;padding-bottom:2px} #basics .rows{margin-top:8px} #basics .value{display:none} }
 </style>
 </head>
 <body>
@@ -473,6 +475,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <p class="sub">Level 1 is done. Now a few basics so your readings fit you. About 15 seconds.</p>
     <div class="rows">
       <label class="rw"><span>First name</span><div class="ctl"><input id="b-name" type="text" placeholder="Add" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="24"></div></label>
+      <label class="rw"><span>Last name</span><div class="ctl"><input id="b-last" type="text" placeholder="Add" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="30"></div></label>
+      <label class="rw"><span>Username</span><div class="ctl"><input id="b-user" type="text" placeholder="Add" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="24"></div></label>
       <div class="rw"><span>Sex</span><div class="chips" id="b-sexchips"><button type="button" class="chip" data-v="Female">Female</button><button type="button" class="chip" data-v="Male">Male</button><button type="button" class="chip" data-v="Rather not say">Skip</button></div><input type="hidden" id="b-sex"></div>
       <label class="rw"><span>Birthday</span><div class="ctl"><input id="b-bday" type="text" inputmode="numeric" placeholder="MM / DD / YYYY" maxlength="14"></div></label>
       <label class="rw"><span>Height</span><div class="ctl"><input id="b-height" type="text" inputmode="numeric" placeholder="Add" maxlength="9"></div></label>
@@ -628,7 +632,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   <div class="sheet" id="sheet-versions"><div class="grab"></div>
     <p class="note">For reviewers, not part of the app. This tests the questions, the pace and the read. Each switch is one of the team's open calls.</p>
     <div class="sw"><div>Background<small>Feel the same screens both ways</small></div><div class="seg" data-key="bg"><button data-v="black">Black</button><button data-v="light">Light</button></div></div>
-    <div class="sw"><div>Answers per question<small>How many they can pick</small></div><div class="seg" data-key="picks"><button data-v="3">Up to 3</button><button data-v="any">Any</button><button data-v="1">One</button></div></div>
+    <div class="sw"><div>Answers per question<small>How many they can pick</small></div><div class="seg" data-key="picks"><button data-v="any">Any</button><button data-v="3">Up to 3</button><button data-v="1">One</button></div></div>
     <div class="sw"><div>Value line<small>How often it shows</small></div><div class="seg" data-key="value"><button data-v="3">3 times</button><button data-v="1">Once</button></div></div>
     <div class="sw"><div>Progress at the start<small>Partly filled or empty</small></div><div class="seg" data-key="start"><button data-v="filled">Filled</button><button data-v="empty">Empty</button></div></div>
     <button class="cta" id="apply">Run it this way</button></div>
@@ -647,7 +651,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       a:["Focus","Calm","Energy","Confidence","Mental sharpness","Better sleep","Consistency","Balance"], two:true},
     {id:"best", q:"When do you most need to be at your best?",
       a:["Competition and game day","Meetings and big decisions","Creating and performing","Learning and exams","Time with loved ones","Every day"], two:true},
-    {id:"style", q:"How should I coach you?", one:true, note:"Coaching in English. <u>Change</u>",
+    {id:"style", q:"How should I coach you?", note:"Coaching in English. <u>Change</u>",
       a:["Warm and steady","Straight and direct","Challenge me","Light and playful"]}
   ];
   /* The read: words for every answer. Each question can hold several. A drain is [words, 1 for singular or 2 for plural]. */
@@ -665,7 +669,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     "Challenge me":"ready to challenge you","Light and playful":"light and playful"};
   var ALL_SKIPPED = "Every mind has its own rhythm. Let's get to know yours.";
 
-  var opt = {picks:"3", value:"3", start:"filled", bg:"black"};
+  var opt = {picks:"any", value:"3", start:"filled", bg:"black"};
   var ans = {}, i = 0, t0 = 0, taps = 0, busy = false, searching = 0;
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
@@ -848,7 +852,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       var el = document.createElement("div"); el.className = "q"; el.dataset.n = n;
       var valueHere = q.id === "drains" && opt.value === "3";
       el.innerHTML = '<div class="meta">Level 1, question '+(n+1)+' of '+QS.length+'</div><h2 class="caps">'+q.q+'</h2>'
-        + (multi ? '<div class="hint">'+(max === 3 ? 'Pick up to 3.' : 'Pick all that fit.')+'</div>' : '')
+        + (multi ? '<div class="hint">'+(max === 3 ? 'Pick up to 3.' : 'Pick all that fit. Each one tunes your coaching.')+'</div>' : '')
         + (valueHere ? '<div class="hint value">'+VALUE+'</div>' : '')
         + '<div class="scroll"><div class="opts'+(q.two?' two':'')+'"></div></div>'
         + '<div class="foot pad-bot">'+(multi?'<button class="cta" disabled>Continue</button>':'')+(q.note?'<div class="hint qnote">'+q.note+'</div>':'')+'</div>';
@@ -912,9 +916,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 
   /* ---- the read, built only from what they answered ---- */
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
-  function join(a){ return a.length === 1 ? a[0] : a.slice(0,-1).join(", ") + " and " + a[a.length-1]; }
+  function trim3(a){ return a.length > 4 ? a.slice(0,3).concat([(a.length-3)+" more"]) : a; }
+  function join(a){ a = trim3(a); return a.length === 1 ? a[0] : a.slice(0,-1).join(", ") + " and " + a[a.length-1]; }
   /* for items that hold an "and" themselves */
-  function joinC(a){ return a.length === 1 ? a[0] : a.slice(0,-1).join(", ") + ", and " + a[a.length-1]; }
+  function joinC(a){ a = trim3(a); return a.length === 1 ? a[0] : a.slice(0,-1).join(", ") + ", and " + a[a.length-1]; }
   function worldLine(p){
     var w = p.filter(function(x){ return WORLD[x]; }).map(function(x){ return WORLD[x]; });
     return w.length ? "You're training your mind for " + join(w) + "." : null;
@@ -945,6 +950,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     var d = drainLine(get("drains")); if (d) out.push(d);
     var want = wantWords(get("want")), sleep = get("want").indexOf("Better sleep") >= 0;
     var bests = get("best").filter(function(x){ return BEST[x]; }).map(function(x){ return BEST[x]; });
+    bests = trim3(bests);
     var when = bests.length ? (bests.length > 1 ? bests.slice(0,-1).join(", ") + ", and " + bests[bests.length-1] : bests[0]) : null;
     if (want) out.push("You're working toward " + want + ".");
     if (when) out.push("You most need to be at your best " + when + ".");
@@ -1053,10 +1059,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     var secs = Math.max(1, Math.round((performance.now()-tb)/1000)), n = 0;
     basics = {};
     $$("#basics input, #basics select").forEach(function(el){ basics[el.id.replace("b-","")] = el.value; });
-    ["name","sex","height","weight"].forEach(function(k){ if (basics[k]) n++; });
+    ["name","last","user","sex","height","weight"].forEach(function(k){ if (basics[k]) n++; });
     if ((basics.bday||"").replace(/\D/g,"").length === 8) n++;
     n += 2; /* quiet hours start filled */
-    basicsNote = "Basics screen: " + (skipped ? "skipped" : secs + (secs===1?" second, ":" seconds, ") + n + " of 7 filled");
+    basicsNote = "Basics screen: " + (skipped ? "skipped" : secs + (secs===1?" second, ":" seconds, ") + n + " of 9 filled");
     var rt = $("#runtime"); if (rt) rt.textContent = rt.textContent + ". " + basicsNote;
     show("pair");
   }
@@ -1072,7 +1078,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function fmtH(d){ return d.length ? d[0]+" ft"+(d.length>1 ? " "+d.slice(1)+" in" : "") : ""; }
   function fmtB(d){ var o=d.slice(0,2); if (d.length>2) o+=" / "+d.slice(2,4); if (d.length>4) o+=" / "+d.slice(4); return o; }
   function backKey(el, fmt){ el.addEventListener("keydown", function(e){ if (e.key==="Backspace"){ var d=digits(el); if (d.length){ e.preventDefault(); el.value=fmt(d.slice(0,-1)); } } }); }
-  $("#b-name").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("#b-bday").focus(); } });
+  [["#b-name","#b-last"],["#b-last","#b-user"],["#b-user","#b-bday"]].forEach(function(p){ $(p[0]).addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $(p[1]).focus(); } }); });
+  $("#b-user").addEventListener("input", function(e){ var v=e.target.value.replace(/[^A-Za-z0-9._]/g,"").toLowerCase(); if (v!==e.target.value) e.target.value=v; });
   [["#b-bday","#b-height"],["#b-height","#b-weight"]].forEach(function(p){ $(p[0]).addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); if (justAuto(e.target)) return; $(p[1]).focus(); } }); });
   $("#b-weight").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); if (justAuto(e.target)) return; e.target.blur(); } });
   $$("#b-sexchips .chip").forEach(function(c){ c.addEventListener("click", function(){
