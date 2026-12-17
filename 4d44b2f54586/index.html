@@ -412,6 +412,22 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 @media (prefers-reduced-motion:reduce){#reward .curvebox.full .wbox{animation:none;filter:drop-shadow(0 0 10px var(--accent))}}
 .curvebox.logo .ws{position:absolute;left:0;right:0;top:100%;height:3px;transform:translateY(-50%);background:var(--accent);opacity:0;transition:opacity .3s}
 #reward .mark.wings{display:none}
+#reward .curvebox.logo{min-height:118px;margin:14px -8px 24px;flex:1 1 118px}
+#reward .check{width:40px;height:40px;margin-top:6px}
+#reward .done{font-size:44px;margin-top:8px}
+#reward .start{font-size:15px;margin-top:4px}
+#read{margin:14px 0 0;padding:10px 13px 4px;border-radius:10px}
+#read li{font-size:13.5px;line-height:1.32;font-weight:400;color:var(--text2);margin:0 0 5px;letter-spacing:0}
+#read li.keep{font-size:12.5px;color:var(--text3)}
+#reward .unlock{margin-top:8px;font-size:12px}
+#reward .spacer{flex:0 0 10px}
+#reward .cta{margin-top:8px}
+@media (max-height:720px){
+  #reward .curvebox.logo{min-height:84px;margin:6px -8px 22px}
+  #reward .check{width:34px;height:34px;margin-top:8px} #reward .done{font-size:36px;margin-top:4px}
+  #read{margin-top:10px;padding:8px 12px 2px} #read li{font-size:12.5px;margin-bottom:3px} #read li.keep{font-size:12px}
+  #reward .unlock{font-size:11.5px;margin-top:6px} #reward .spacer{flex:0 0 6px} #reward .next{margin-top:6px}
+}
 #pair #later{position:static;transform:none;background:none;display:block;margin:4px auto 0;color:var(--text2);font-size:15px;padding:10px 6px}
 #pair .cta{margin-top:10px}
 @keyframes mhglow{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}35%{filter:drop-shadow(0 0 16px var(--accent))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
@@ -938,7 +954,6 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     readFor(ans).forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
     var keep = document.createElement("li"); keep.className = "keep"; keep.textContent = "I'll keep learning about you as we go.";
     ul.appendChild(keep);
-    if (opt.value === "3"){ var v = document.createElement("li"); v.className = "keep"; v.textContent = VALUE; ul.appendChild(v); }
     show("reward"); var rb = $("#reward .curvebox"); rb.classList.remove("full"); cur = Math.min(cur, progressFor(0)); drawCurve(cur); setTimeout(function(){ setProgress(1, 1800, function(){ rb.classList.add("full"); try { if (navigator.vibrate) navigator.vibrate([35, 70, 60]); } catch(e){} }); }, 300);
     $$("li", ul).forEach(function(li, n){ setTimeout(function(){ li.classList.add("in"); }, reduce ? 0 : 520 + n*380); });
   }
