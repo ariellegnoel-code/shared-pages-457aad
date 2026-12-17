@@ -389,7 +389,14 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
 @keyframes mhfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){#askcoach{animation:none}}
 
-#reward .curvebox.full svg,#pair .curvebox.full svg{animation:mhglow 1.6s ease-out 1}
+#reward .curvebox.full .wbox{animation:mhglow 1.6s ease-out 1}
+.curvebox.logo{container-type:size}
+.curvebox.logo .wbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88cqw,300cqh);height:min(27.8cqw,94.7cqh)}
+.curvebox.logo .wm{position:absolute;inset:0;-webkit-mask:var(--wings) center/100% 100% no-repeat;mask:var(--wings) center/100% 100% no-repeat}
+.curvebox.logo .wg{background:var(--ghost)}
+.curvebox.logo .wf{background:linear-gradient(var(--fill-top),var(--fill-bot));clip-path:inset(100% 0 0 0)}
+.curvebox.logo .ws{position:absolute;left:0;right:0;top:100%;height:3px;transform:translateY(-50%);background:var(--accent);opacity:0;transition:opacity .3s}
+#reward .mark.wings{display:none}
 #pair #later{position:static;transform:none;background:none;display:block;margin:4px auto 0;color:var(--text2);font-size:15px;padding:10px 6px}
 #pair .cta{margin-top:10px}
 @keyframes mhglow{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}35%{filter:drop-shadow(0 0 16px var(--accent))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
@@ -410,11 +417,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <h1 class="caps">A few taps, so I can start learning about you</h1>
     <p class="sub">Daily mental fitness, built around you. About 30 seconds, and you can skip anything.</p>
     <div class="spacer"></div>
-    <div class="curvebox">
-      <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-    </div>
-    <div class="already">Let's unlock your curve</div>
+    <div class="curvebox logo" aria-hidden="true"></div>
+    <div class="already">Let's unlock Level 1</div>
     <p class="value">The better I know you, the better I can train your mental fitness.</p>
     <button class="cta" id="begin">Begin</button>
     <div class="pace">You set the pace.</div>
@@ -450,25 +454,19 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
       <img class="mark" alt="" data-mark="wings" src="data:image/png;base64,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">
       <button id="skip">Skip for now</button>
     </div>
-    <div class="curvebox">
-      <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-    </div>
+    <div class="curvebox logo" aria-hidden="true"></div>
     <div id="stage"></div>
   </section>
 
   <!-- THE READ -->
   <section class="view pad-top pad-bot" id="reward">
     <img class="mark wings" alt="" data-copy="wings">
-    <div class="curvebox">
-      <span class="tag">Sample curve</span>
-      <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-    </div>
+    <div class="curvebox logo" aria-hidden="true"></div>
     <svg class="check" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 23.6l6.2 6.2L32.4 16.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="done caps">Level 1 complete</div>
     <p class="start">This is your mental fitness starting point.</p>
     <ul id="read"></ul>
-    <div class="unlock">The curve is a sample. Your own unlocks after pairing and your first agility test.</div>
+    <div class="unlock">Your curve starts after pairing. Your first reading arrives within a day, and it sharpens over your first week.</div>
     <div class="spacer"></div>
     <button class="cta" id="edit">Edit answers</button>
     <button class="cta" id="go">Continue</button>
@@ -483,7 +481,7 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     <p class="sub">Your Meadowhawk reads your mental fitness from your heart and brain.</p>
     <div class="spacer low"></div>
     <div class="curvebox">
-      <span class="tag">Sample curve</span>
+      <span class="tag">Your curve: pending. First reading within a day.</span>
       <svg viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
     <button class="cta" id="find">Find device</button>
@@ -642,7 +640,13 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   for (var x=14; x<=326; x+=2) edge += (x===14?"M":"L")+x+" "+bell(x).toFixed(2);
   for (var bx=20; bx<=320; bx+=6) lines += "M"+bx+" "+BASE+"V"+bell(bx).toFixed(2);
   var area = edge + "L326 "+BASE+"L14 "+BASE+"Z";
+  var wingsSrc = ($('img[data-mark="wings"]') || {}).src || "";
   var curves = $$(".curvebox").map(function(box, n){
+    if (box.classList.contains("logo")){
+      box.style.setProperty("--wings", 'url("' + wingsSrc + '")');
+      box.innerHTML = '<div class="wbox"><div class="wm wg"></div><div class="wm wf"></div><div class="wm"><i class="ws"></i></div></div>';
+      return {logo:true, f:$(".wf", box), s:$(".ws", box)};
+    }
     var svg = $("svg", box);
     svg.innerHTML = '<defs>'
       + '<linearGradient id="g'+n+'" gradientUnits="userSpaceOnUse" x1="0" y1="'+TOP+'" x2="0" y2="'+BASE+'"><stop offset="0" class="s-top"/><stop offset="1" class="s-bot"/></linearGradient>'
@@ -767,6 +771,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   function drawCurve(p){
     var y = BASE - (BASE-TOP)*p;
     curves.forEach(function(c){
+      if (c.logo){ var t = ((1-p)*100).toFixed(2);
+        c.f.style.clipPath = "inset(" + t + "% 0 0 0)"; c.s.style.top = t + "%"; c.s.style.opacity = (p > .02 && p < .995) ? 1 : 0; return; }
       c.lvl.setAttribute("y", y.toFixed(2)); c.lvl.setAttribute("height", (BASE-y+1).toFixed(2));
       c.surf.setAttribute("y", y.toFixed(2)); c.surf.style.opacity = (p > .02 && p < .995) ? 1 : 0;
     });
@@ -1065,10 +1071,10 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   $("#coachback").addEventListener("click", function(){ show("levels"); });
   $$("#starters button").forEach(function(b){ b.addEventListener("click", function(){ ask(b.textContent); }); });
   $("#askform").addEventListener("submit", function(e){ e.preventDefault(); var v = $("#askin").value.trim(); $("#askin").value = ""; $("#askin").blur(); ask(v); });
-  /* the pairing screen fills its curve the same way Level 1 complete does */
+  /* the pairing screen: the real curve starts pending and takes only its first small fill
+     (John, 2026-10-23: results within 24 hours at about 12.5 percent confidence, full over the first week) */
   show = (function(orig){ return function(id){ orig(id);
-    if (id === "pair"){ var pb = $("#pair .curvebox"); pb.classList.remove("full"); cur = progressFor(0); drawCurve(cur);
-      setTimeout(function(){ setProgress(1, 1800, function(){ pb.classList.add("full"); }); }, 300); } }; })(show);
+    if (id === "pair"){ cur = 0; drawCurve(0); setTimeout(function(){ setProgress(0.125, 1400); }, 300); } }; })(show);
   window.__mhBasics = function(){ return basics; };
   window.__mh = {answers:function(){ return ans; }, read:readFor, questions:QS, sample:sample,
     set:function(k, v){ opt[k] = v; reset(); }, lines:{world:worldLine, drain:drainLine, want:wantWords, style:styleLine}};
