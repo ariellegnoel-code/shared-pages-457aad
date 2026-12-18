@@ -226,6 +226,9 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 .back svg,.chev{width:18px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .top-bar .sp{width:40px}
 .back.float{position:absolute;top:58px;left:20px;z-index:5}
+.pager{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:45;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pager svg{width:20px;fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pager.prev{left:6px}.pager.next{right:6px}.pager:active{transform:scale(.92)}
 .segs{display:flex;gap:6px;padding:4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 .segs button{flex:1;padding:9px 0;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .segs button.on{background:var(--cta);color:var(--cta-text)}
@@ -740,6 +743,8 @@ html[data-mode=free] .cashonly{display:none!important}
       <span class="fine">GHIN connection is subject to approval.</span>
     </div></div>
 
+    <button class="pager prev" data-page="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="pager next" data-page="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <nav class="tabs" id="tabs">
       <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>HOME</button>
       <button data-go="follow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></svg>LIVE</button>
@@ -756,6 +761,7 @@ const phone=$('#phone'), root=document.documentElement;
 const buzz=p=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(p)}catch(e){}};
 const PARENT={rankings:'club',sports:'club',events:'club',live:'follow',scorecard:'follow',recap:'follow',score:'follow',courses:'home',games:'home',history:'account'};
 let hist=[];
+const ORDER=['splash','login','home','courses','games','score','follow','invite','join','live','scorecard','recap','club','rankings','events','sports','history','account','setup1'];
 let splashTimer, balance=240, pending=0, bet=null, mode='cash', pts=1240, paySet=false, askThen=null, cur='';
 const SIDE={David:95,Butch:115,'a halve':30};
 const U=n=>mode==='free'?n+' pts':'$'+n;
@@ -835,9 +841,10 @@ function placeBet(){
   },3600);
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode],[data-open="ask"]');
+  const t=e.target.closest('[data-page],[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode],[data-open="ask"]');
   if(!t)return;
   const shut=()=>$$('.sheet').forEach(s=>s.classList.remove('on'));
+  if(t.dataset.page){const o=ORDER,i=o.indexOf(cur);shut();$('#win').classList.remove('on');go(o[((i<0?0:i)+ +t.dataset.page+o.length)%o.length]);return}
   if(t.dataset.step){const b=$('b',t.parentNode);b.textContent=Math.max(1,Math.min(12,+b.textContent+ +t.dataset.step));buzz(8);return}
   if(t.id==='saveHole'){const h=+$('#shole').textContent;$('#saved').textContent=`Hole ${h} saved. 38 watching just saw it.`;$('#shole').textContent=h+1;t.textContent='Save hole '+(h+1);$$('#score .step b').forEach(b=>b.textContent=4);buzz(20);return}
   if(t.dataset.setmode)return setMode(t.dataset.setmode);
