@@ -260,6 +260,32 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 @media (max-width:560px){#invite .date{margin-top:64px}#join{padding-top:calc(env(safe-area-inset-top) + 14px)}}
 .side nav a{padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--text);text-decoration:none;font-weight:600}
 
+/* setup, courses, games, follow, events, history */
+.setup{padding:50px 22px 34px;justify-content:space-between}
+.setup h1{font-family:var(--serif);font-stretch:112%;font-size:26px;font-weight:800;line-height:1.15;margin:20px 0 18px}
+.setup .acts{display:flex;flex-direction:column;gap:11px}
+.prog{display:flex;gap:6px;margin-top:14px}.prog i{flex:1;height:4px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--brass)}
+.photo{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:1.5px dashed var(--brass);margin:4px auto 8px}
+.photo svg{width:30px;fill:none;stroke:var(--brass);stroke-width:1.6;stroke-linejoin:round}
+.field{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-top:10px;font-size:15px;font-weight:600}
+.field small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-bottom:1px}
+.field .chev{opacity:.5}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{height:64px;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
+.pay button.on{background:var(--cta);color:var(--cta-text);border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{padding:18px 8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:center;font-weight:700;font-size:15.5px;font-family:var(--serif);font-stretch:108%}
+.game small{display:block;font-family:var(--sans);font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
+.find{display:flex;gap:8px;margin-bottom:14px}
+.find div{flex:1;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14.5px}
+.find .btn{width:auto;height:auto;padding:0 20px;font-size:15px;border-radius:14px}
+.stat2{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;margin-bottom:14px;text-align:center}
+.stat2 .card{margin:0;font-size:12px;color:var(--muted)}
+.stat2 b{display:block;font-family:var(--serif);font-stretch:112%;font-size:22px;font-weight:800;color:var(--text);margin-top:4px;font-variant-numeric:lining-nums tabular-nums}
+.toggle{width:46px;height:28px;border-radius:99px;background:var(--cypress);position:relative;flex:none}.toggle:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:var(--ivory)}
+.card[data-go],.link-row[data-go],.game{cursor:pointer}
+@media (max-width:560px){.setup{padding-top:calc(env(safe-area-inset-top) + 14px)}}
+
 @media (max-width:820px){.stage{gap:0;padding:0}.side{display:none}}
 @media (max-width:560px){
   .phone-wrap,.phone{width:100vw;height:100dvh;transform:none!important}
@@ -281,10 +307,11 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
     </div>
     <div class="seg" id="themeSeg"><button data-t="dark">Dark</button><button data-t="light">Light</button></div>
     <nav id="jump">
-      <button data-go="splash">Open</button><button data-go="login">Log in</button><button data-go="home">Home</button>
+      <button data-go="splash">Open</button><button data-go="login">Log in</button><button data-go="setup1">Set up</button><button data-go="home">Home</button>
+      <button data-go="courses">Course</button><button data-go="games">Games</button><button data-go="follow">Follow</button>
       <button data-go="invite">Sent a round</button><button data-go="join">Join in</button><button data-go="live">Live</button>
       <button data-go="scorecard">Scorecard</button><button data-go="recap">Recap</button><button data-go="club">Club</button>
-      <button data-go="rankings">Rankings</button><button data-go="sports">Sports</button><button data-go="account">Account</button>
+      <button data-go="rankings">Rankings</button><button data-go="events">Events</button><button data-go="sports">Sports</button><button data-go="history">History</button><button data-go="account">Account</button>
       <a href="all/">All screens</a>
     </nav>
   </aside>
@@ -314,7 +341,7 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
       <div class="acts">
         <button class="btn" data-go="home"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.800-.9-3-.800c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.800 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.200 0 2-1.100 2.800-2.200.900-1.300 1.200-2.500 1.300-2.600-.100 0-2.500-1-2.500-3.900zM14.100 5.800c.600-.800 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>Continue with Apple</button>
         <button class="btn ghost" data-go="home">Continue with phone</button>
-        <button class="btn ghost" data-go="home">Create an account</button>
+        <button class="btn ghost" data-go="setup1">Create an account</button>
         <small>Sample screens. Paid play only where permitted, 21+.</small>
       </div>
     </section>
@@ -369,7 +396,7 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
     </section>
 
     <section class="screen" id="live">
-      <div class="top-bar"><h1>Live</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.500h2"/></svg><span data-bal>$240.00</span></button></div>
+      <div class="top-bar"><button class="back" data-go="follow" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Live</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.500h2"/></svg><span data-bal>$240.00</span></button></div>
       <div class="scroll">
         <div class="card feature" style="cursor:default">
           <div class="t"><span class="live-dot"></span>Hole 13 · Par 4 · <span id="watch">38</span> watching</div>
@@ -433,6 +460,7 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
         <h2>Find a game</h2>
         <div class="card row"><div class="grow"><div class="t">Saturday · 8:10 AM</div><div class="s">Sample Golf Course · Skins · 2 spots open</div></div><button class="wallet-chip" data-sheet>Join</button></div>
         <div class="card row"><div class="grow"><div class="t">Sunday · 1:30 PM</div><div class="s">Sample Golf Course · Dogfight · 5 spots open</div></div><button class="wallet-chip" data-sheet>Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Events</div><div class="s">Member-Guest, Jan 9 · join by code or link</div></div><button class="wallet-chip" data-go="events">View</button></div>
         <div class="card row"><div class="grow"><div class="t">Weekly pick'em</div><div class="s">Butch leads with 10 correct</div></div><button class="wallet-chip" data-go="sports">View</button></div>
       </div>
     </section>
@@ -458,7 +486,11 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
           <div class="tx"><div>Deposit<small>Completed</small></div><b>+$200.00</b></div>
         </div>
         <div class="card">
-          <div class="link-row">GHIN handicap<span>Connect</span></div>
+          <div class="link-row" data-go="history">Game history<span>19 matches</span></div>
+          <div class="link-row">Home club<span>Shade Tree Golf Club</span></div>
+          <div class="link-row">Payment links<span>Cash App</span></div>
+          <div class="link-row">Push notifications<i class="toggle"></i></div>
+          <div class="link-row" data-go="setup3">GHIN handicap<span>Connect</span></div>
           <div class="link-row">DraftKings account<span>Coming soon</span></div>
           <div class="link-row">Limits and controls<span>Set</span></div>
         </div>
@@ -566,6 +598,82 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
       </div>
     </section>
 
+    <section class="screen setup" id="setup1">
+      <div><div class="prog"><i class="on"></i><i></i><i></i></div><h1>Set up your profile.</h1>
+        <button class="photo" aria-label="Add a photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <div class="s" style="text-align:center;margin-bottom:8px">Add a photo</div>
+        <div class="field"><div class="grow"><small>Name</small>David Leeks</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Age range</small>40 to 49</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Tees</small>Blue</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Home club</small>Shade Tree Golf Club</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="acts"><button class="btn" data-go="setup2">Continue</button></div>
+    </section>
+
+    <section class="screen setup" id="setup2">
+      <div><div class="prog"><i class="on"></i><i class="on"></i><i></i></div><h1>How do you settle up?</h1>
+        <div class="pay" data-radio><button>Venmo</button><button class="on">Cash App</button><button>PayPal</button><button>Cash</button></div>
+        <div class="field"><div class="grow"><small>Cash App tag</small>$davidleeks</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="acts"><button class="btn" data-go="setup3">Continue</button><span class="fine">Wallet payouts only where permitted.</span></div>
+    </section>
+
+    <section class="screen setup" id="setup3">
+      <div><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div><h1>Connect your handicap.</h1>
+        <div class="field"><div class="grow"><small>First name</small>David</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Last name</small>Leeks</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Country</small>USA</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Email on your handicap profile</small>Add email</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="acts"><button class="btn" data-go="home">Connect GHIN</button><button class="btn ghost" data-go="home">Skip, I'll do it later</button><span class="fine">GHIN connection is subject to approval.</span></div>
+    </section>
+
+    <section class="screen" id="courses">
+      <div class="top-bar"><button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Pick a course</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button class="on">Nearby</button><button>Search all</button></div>
+        <div class="card row" data-go="games"><div class="grow"><div class="t">Sample Golf Course</div><div class="s">2.1 miles · Par 72 · Blue, White, Gold</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="card row" data-go="games"><div class="grow"><div class="t">Sample Country Club</div><div class="s">4.8 miles · Par 71 · Members and guests</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="card row" data-go="games"><div class="grow"><div class="t">Sample Links</div><div class="s">7.5 miles · Par 70 · Public</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <span class="fine">Your location is used only while the app is open.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="games">
+      <div class="top-bar"><button class="back" data-go="courses" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Pick a game</h1><span class="sp"></span></div>
+      <div class="scroll"><div class="grid2"><div class="game" data-sheet>Play Golf<small>1 to 5 players</small></div><div class="game" data-sheet>Dogfight<small>Any size group</small></div><div class="game" data-sheet>Skins<small>Up to 5 players</small></div><div class="game" data-sheet>Nassau<small>2 to 4 players</small></div><div class="game" data-sheet>Wolf<small>4 to 5 players</small></div><div class="game" data-sheet>Banker<small>3 or more players</small></div><div class="game" data-sheet>Match Play<small>2 players</small></div><div class="game" data-sheet>Round Robin<small>4 players</small></div><div class="game" data-sheet>2 Man Low Ball<small>4 players</small></div><div class="game" data-sheet>2 Man Scramble<small>4 or 6 players</small></div></div></div>
+    </section>
+
+    <section class="screen" id="follow">
+      <div class="top-bar"><h1>Live</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/></svg><span data-bal>$240.00</span></button></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button>My games</button><button class="on">Follow</button><button>Upcoming</button></div>
+        <div class="card feature" data-go="live"><div class="row"><div class="grow"><div class="t"><span class="live-dot"></span>David vs. Butch</div><div class="s">Match play · Hole 13 · 38 watching</div></div><div class="t">$240 pot</div></div><button class="pillbtn">Follow live</button></div>
+        <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Patrick's Wolf game</div><div class="s">Patrick, Marcus, TJ, Ray · Hole 6</div></div><div class="t">$20</div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="live">Follow live</button></div>
+        <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Kevin's Skins</div><div class="s">Kevin, AJ + 3 · Hole 2</div></div><div class="t">$5</div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="live">Follow live</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="events">
+      <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Events</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="find"><div>Enter invite code or link</div><button class="btn">Find</button></div>
+        <div class="segs" data-radio><button class="on">All</button><button>Upcoming</button><button>Today</button></div>
+        <div class="card row"><div class="grow"><div class="t">Shade Tree Member-Guest</div><div class="s">Sat, Jan 9 · Sample Golf Course · 24 of 40 spots</div></div><button class="mini" data-sendto="Joined">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Saturday Dogfight</div><div class="s">Every Saturday · 8:10 AM · 12 in</div></div><button class="mini" data-sendto="Joined">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Club Championship Qualifier</div><div class="s">Sat, Feb 6 · Stroke play · Attested rounds only</div></div><button class="mini" data-sendto="Joined">Join</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="history">
+      <div class="top-bar"><button class="back" data-go="account" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>History</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button class="on">Games</button><button>Tournaments</button><button>Events</button></div>
+        <div class="stat2"><div class="card">Matches<b>19</b></div><div class="card">Winnings and losses<b>+$410 · −$165</b></div></div>
+        <div class="segs" data-radio><button class="on">All time</button><button>This year</button><button>Last year</button></div>
+        <div class="card">
+          <div class="tx"><div>Match play vs. Butch<small>Sample Golf Course · Won 2 &amp; 1</small></div><b>+$25.00</b></div>
+          <div class="tx"><div>Skins, Saturday<small>Sample Golf Course · 4 skins</small></div><b>+$60.00</b></div>
+          <div class="tx"><div>Nassau vs. Patrick<small>Sample Links · Lost the back</small></div><b>−$20.00</b></div>
+          <div class="tx"><div>Wolf, 5 players<small>Sample Country Club · 2nd</small></div><b>+$15.00</b></div>
+        </div>
+      </div>
+    </section>
+
     <div class="win" id="win">
       <svg class="mark"><use href="#mark"/></svg>
       <div class="big" id="winAmt">+$100</div>
@@ -598,8 +706,8 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 
     <nav class="tabs" id="tabs">
       <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>HOME</button>
-      <button data-go="live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></svg>LIVE</button>
-      <button class="plus" data-sheet aria-label="Create a game"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button data-go="follow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></svg>LIVE</button>
+      <button class="plus" data-go="courses" aria-label="Create a game"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button data-go="club"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.200"/><circle cx="17" cy="10" r="2.400"/><path d="M3 19c.500-3.200 3-5 6-5s5.500 1.800 6 5M16 14.500c2.400 0 4.300 1.400 5 4"/></svg>CLUB</button>
       <button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.500 20c.800-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg>ACCOUNT</button>
     </nav>
@@ -610,7 +718,7 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const phone=$('#phone'), root=document.documentElement;
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const PARENT={rankings:'club',sports:'club',scorecard:'live',recap:'live'};
+const PARENT={rankings:'club',sports:'club',events:'club',live:'follow',scorecard:'follow',recap:'follow',courses:'home',games:'home',history:'account'};
 let splashTimer, balance=240, pending=0, bet=null;
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2);
 
@@ -620,7 +728,7 @@ function setTheme(t,keep){root.dataset.theme=t;$$('#themeSeg button').forEach(b=
 function go(name){
   clearTimeout(splashTimer);
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id===name));
-  phone.classList.toggle('app',!['splash','login','invite','join'].includes(name));
+  phone.classList.toggle('app',!['splash','login','invite','join','setup1','setup2','setup3'].includes(name));
   $$('#tabs button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===(PARENT[name]||name)));
   $$('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
   if(name==='splash'){const s=$('#splash');s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
