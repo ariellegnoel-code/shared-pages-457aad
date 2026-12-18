@@ -41,6 +41,11 @@ h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin:30px 0 6px;color
 .asset{font-size:13px;color:var(--text2)}
 .cap{margin-top:8px;font-size:15px;white-space:pre-line;border-left:2px solid var(--gold);padding-left:10px}
 .who{font-size:13px;color:var(--text2);margin-top:6px}
+.post{display:flex;gap:14px;align-items:flex-start}
+.body{flex:1;min-width:0}
+.th{width:120px;flex:none;border-radius:10px;border:1px solid var(--line);display:block}
+.th.none{height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;color:var(--gold);background:rgba(221,192,125,.06);border-style:dashed;padding:8px}
+@media(max-width:520px){.post{flex-direction:column}.th{width:100%;max-width:340px;margin:0 auto}.th.none{height:80px;max-width:none;width:100%}}
 footer{color:var(--text2);font-size:13px;text-align:center;margin-top:36px}
 </style>
 </head>
@@ -117,11 +122,14 @@ const P=[
 ['Mon Feb 15','ig','Event day: live stories all day','Phone video and photos','wait','Live from Mulholland Hills.'],
 ['Tue Feb 16','ig','Recap and thank you','Event photos, carousel','wait','Thank you for the first GodWave Invitational. 🤍'],
 ];
+const IMG={'Player card: Geena Martinez':'geena','The Guest List':'guest','VIP Invitation card (story only)':'../z6x1ac3s91df/vip','LinkedIn: Super Bowl Monday':'li-sbm','Player card: Tommy Brown':'tommy','Partner: B.A.G.':'bag','Family and Community':'family','Player card: Matt Barnes':'matt','LinkedIn: The Guest List':'li-guest','Partner: Darts Only Golf':'darts','The Experience':'experience','Player card: Chris Staples':'chris','Player card: Shake Phelps':'shake','Player Invitation card (story only)':'../z6x1ac3s91df/player','LinkedIn: The Experience':'li-exp','Partner: Champagne Therapy Music Group':'ctmg','The Champagne Cup':'champagne','Player card: Steve Haas':'steve','Partner Invitation card (story only)':'../z6x1ac3s91df/partner','LinkedIn: Giving Back':'li-give','Partner: Compton Country Club Initiative':'cci','Player card: Carvin Winans':'carvin','Spectator Invitation card (story only)':'../z6x1ac3s91df/spectator','LinkedIn: The Champagne Cup':'li-champ','Partner: Therabody':'thera','Partner: Ping':'ping','LinkedIn: Family and Community':'li-family','Partner: Faith Is The Culture':'fitc','Partner: Elevate Collection':'elevate'};
+const src=k=>k.startsWith('../')?k+'.jpg':'img/'+k+'.jpg';
 const lab={ig:'Instagram',li:'LinkedIn',st:'Story'},sl={ready:'Ready',build:'To be made',wait:'Waits'};
 function draw(f){let h='';for(const p of P){if(p.length===1){h+='<h2>'+p[0]+'</h2>';continue}
 const [d,pl,w,a,s,c]=p;if(f==='ig'&&pl==='li')continue;if(f==='li'&&pl!=='li')continue;if(f==='build'&&s!=='build')continue;
 const who=pl==='li'?'Arielle posts on LinkedIn':(w.startsWith('Player')||w.startsWith('Partner'))?'Arielle schedules · Miracle sends them the file 3 days before':'Arielle schedules';
-h+=`<div class="post"><div class="top"><span class="day">${d}</span><span class="tags"><span class="t ${pl}">${lab[pl]}</span><span class="t ${s}">${sl[s]}</span></span></div><div class="what">${w}</div><div class="asset">${a}</div><div class="cap">${c.replace(/</g,'&lt;')}</div><div class="who">${who}</div></div>`}
+const im=IMG[w]?`<img class="th" loading="lazy" src="${src(IMG[w])}" alt="${w}">`:`<div class="th none">${s==='wait'?'Made when confirmed':'To be made'}</div>`;
+h+=`<div class="post">${im}<div class="body"><div class="top"><span class="day">${d}</span><span class="tags"><span class="t ${pl}">${lab[pl]}</span><span class="t ${s}">${sl[s]}</span></span></div><div class="what">${w}</div><div class="asset">${a}</div><div class="cap">${c.replace(/</g,'&lt;')}</div><div class="who">${who}</div></div></div>`}
 document.getElementById('list').innerHTML=h}
 document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.f)});
 draw('all');
