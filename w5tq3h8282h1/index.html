@@ -441,7 +441,7 @@ html[data-mode=free] .cashonly{display:none!important}
           </div>
           <div class="chips" id="chips"><button data-a="10">$10</button><button data-a="25">$25</button><button data-a="50" class="on">$50</button><button data-a="100">$100</button></div>
           <button class="btn" id="place">Put $50 in the pot</button>
-          <div class="note2 cashonly">Members split the pot. No house, no odds.</div>
+          <div class="note2 cashonly">Proposed feature, shown for illustration. Members split the pot, no house, no odds. Subject to legal and partner approval.</div>
           <div class="note2 freeonly">Paid play is not open in your state yet, so this pot is points.</div>
         </div>
 
@@ -473,8 +473,8 @@ html[data-mode=free] .cashonly{display:none!important}
         </div>
         <div class="card row" data-tip="Group chats open here in the full app."><div class="grow"><div class="t">My group chats</div><div class="s">Saturday Skins · Member-Guest crew · 3 unread</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
         <h2>Find a game</h2>
-        <div class="card row"><div class="grow"><div class="t">Saturday · 8:10 AM</div><div class="s">Sample Golf Course · Skins · 2 spots open</div></div><button class="wallet-chip" data-sheet>Join</button></div>
-        <div class="card row"><div class="grow"><div class="t">Sunday · 1:30 PM</div><div class="s">Sample Golf Course · Dogfight · 5 spots open</div></div><button class="wallet-chip" data-sheet>Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Saturday · 8:10 AM</div><div class="s">Sample Golf Course · Skins · 2 spots open</div></div><button class="wallet-chip" data-sheet data-game="Skins">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Sunday · 1:30 PM</div><div class="s">Sample Golf Course · Dogfight · 5 spots open</div></div><button class="wallet-chip" data-sheet data-game="Dogfight">Join</button></div>
         <div class="card row"><div class="grow"><div class="t">Events</div><div class="s">Member-Guest, Jan 9 · join by code or link</div></div><button class="wallet-chip" data-go="events">View</button></div>
         <div class="card row"><div class="grow"><div class="t">Weekly pick'em</div><div class="s">Butch leads with 10 correct</div></div><button class="wallet-chip" data-go="sports">View</button></div>
       </div>
@@ -710,11 +710,11 @@ html[data-mode=free] .cashonly{display:none!important}
       <div class="grab"></div>
       <h2>Create a game</h2>
       <div class="link-row">Course and tees<span>Sample Course · Blue</span></div>
-      <div class="link-row">Players<span>David, Butch + 2</span></div>
+      <div class="link-row">Players<span id="gPlayers">David, Butch + 2</span></div>
       <div class="link-row">Rules and handicaps<span>Review</span></div>
       <div class="link-row" style="border:0">Format</div>
       <div class="fmt" id="fmt"><button class="on">Skins</button><button>Nassau</button><button>Banker</button><button>Match play</button><button>Dogfight</button></div>
-      <div class="link-row" style="border:0;padding-top:0">Stakes<span>$5 a skin</span></div>
+      <div class="link-row" style="border:0;padding-top:0">Stakes<span id="gStakes">$5 a skin</span></div>
       <button class="btn" data-go="score" data-closesheet style="margin-top:10px">Tee it up</button>
     </div></div>
 
@@ -864,6 +864,9 @@ document.addEventListener('click',e=>{
 });
 let after=null,welcomed=false,bannerT;
 function enter(){const to=after||'home';after=null;go(to);if(to==='live')toast('You are in. Back at the match.');else if(!welcomed){welcomed=true;bannerT=setTimeout(()=>$('#banner').classList.add('on'),1500)}}
+const GAMES={'play golf':['David + 3',0,''],'dogfight':['12 in the group',10,'a player'],'skins':['David, Butch + 2',5,'a skin'],'nassau':['David, Butch + 2',10,'front, back and total'],'wolf':['David, Butch + 2',2,'a point'],'banker':['David, Butch + 1',2,'a point'],'match play':['David vs. Butch',25,'the match'],'round robin':['David, Butch + 2',5,'a point'],'2 man low ball':['David, Butch + 2',10,'a team'],'2 man scramble':['David, Butch + 2',10,'a team']};
+function setGame(n){const k=n.toLowerCase(),g=GAMES[k]||GAMES.skins,bs=$$('#fmt button');let b=bs.find(x=>x.textContent.toLowerCase()===k);if(!b){b=bs[0];b.textContent=n}bs.forEach(x=>x.classList.toggle('on',x===b));$('#gPlayers').textContent=g[0];$('#gStakes').textContent=g[1]?U(g[1])+' '+g[2]:'No stakes'}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-sheet]');if(o)setGame(o.dataset.game||o.firstChild.textContent.trim());const c=e.target.closest('#fmt button');if(c)setGame(c.textContent)},true);
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 const HANDLED='[data-go],[data-toggle],[data-sheet],[data-like],[data-closewin],[data-closesheet],#themeSeg button,#opts button,#chips button,#fmt button,#place,#splash,#invite,[data-open],[data-sendto],[data-radio] button,[data-page],[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode]';
 document.addEventListener('click',e=>{
