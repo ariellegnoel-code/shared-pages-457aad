@@ -225,6 +225,7 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 .back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
 .back svg,.chev{width:18px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .top-bar .sp{width:40px}
+.back.float{position:absolute;top:58px;left:20px;z-index:5}
 .segs{display:flex;gap:6px;padding:4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 .segs button{flex:1;padding:9px 0;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .segs button.on{background:var(--cta);color:var(--cta-text)}
@@ -301,7 +302,7 @@ html[data-mode=free] .cashonly{display:none!important}
   .phone-wrap,.phone{width:100vw;height:100dvh;transform:none!important}
   .phone{border-radius:0;box-shadow:none}
   .status{display:none}.screen{padding-top:calc(env(safe-area-inset-top) + 10px)}
-  #splash{padding:0}.themebtn{top:calc(env(safe-area-inset-top) + 16px)}
+  #splash{padding:0}.themebtn,.back.float{top:calc(env(safe-area-inset-top) + 16px)}
 }
 </style>
 </head>
@@ -322,7 +323,6 @@ html[data-mode=free] .cashonly{display:none!important}
       <button data-go="invite">Sent a round</button><button data-go="join">Join in</button><button data-go="live">Live</button>
       <button data-go="scorecard">Scorecard</button><button data-go="recap">Recap</button><button data-go="club">Club</button>
       <button data-go="rankings">Rankings</button><button data-go="events">Events</button><button data-go="sports">Sports</button><button data-go="history">History</button><button data-go="account">Account</button>
-      <a href="all/">All screens</a>
     </nav>
   </aside>
 
@@ -339,6 +339,7 @@ html[data-mode=free] .cashonly{display:none!important}
     </section>
 
     <section class="screen" id="login">
+      <button class="back float" data-go="splash" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="themebtn" data-toggle aria-label="Dark or light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
       <div class="top">
         <div class="lockup">
@@ -372,14 +373,14 @@ html[data-mode=free] .cashonly{display:none!important}
       <div class="scroll">
         <div class="card post">
           <div class="head row"><div class="av b">BU</div><div class="grow"><div class="t">Butch + 3 friends</div><div class="s">Sample Golf Course · 2h</div></div></div>
-          <svg class="art" style="height:290px" viewBox="0 0 320 290" preserveAspectRatio="xMidYMid slice"><rect width="320" height="290" fill="#E7DFC2"/><circle cx="238" cy="92" r="30" fill="#F5F0E3"/><path d="M0 180 Q80 140 170 170 T320 158 V290 H0Z" fill="#817657"/><path d="M0 212 Q90 172 190 204 T320 192 V290 H0Z" fill="#3D4839"/><path d="M0 252 Q120 222 320 246 V290 H0Z" fill="#24241F"/><g fill="#24241F"><rect x="82" y="130" width="8" height="84"/><ellipse cx="86" cy="112" rx="54" ry="32"/><ellipse cx="54" cy="128" rx="30" ry="18"/><ellipse cx="120" cy="128" rx="32" ry="18"/></g><path d="M246 160v52" stroke="#F5F0E3" stroke-width="2"/><path d="M246 160l20 8-20 8z" fill="#F5F0E3"/></svg>
+          <svg class="art" data-go="live" role="img" aria-label="Live round, hole 13" style="aspect-ratio:352/290;cursor:pointer" viewBox="0 0 352 290" font-family="Inter,-apple-system,system-ui,sans-serif"><rect width="352" height="290" fill="#3D4839"/><path d="M66 214C84 150 170 176 196 128S250 92 268 86" fill="none" stroke="#E7DFC2" stroke-opacity=".2" stroke-width="56" stroke-linecap="round"/><ellipse cx="270" cy="84" rx="36" ry="27" fill="#E7DFC2" fill-opacity=".42"/><g fill="#F5F0E3" fill-opacity=".85"><ellipse cx="224" cy="56" rx="13" ry="7"/><ellipse cx="312" cy="112" rx="11" ry="7"/><ellipse cx="112" cy="138" rx="13" ry="8"/></g><rect x="54" y="208" width="26" height="12" rx="3" fill="#817657"/><path d="M67 212L150 172 226 112 266 88" fill="none" stroke="#F5F0E3" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M270 84V54" stroke="#F5F0E3" stroke-width="2"/><path d="M270 54l18 7-18 7z" fill="#F5F0E3"/><circle cx="120" cy="188" r="13" fill="#817657" stroke="#F5F0E3" stroke-width="2"/><text x="120" y="191.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F5F0E3">TJ</text><circle cx="150" cy="172" r="13" fill="#3D4839" stroke="#F5F0E3" stroke-width="2"/><text x="150" y="175.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F5F0E3">MN</text><circle cx="196" cy="140" r="13" fill="#E7DFC2" stroke="#F5F0E3" stroke-width="2"/><text x="196" y="143.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#24241F">PA</text><circle cx="226" cy="112" r="13" fill="#817657" stroke="#F5F0E3" stroke-width="2"/><text x="226" y="115.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F5F0E3">BU</text><rect x="14" y="14" width="62" height="26" rx="13" fill="#24241F" fill-opacity=".88"/><circle cx="28" cy="27" r="3.5" fill="#E7DFC2" style="animation:pulse 1.4s infinite"/><text x="37" y="31" font-size="10.5" font-weight="700" letter-spacing="1" fill="#F5F0E3">LIVE</text><rect x="246" y="14" width="92" height="26" rx="13" fill="#24241F" fill-opacity=".88"/><text x="292" y="31" text-anchor="middle" font-size="11" font-weight="600" fill="#F5F0E3">38 watching</text><rect y="244" width="352" height="46" fill="#24241F" fill-opacity=".92"/><text x="16" y="272" font-size="13" font-weight="700" fill="#F5F0E3">Hole 13 · Par 4</text><text x="336" y="272" text-anchor="end" font-size="12" font-weight="500" fill="#F5F0E3" fill-opacity=".7">412 yds</text></svg>
           <div class="acts">
             <button data-like><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><span>24</span></button>
             <button><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>Discuss</button>
             <button><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Share</button>
           </div>
           <p><b>Butch</b> Strong finish on the back nine. 82 and four skins.</p>
-          <p><b>Marcus</b> That tree owes you money.</p>
+          <p><b>Marcus</b> He will owe you money.</p>
           <div class="s" style="padding:0 16px 14px">View all 6 comments</div>
         </div>
 
@@ -522,6 +523,7 @@ html[data-mode=free] .cashonly{display:none!important}
     </section>
 
     <section class="screen" id="join">
+      <button class="back float" data-go="invite" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div>
         <svg class="mark"><use href="#mark"/></svg>
         <h1>Butch sent you a round.</h1>
@@ -615,6 +617,7 @@ html[data-mode=free] .cashonly{display:none!important}
     </section>
 
     <section class="screen setup" id="setup1">
+      <button class="back float" data-go="account" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div><h1>Your profile.</h1>
         <button class="photo" aria-label="Add a photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
         <div class="s" style="text-align:center;margin-bottom:8px">Add a photo</div>
@@ -750,8 +753,9 @@ html[data-mode=free] .cashonly{display:none!important}
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const phone=$('#phone'), root=document.documentElement;
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=p=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(p)}catch(e){}};
 const PARENT={rankings:'club',sports:'club',events:'club',live:'follow',scorecard:'follow',recap:'follow',score:'follow',courses:'home',games:'home',history:'account'};
+let hist=[];
 let splashTimer, balance=240, pending=0, bet=null, mode='cash', pts=1240, paySet=false, askThen=null, cur='';
 const SIDE={David:95,Butch:115,'a halve':30};
 const U=n=>mode==='free'?n+' pts':'$'+n;
@@ -761,8 +765,8 @@ const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2);
 function setTheme(t,keep){root.dataset.theme=t;$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelector('meta[name=theme-color]').content=t==='dark'?'#24241F':'#E7DFC2';
   if(!keep)try{localStorage.setItem('st-theme',t)}catch(e){}}
-function go(name){
-  clearTimeout(splashTimer);cur=name;
+function go(name,isBack){
+  clearTimeout(splashTimer);if(!isBack&&cur&&cur!==name){hist.push(cur);if(hist.length>40)hist.shift()}cur=name;
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id===name));
   phone.classList.toggle('app',!['splash','login','invite','join','setup1','setup2','setup3'].includes(name));
   $$('#tabs button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===(PARENT[name]||name)));
@@ -788,6 +792,7 @@ document.addEventListener('click',e=>{
   if(t.matches('[data-closewin]'))$('#win').classList.remove('on');
   if(t.matches('[data-closesheet]'))$$('.sheet').forEach(s=>s.classList.remove('on'));
   if(t.classList.contains('sheet')){if(e.target===t)t.classList.remove('on');return}
+  if(t.matches('.back')){const prev=hist.pop();go(prev||t.dataset.go,true);return}
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.id==='splash'){go('login');return}
   if(t.id==='invite'){go('join');return}
