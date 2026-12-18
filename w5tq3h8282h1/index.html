@@ -326,7 +326,7 @@ html[data-mode=free] .cashonly{display:none!important}
     </div>
     <div class="seg" id="themeSeg"><button data-t="dark">Dark</button><button data-t="light">Light</button></div>
     <nav id="jump">
-      <button data-go="invite">Notification</button><button data-go="join">Join in</button><button data-go="splash">Open</button><button data-go="login">Sign up</button><button data-go="setup1">Profile</button><button data-go="home">Home</button><button data-go="follow">Live games</button><button data-go="live">Live match</button><button data-go="scorecard">Scorecard</button><button data-go="recap">Recap</button><button data-go="courses">Course</button><button data-go="games">Games</button><button data-go="score">Keep score</button><button data-go="club">Club</button><button data-go="rankings">Rankings</button><button data-go="events">Events</button><button data-go="sports">Sports</button><button data-go="account">Account</button><button data-go="history">History</button>
+      <button data-go="splash">Open</button><button data-go="login">Sign up</button><button data-go="setup1">Profile</button><button data-go="home">Home</button><button data-go="follow">Live games</button><button data-go="live">Live match</button><button data-go="scorecard">Scorecard</button><button data-go="recap">Recap</button><button data-go="courses">Course</button><button data-go="games">Games</button><button data-go="score">Keep score</button><button data-go="club">Club</button><button data-go="rankings">Rankings</button><button data-go="events">Events</button><button data-go="sports">Sports</button><button data-go="account">Account</button><button data-go="history">History</button><button data-go="invite">Notification</button><button data-go="join">Join in</button>
     </nav>
   </aside>
 
@@ -770,7 +770,7 @@ const phone=$('#phone'), root=document.documentElement;
 const buzz=p=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(p)}catch(e){}};
 const PARENT={rankings:'club',sports:'club',events:'club',live:'follow',scorecard:'follow',recap:'follow',score:'follow',courses:'home',games:'home',history:'account'};
 let hist=[];
-const ORDER=['invite','join','splash','login','setup1','home','follow','live','scorecard','recap','courses','games','score','club','rankings','events','sports','account','history'];
+const ORDER=['splash','login','setup1','home','follow','live','scorecard','recap','courses','games','score','club','rankings','events','sports','account','history','invite','join'];
 let splashTimer, balance=240, pending=0, bet=null, mode='cash', pts=1240, paySet=false, askThen=null, cur='';
 const SIDE={David:95,Butch:115,'a halve':30};
 const U=n=>mode==='free'?n+' pts':'$'+n;
@@ -891,7 +891,7 @@ setTheme(q.get('theme')||saved,!!q.get('theme'));setMode(q.get('mode')==='free'?
  const row=(n,a,o)=>{let s=0,h='<tr><td>'+n+'</td>';for(let i=o;i<o+9;i++){const v=a[i];if(v!=null)s+=v;const w=n!=='Par'&&v!=null&&v<(n==='David'?b:d)[i];h+='<td class="'+(w?'w ':'')+(i===12?'cur':'')+'">'+(v??'')+'</td>'}return h+'<td class="tot">'+(s||'')+'</td></tr>'};
  [0,9].forEach((o,k)=>{let h='<tr><th>Hole</th>';for(let i=o;i<o+9;i++)h+='<th>'+(i+1)+'</th>';h+='<th>'+(k?'In':'Out')+'</th></tr>';$('#sc'+(k+1)).innerHTML=h+row('Par',par,o)+row('David',d,o)+row('Butch',b,o)})})();
 if(q.get('show'))setTimeout(()=>$('#'+q.get('show'))?.classList.add('on'),50);
-go(location.hash.slice(1)&&$('#'+location.hash.slice(1)+'.screen')?location.hash.slice(1):'invite');
+go(location.hash.slice(1)&&$('#'+location.hash.slice(1)+'.screen')?location.hash.slice(1):'splash');
 </script>
 </body>
 </html>
