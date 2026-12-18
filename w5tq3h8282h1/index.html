@@ -776,7 +776,7 @@ function paint(){const free=mode==='free';
   $$('[data-m]').forEach(e=>e.textContent=e.dataset.m.split('|')[free?1:0]);
   $('#pending').textContent='Pending results · '+money(pending);
   $$('#chips button').forEach(b=>b.textContent=U(+b.dataset.a));
-  if(!bet){$$('#opts button').forEach(b=>$('small',b).textContent=U(SIDE[b.dataset.n])+' in');$('#pot').textContent=U(240);label()}}
+  $$('#opts button').forEach(b=>$('small',b).textContent=U(SIDE[b.dataset.n]+(bet&&bet.pick===b.dataset.n?bet.a:0))+' in');$('#pot').textContent=U(240+(bet?bet.a:0));if(!bet)label()}
 function setMode(m){mode=m;root.dataset.mode=m;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.setmode===m));paint()}
 function countTo(from,to){const free=mode==='free',set=v=>{if(free)pts=v;else balance=v},t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);set(from+(to-from)*(1-Math.pow(1-k,3)));paint();if(k<1)requestAnimationFrame(f);else{set(to);paint()}})(t0)}
 function addTx(label,sub,amt){const d=document.createElement('div');d.className='tx';d.innerHTML=`<div>${label}<small>${sub}</small></div><b>${(amt>0?'+':'')+money(amt)}</b>`;$('#txs').prepend(d);return d}
@@ -808,9 +808,8 @@ function placeBet(){
   bet={a,win,pick:o.dataset.n};buzz(20);
   let row=null;
   if(free)pts-=a;else{balance-=a;pending=a;row=addTx('Hole 13, '+(bet.pick==='a halve'?'halve':bet.pick),'Pending',-a)}
-  $('small',o).textContent=U(SIDE[bet.pick]+a)+' in';
   paint();
-  $('#pot').textContent=U(240+a);$('#members').textContent='10 members in';$('#barD').style.width=bet.pick==='Butch'?'40%':'53%';
+  $('#members').textContent='10 members in';$('#barD').style.width=bet.pick==='Butch'?'40%':'53%';
   const p=$('#place');p.disabled=true;p.textContent=`You're in · ${U(a)} on ${bet.pick}`;
   $('#betSub').textContent='They are on the green';
   say('You',`${U(a)} on ${bet.pick}`);
