@@ -775,7 +775,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
   (function(){
     var cv = $("#aura"); if (!cv || !cv.getContext) return;
     var g = cv.getContext("2d"), W = cv.width, H = cv.height;
-    var hues = [[255,59,48],[255,149,0],[255,214,10],[48,209,88],[10,132,255],[94,92,230],[191,90,242]];
+    /* Sage and Sand, the Light switch's colors (Arielle, 2026-12-17: the light version "less feminine but still keep
+       the components"): sage, teal, sand and slate in place of the pink and lavender */
+    var hues = [[120,170,140],[0,165,170],[200,175,120],[90,130,170],[150,180,110],[60,110,150],[185,160,110]];
     /* two quiet glows and nothing else: turquoise rising from the bottom left corner, gold lying along the top.
        Each has a soft edge that rolls slowly, like a low wave. The middle of the screen stays black. */
     function waves(t){
