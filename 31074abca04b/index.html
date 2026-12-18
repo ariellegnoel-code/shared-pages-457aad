@@ -846,7 +846,9 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
     var sky = $("#sky"), vn = $("#veins"); if (!sky || !sky.getContext) return;
     var g = sky.getContext("2d"), v = vn.getContext("2d"), W = sky.width, H = sky.height;
     var lines = document.documentElement.hasAttribute("data-wing-lines");
-    var hues = [[255,45,40],[255,140,0],[255,214,10],[40,205,90],[10,132,255],[88,86,235],[180,80,245]];
+    /* Softer Spectrum (Arielle, 2026-12-17: "not as feminine... a little bit more toned down"): the same seven
+       colors, muted and dimmer, so it reads as a quiet glow */
+    var hues = [[200,80,70],[200,130,60],[200,180,80],[70,170,110],[50,120,200],[90,90,180],[140,90,180]];
     function color(u){
       var k = Math.floor(u), f = u - k, a = hues[((k%7)+7)%7], b = hues[(((k+1)%7)+7)%7];
       f = f*f*(3-2*f);
@@ -860,8 +862,8 @@ body.clean .rev, body.clean .revcard, body.clean .revnote{display:none}
         var y = H*(.5 + .44*Math.cos(t*(.027 - .003*k) + k*1.7) + .06*Math.cos(t*.071 + k*2.1));
         var r = H*(.58 + .09*Math.sin(t*.06 + k*1.3));
         var c = color(k + t/40), gr = g.createRadialGradient(x, y, 0, x, y, r);
-        gr.addColorStop(0, "rgba("+c[0]+","+c[1]+","+c[2]+",.58)");
-        gr.addColorStop(.5, "rgba("+c[0]+","+c[1]+","+c[2]+",.17)");
+        gr.addColorStop(0, "rgba("+c[0]+","+c[1]+","+c[2]+",.40)");
+        gr.addColorStop(.5, "rgba("+c[0]+","+c[1]+","+c[2]+",.13)");
         gr.addColorStop(1, "rgba("+c[0]+","+c[1]+","+c[2]+",0)");
         g.fillStyle = gr; g.fillRect(0, 0, W, H);
       }
