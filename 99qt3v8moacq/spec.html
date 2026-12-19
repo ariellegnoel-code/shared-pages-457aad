@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shade Tree App: Build Spec</title>
+<meta name="description" content="Screens, betting rules, data and integrations for the Shade Tree Golf Club app, in three releases.">
+<meta property="og:title" content="Shade Tree App: Build Spec">
+<meta property="og:description" content="Screens, betting rules, data and integrations for the Shade Tree Golf Club app, in three releases.">
+<meta property="og:image" content="https://ariellegnoel-code.github.io/shared-pages-457aad/99qt3v8moacq/preview.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24241F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#24241F;--surface:#2E2E28;--surface2:#383831;--line:rgba(231,223,194,.13);--text:#F5F0E3;--muted:rgba(245,240,227,.64);--parchment:#E7DFC2;--brass:#817657;--cypress:#3D4839;
+--serif:Archivo,"Helvetica Neue",Arial,sans-serif;--sans:Inter,-apple-system,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;font-size:16px}
+a{color:var(--parchment)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+.logo{display:block;width:64%;max-width:260px;margin:6px auto 0}
+h1{font-family:var(--serif);font-stretch:112%;font-weight:800;font-size:30px;line-height:1.1;text-align:center;margin-top:16px}
+.goal{text-align:center;color:var(--muted);margin-top:10px}
+h2{font-family:var(--serif);font-stretch:112%;font-weight:800;font-size:21px;margin:34px 0 12px}
+h3{font-family:var(--serif);font-weight:700;font-size:17px;margin:22px 0 8px;color:var(--parchment)}
+p{margin:8px 0}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.flow{list-style:none;padding:0;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 8px}
+.flow li:before{content:counter(s);font-family:var(--serif);font-weight:800;font-size:20px;width:40px;height:40px;border-radius:50%;background:var(--parchment);color:#24241F;display:grid;place-items:center}
+.flow b{display:block} .flow span{color:var(--muted);font-size:14px}
+.btn{display:block;text-align:center;background:var(--parchment);color:#24241F;font-weight:700;font-size:17px;border-radius:999px;padding:16px;margin:26px 0 0;text-decoration:none}
+h3:first-child{margin-top:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.scr{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}
+.scr img{width:96px;height:200px;object-fit:cover;object-position:top;border-radius:10px;display:block;background:#111}
+.scr h4{font-family:var(--serif);font-weight:700;font-size:16px}
+.scr p,.scr li{font-size:14px} .scr a{font-size:14px;font-weight:600}
+.m{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.toc a{display:inline-block;margin:4px 10px 4px 0;font-size:14px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:34px}
+</style></head><body><main class="wrap">
+<img class="logo" src="logo.jpg" alt="Shade Tree Golf Club">
+
+<h1>Build Spec</h1>
+<p class="goal">Shade Tree Golf Club app: members play, keep score, chat and settle up; fans watch.</p>
+<p class="toc"><a href="#releases">Releases</a><a href="#rules">Betting rules</a><a href="#r1">Release 1 screens</a><a href="#r2">Release 2</a><a href="#r3">Release 3</a><a href="#sheets">Pop-ups</a><a href="#data">Data</a><a href="#int">Integrations</a><a href="#brand">Brand</a><a href="#open">Open questions</a><a href="#quote">What to send back</a></p>
+
+<h2 id="releases">Quote it in three releases</h2>
+<div class="card"><h3>Release 1: play and social, points only</h3><p>Accounts, profiles, courses, games, scoring several games at once, live view, recap with score verification, rankings, group chat, clubs within the club, events, notifications, sharing a round, fans watching by link. No real money: bets and results are points.</p></div>
+<div class="card"><h3>Release 2: money, only after legal sign-off</h3><p>Wallet, deposits and withdrawals, member-to-member bets, settle-up methods, payouts after verification, limits and controls, age and location checks.</p></div>
+<div class="card"><h3>Release 3: extras</h3><p>Live streaming of featured matches, pick'em pools, Instagram story sharing.</p></div>
+<p class="m">Release 1 can launch and grow the club while the money side is reviewed.</p>
+
+<h2 id="rules">Betting rules</h2>
+<ol>
+<li>Bets are on the Front 9, the Back 9 or the Overall match. Never on a single hole.</li>
+<li>Members bet each other. There is no house and no odds.</li>
+<li>A member posts a bet. It waits until another member takes the other side, then it is matched.</li>
+<li>A bet is either heads up or with handicaps counted.</li>
+<li>Every bet locks when the match starts.</li>
+<li>Live betting is open only on featured Shade Tree matches.</li>
+<li>A members' own game takes bets only if registered at least 30 minutes before tee off. Members get an alert when it is registered.</li>
+<li>Every player joins and confirms the round, and each player's money is in before the first tee.</li>
+<li>After the round, both players verify the scores. Nothing pays out until they agree. If they cannot agree, the club decides.</li>
+<li>Fans can watch everything public. Only members can bet.</li>
+<li>Rankings use verified rounds only.</li>
+</ol>
+
+<h2 id="r1">Release 1 screens</h2>
+<div class="scr"><img src="s/splash.jpg" alt="Opening screen" loading="lazy"><div><h4>Opening screen</h4><p>Logo while the app loads.</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#splash">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/login.jpg" alt="Sign in" loading="lazy"><div><h4>Sign in</h4><p>Sign in with Apple or phone number, create an account, or continue as a fan. Shows the 21+ and permitted-states notice.</p><p class=m>Actions: Continue with Apple · Continue with phone · Watch as a fan</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#login">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/setup1.jpg" alt="Profile setup" loading="lazy"><div><h4>Profile setup</h4><p>Photo, name, exact age, city, GHIN number (fills the handicap), tees, home club. Link to get a handicap through Shade Tree.</p><p class=m>Actions: Save profile · Get a handicap</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#setup1">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/home.jpg" alt="Home" loading="lazy"><div><h4>Home</h4><p>Wallet balance at the top, live friends in rings, the feed of rounds, the next upcoming match, the featured match card, posted results.</p><p class=m>Actions: Watch live · Bet this match · Discuss · Challenge</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#home">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/follow.jpg" alt="Live" loading="lazy"><div><h4>Live</h4><p>Tabs for Live now, Upcoming and My games. Featured match, members' games (bets locked), matches open for bets, register your own game for bets.</p><p class=m>Actions: Watch and bet · Remind me · Register it for bets</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#follow">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/live.jpg" alt="Live match" loading="lazy"><div><h4>Live match</h4><p>Featured match: hole-by-hole board, who is up, match chat, matched bets total, open scorecard, send this round, watch the stream.</p><p class=m>Actions: Open scorecard · Send this round · Watch the stream</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#live">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/courses.jpg" alt="Pick a course" loading="lazy"><div><h4>Pick a course</h4><p>Nearby courses by location, with par and tees. Search all.</p><p class=m>Actions: Pick course</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#courses">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/games.jpg" alt="Pick a game" loading="lazy"><div><h4>Pick a game</h4><p>Ten formats: Play Golf, Dogfight, Skins, Nassau, Wolf, Banker, Match Play, Round Robin, 2 Man Low Ball, 2 Man Scramble.</p><p class=m>Actions: Pick one or more</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#games">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/score.jpg" alt="Keep score" loading="lazy"><div><h4>Keep score</h4><p>Enter each player's score once per hole; it counts in every game in the round (match play, net match, skins, birdie pot). Handicaps shown.</p><p class=m>Actions: Save hole · Post round</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#score">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/scorecard.jpg" alt="Scorecard" loading="lazy"><div><h4>Scorecard</h4><p>Full front nine and back nine card for the round.</p><p class=m>Actions: Send this round · Finish round</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#scorecard">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/recap.jpg" alt="Round recap" loading="lazy"><div><h4>Round recap</h4><p>Final result per game, both players verify scores, payouts listed per game, dispute a score.</p><p class=m>Actions: Confirm these scores · Dispute a score · Post to feed</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#recap">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/rankings.jpg" alt="Rankings" loading="lazy"><div><h4>Rankings</h4><p>Friends, local and platform leaderboards from verified rounds only. Head to head record and money won or lost by opponent. Find an opponent nearby.</p><p class=m>Actions: Challenge</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#rankings">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/club.jpg" alt="The Clubhouse" loading="lazy"><div><h4>The Clubhouse</h4><p>Group chats, rankings, clubs within the club, start a group, find a game, events, weekly pick'em.</p><p class=m>Actions: Open a chat · View a group · Start a group · Join a game</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#club">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/chat.jpg" alt="Group chat" loading="lazy"><div><h4>Group chat</h4><p>Chat per group. Visitors to another group's chat can watch, challenge or ask to join.</p><p class=m>Actions: Send message</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#chat">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/group.jpg" alt="A group page" loading="lazy"><div><h4>A group page</h4><p>One approved group: its chat, events, rounds and pick'em. Visitors can ask to join or challenge it.</p><p class=m>Actions: Ask to join · Challenge them</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#group">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/events.jpg" alt="Events" loading="lazy"><div><h4>Events</h4><p>Club events with spots left; join by invite code or link.</p><p class=m>Actions: Join · Ask to join</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#events">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/history.jpg" alt="History" loading="lazy"><div><h4>History</h4><p>Every game, tournament and event, with winnings and losses by period.</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#history">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/invite.jpg" alt="Notifications" loading="lazy"><div><h4>Notifications</h4><p>Lock-screen alerts: a friend sent you a live round; a match is open for bets and locks at tee off.</p><p class=m>Actions: Tap to open the round</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#invite">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/join.jpg" alt="Join a round" loading="lazy"><div><h4>Join a round</h4><p>Opened from a shared link. Join in as a member, or just watch as a fan in any browser.</p><p class=m>Actions: Join in · Just watch</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#join">Open in the mockup</a></div></div>
+<h2 id="r2">Release 2 screens</h2>
+<div class="scr"><img src="s/match.jpg" alt="Upcoming match bet board" loading="lazy"><div><h4>Upcoming match bet board</h4><p>Member-to-member bets on Front 9, Back 9 or Overall, heads up or with handicaps. A bet waits until another member takes it, and the board closes at tee off.</p><p class=m>Actions: Post a bet · Take a bet · Alert me</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#match">Open in the mockup</a></div></div>
+<div class="scr"><img src="s/account.jpg" alt="Account and wallet" loading="lazy"><div><h4>Account and wallet</h4><p>Profile stats, play for money or points, balance, deposit and withdraw, transactions, GHIN, money by opponent, limits and controls.</p><p class=m>Actions: Deposit · Withdraw · Set limits</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#account">Open in the mockup</a></div></div>
+<h2 id="r3">Release 3 screens</h2>
+<div class="scr"><img src="s/sports.jpg" alt="Sports Club" loading="lazy"><div><h4>Sports Club</h4><p>Weekly pick'em pools for the club and each group, season leaderboard, public pick records.</p><p class=m>Actions: Make picks · Create a pool</p><a href="https://ariellegnoel-code.github.io/shared-pages-457aad/w5tq3h8282h1/?v=7#sports">Open in the mockup</a></div></div>
+
+<h2 id="sheets">Pop-ups inside screens</h2>
+<table>
+<tr><th>Pop-up</th><th>What it does</th></tr>
+<tr><td>Create a round</td><td>Course and tees, players, rules and handicaps, tee time, open to bets (register 30 min ahead), several games at once, stakes, send to players to confirm.</td></tr>
+<tr><td>Send this round</td><td>Post to a group chat, an Instagram story, or a friend; copy link.</td></tr>
+<tr><td>How you settle up</td><td>Asked once, at the first bet: payment method, 21+ and location check, terms and limits, or play for points instead. Release 2.</td></tr>
+<tr><td>Your handicap</td><td>Enter a GHIN number to fill the handicap, or get one through Shade Tree.</td></tr>
+<tr><td>Live stream</td><td>Featured match video. Release 3.</td></tr>
+<tr><td>Dispute a score</td><td>Pick the hole, say what the scores should be, send to the other player. Payouts wait.</td></tr>
+<tr><td>Start a group</td><td>Name and city, sent to Shade Tree for approval. An approved group gets its own chat, events and pick'em.</td></tr>
+</table>
+
+<h2 id="data">What the app keeps</h2>
+<table>
+<tr><th>Thing</th><th>Holds</th></tr>
+<tr><td>Person</td><td>Member or fan, name, photo, age, city, GHIN number, handicap, tees, home club, settle-up method, limits</td></tr>
+<tr><td>Group</td><td>Name, city, approved by Shade Tree, members, chat, events, pick'em</td></tr>
+<tr><td>Course</td><td>Name, location, par, tees, hole yardages</td></tr>
+<tr><td>Round</td><td>Course, tees, tee time, players and their confirmations, featured or not, registered for bets or not</td></tr>
+<tr><td>Game</td><td>Format within a round, players, stakes, result</td></tr>
+<tr><td>Score</td><td>Player, hole, strokes, who entered it, verified or disputed</td></tr>
+<tr><td>Bet</td><td>Match, Front 9, Back 9 or Overall, heads up or handicap, amount, poster, taker, status: waiting, matched, locked, settled, cancelled</td></tr>
+<tr><td>Wallet entry</td><td>Deposit, withdrawal, payout, amount, status (Release 2)</td></tr>
+<tr><td>Message</td><td>Group or match chat, author, text, time</td></tr>
+<tr><td>Event and pick'em</td><td>Event spots and invite code; weekly picks and season standings</td></tr>
+</table>
+
+<h2 id="int">Integrations to price</h2>
+<ul>
+<li>Sign in with Apple and phone number sign-in</li>
+<li>Push notifications</li>
+<li>Location for nearby courses, and a course database with hole data</li>
+<li>GHIN handicap lookup (needs approval from the USGA)</li>
+<li>Payments and payouts (Release 2). Many payment apps restrict gambling payments in their terms, so the payment partner is part of the legal review.</li>
+<li>Age and location verification (Release 2)</li>
+<li>YouTube Live or Twitch for featured matches (Release 3)</li>
+<li>Instagram story sharing (Release 3)</li>
+<li>Web view for fans who open a shared link without the app</li>
+</ul>
+
+<h2 id="brand">Brand</h2>
+<table>
+<tr><th>Color</th><th>Hex</th></tr>
+<tr><td><span class="sw" style="background:#24241F"></span>Charcoal</td><td>#24241F</td></tr>
+<tr><td><span class="sw" style="background:#E7DFC2"></span>Parchment</td><td>#E7DFC2</td></tr>
+<tr><td><span class="sw" style="background:#817657"></span>Brass</td><td>#817657</td></tr>
+<tr><td><span class="sw" style="background:#3D4839"></span>Cypress</td><td>#3D4839</td></tr>
+<tr><td><span class="sw" style="background:#F5F0E3"></span>Ivory</td><td>#F5F0E3</td></tr>
+</table>
+<p>Fonts: Archivo for the wordmark, headings and numbers; Inter for everything else. Both free on Google Fonts. The app comes in dark and light modes. Logo files come with this pack on request.</p>
+
+<h2 id="open">Open questions for Dave</h2>
+<ol>
+<li>Where do new members get a handicap? On the call it sounded like "AirWiki".</li>
+<li>Featured matches: can members still bet after tee off, or do they lock like every other game?</li>
+<li>Which states open first for paid play?</li>
+<li>iPhone only to start, or iPhone and Android?</li>
+<li>What happens to a bet nobody took by tee off? We suggest it is cancelled and the money returned.</li>
+<li>Who at Shade Tree approves new groups and settles disputes?</li>
+</ol>
+
+<h2 id="quote">What we need back from each developer</h2>
+<ul>
+<li>A price and timeline for each release</li>
+<li>iPhone, Android and web plan</li>
+<li>Who hosts it, and the monthly running cost</li>
+<li>Who owns the code (it should be Shade Tree)</li>
+<li>Two apps they have shipped</li>
+</ul>
+<p><a href="index.html">Back to the overview</a></p>
+<p class="foot">Prepared by Goshen Global Group, December 18, 2026. Sample names and data throughout.<br>Not legal advice.</p>
+</main></body></html>
