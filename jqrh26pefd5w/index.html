@@ -192,7 +192,7 @@ const WORLDS=[
 const tex=document.getElementById('tex'),sph=document.getElementById('sphere'),pick=document.getElementById('pick'),nav=document.getElementById('nav');
 WORLDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w[0];b.onclick=()=>setWorld(i);pick.appendChild(b)});
 function setWorld(i){const w=WORLDS[i];tex.style.backgroundImage=`url(${w[1]})`;sph.style.setProperty('--glow',w[2]);[...pick.children].forEach((b,j)=>b.classList.toggle('on',i===j))}
-setWorld(0);
+WORLDS.forEach(w=>{const i=new Image();i.src=w[1]});setWorld(0);
 let n=0;const auto=setInterval(()=>{n=(n+1)%WORLDS.length;setWorld(n)},6000);
 pick.addEventListener('click',()=>clearInterval(auto));
 function useLogo(inp){const f=inp.files[0];if(!f)return;clearInterval(auto);const r=new FileReader();r.onload=e=>{document.getElementById('logo').innerHTML=`<img src="${e.target.result}" alt="Your logo">`};r.readAsDataURL(f)}
