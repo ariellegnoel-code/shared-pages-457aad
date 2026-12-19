@@ -307,6 +307,15 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 html[data-mode=free] .freeonly{display:block!important}
 html[data-mode=free] .cashonly{display:none!important}
 .note2{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.bm button{padding:7px 0 8px;line-height:1.2}.bm button small{display:block;font-size:10.5px;font-weight:500;opacity:.78;margin-top:1px}
+#match .vs .mid b{white-space:nowrap;font-size:26px}
+.bhc{font-size:12px;color:var(--muted);text-align:center;margin:-6px 0 12px}
+.mk3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.mk3 div{padding:10px 4px;border-radius:14px;background:var(--surface2);font-size:11.5px;color:var(--muted)}
+.mk3 b{display:block;font-size:16px;font-weight:700;color:var(--text);font-variant-numeric:lining-nums tabular-nums;margin:2px 0 1px}
+.cbet{margin-top:8px;padding:10px 14px 2px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.cbet>.s{font-size:11.5px;font-weight:600}.cbet .rank{padding:9px 0}.cbet .rank span{white-space:nowrap}
+.gnote{font-size:13px;color:var(--muted);text-align:center;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);margin:14px 0 10px}
 .opts{grid-template-columns:1fr 1fr}.bm{margin:12px 0 4px}.bstyle{margin-bottom:12px}
 .rank[data-go]{cursor:pointer}.rank .chev{margin-left:auto;opacity:.5}
 .vid{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#3D4839}.vid img{width:100%;height:100%;object-fit:cover;display:block}.vid span{position:absolute;top:10px;left:10px;background:var(--cta);color:var(--cta-text);font:700 10px var(--sans);letter-spacing:.08em;padding:3px 8px;border-radius:6px}
@@ -398,7 +407,7 @@ html[data-mode=free] .cashonly{display:none!important}
           <div class="s" style="padding:0 16px 14px;cursor:pointer" data-go="club">View all 6 comments</div>
         </div>
 
-        <div class="card row" data-go="match"><div class="grow"><div class="t">Up next: Hank vs. Lisa</div><div class="s">Featured match · today 3:00 PM · bets open until tee off</div></div><button class="mini solid">Bet</button></div>
+        <div class="card row" data-go="match"><div class="grow"><div class="t">Up next: Hank vs. Lisa</div><div class="s">Today 3:00 PM · bet the front 9, back 9 or overall until tee off</div></div><button class="mini solid">Bet</button></div>
 
         <div class="card post" data-go="live">
           <div class="head row"><div class="av">DL</div><div class="grow"><div class="t"><span class="live-dot"></span>David and Butch are live</div><div class="s">Featured weekly match · Hole 13 · 38 watching</div></div></div>
@@ -437,14 +446,6 @@ html[data-mode=free] .cashonly{display:none!important}
           </div>
         </div>
 
-        <div class="actions"><button class="btn ghost" data-go="scorecard">Open scorecard</button><button class="btn ghost" data-open="send">Send this round</button></div>
-        <div class="card row" data-open="stream" style="cursor:pointer"><div class="grow"><div class="t">Watch the stream</div><div class="s">Featured matches only</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
-        <div class="card pot">
-          <div class="row"><div class="grow"><div class="s">Matched bets</div><div class="amt" id="pot">$240</div></div><div class="s" id="members">6 matched · 3 waiting</div></div>
-          <div class="bar"><i id="barD" style="width:45%"></i><i style="flex:1"></i></div>
-          <div class="legend"><span>On David</span><span>On Butch</span></div>
-        </div>
-
         <div class="card" id="betCard">
           <div data-b="live"></div>
           <div class="note2 cashonly">Proposed feature, shown for illustration. Members bet each other, no house, no odds. No bets on a single hole. Subject to legal and partner approval.</div>
@@ -453,11 +454,19 @@ html[data-mode=free] .cashonly{display:none!important}
 
         <div class="card">
           <div class="t" style="margin-bottom:4px">Match chat</div>
-          <div class="chat" id="chat">
+          <div class="chat" id="mchat">
             <div><b>Hank</b>Butch is in the trees again</div>
             <div><b>Lisa</b>David by 2 when it's over</div>
           </div>
         </div>
+
+        <div class="card pot">
+          <div class="row"><div class="grow"><div class="s">Matched bets</div><div class="amt" id="pot">$240</div></div><div class="s" id="members">6 matched · 3 waiting</div></div>
+          <div class="mk3" id="potMk"></div>
+        </div>
+
+        <div class="actions"><button class="btn ghost" data-go="scorecard">Open scorecard</button><button class="btn ghost" data-open="send">Send this round</button></div>
+        <div class="card row" data-open="stream" style="cursor:pointer"><div class="grow"><div class="t">Watch the stream</div><div class="s">Featured matches only</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
         <span class="fine">Sample match. Both players verify the scores before any payout.</span>
       </div>
     </section>
@@ -494,18 +503,13 @@ html[data-mode=free] .cashonly{display:none!important}
     <section class="screen" id="chat">
       <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Group chat</h1><span class="sp"></span></div>
       <div class="scroll">
-        <div class="segs" data-radio><button class="on">Shade Tree</button><button>Saturday Skins</button><button>GodWave</button></div>
-        <div class="s" style="text-align:center;margin-bottom:6px"># Shade Tree · 24 members</div>
-        <div id="gmsgs">
-          <div class="bubble"><b>Hank</b>Saturday round? 8:10 at Sample Golf Course.</div>
-          <div class="bubble"><b>Butch</b>I'm in. Skins and a birdie pot?</div>
-          <div class="bubble me">Count me in.</div>
-          <div class="bubble"><b>Lisa</b>Hank and I tee off at 3 today. Get your bets in before we start.</div>
-          <div class="bubble"><b>Marcus</b>$20 on Hank. Who wants Lisa?</div>
-        </div>
-        <div class="find" style="margin:14px 0 10px"><div>Message the group</div><button class="btn" id="gSend">Send</button></div>
-        <div class="actions"><button class="btn ghost" data-go="match">See today's bets</button><button class="btn ghost" data-go="courses">Set up a game</button></div>
-        <span class="fine">Every approved group has its own chat.</span>
+        <div class="segs" id="gTabs"><button data-chat="st" class="on">Shade Tree</button><button data-chat="ss">Saturday Skins</button><button data-chat="gw">GodWave</button></div>
+        <div class="s" id="gHead" style="text-align:center;margin-bottom:6px"></div>
+        <div id="gmsgs"></div>
+        <div class="find" id="gBox" style="margin:14px 0 10px"><div>Message the group</div><button class="btn" id="gSend">Send</button></div>
+        <div class="gnote" id="gGuest" hidden>You are visiting GodWave. Their chat is for members. You can watch their rounds, challenge them, or ask to join.</div>
+        <div class="actions" id="gActs"></div>
+        <span class="fine" id="gFine"></span>
       </div>
     </section>
 
@@ -518,7 +522,7 @@ html[data-mode=free] .cashonly{display:none!important}
           <div class="s" style="color:inherit;opacity:.7">Los Angeles · approved by Shade Tree</div>
           <div class="two"><button class="btn" data-sendto="Asked to join">Ask to join</button><button class="btn ghost" data-sendto="Challenge sent">Challenge them</button></div>
         </div>
-        <div class="card row" data-tip="Members of GodWave see their chat here."><div class="grow"><div class="t">Group chat</div><div class="s">Members only · join to read and post</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="card row" data-go="chat" data-chat="gw"><div class="grow"><div class="t">Group chat</div><div class="s">Members post · visitors see rounds and bets</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
         <h2>Their events</h2>
         <div class="card row"><div class="grow"><div class="t">GodWave in Los Angeles</div><div class="s">Open to Shade Tree members</div></div><button class="mini" data-sendto="Asked">Ask to join</button></div>
         <h2>Their rounds and pick'em</h2>
@@ -533,8 +537,8 @@ html[data-mode=free] .cashonly{display:none!important}
       <div class="scroll">
         <div class="card" id="chats">
           <div class="row" style="margin-bottom:4px"><div class="grow t">Group chats</div><button class="mini solid" data-go="chat">Open</button></div>
-          <div class="rank" data-go="chat"><div class="av b">ST</div><div class="t">Shade Tree<div class="s">Lisa: Get your bets in before we start.</div></div><span>3 new</span></div>
-          <div class="rank" data-go="chat"><div class="av">SS</div><div class="t">Saturday Skins<div class="s">Butch: I'm in.</div></div><span>1 new</span></div>
+          <div class="rank" data-go="chat" data-chat="st"><div class="av b">ST</div><div class="t">Shade Tree<div class="s">Ray: $25 on Hank, back 9.</div></div><span>3 new</span></div>
+          <div class="rank" data-go="chat" data-chat="ss"><div class="av">SS</div><div class="t">Saturday Skins<div class="s">Jamil: I'm the fourth.</div></div><span>1 new</span></div>
           <div class="rank" data-go="group"><div class="av p">GW</div><div class="t">GodWave<div class="s">Los Angeles · ask to join</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
         </div>
         <div class="card" id="clubRank">
@@ -750,15 +754,27 @@ html[data-mode=free] .cashonly{display:none!important}
     <section class="screen" id="follow">
       <div class="top-bar"><h1>Live</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/></svg><span data-bal>$240.00</span></button></div>
       <div class="scroll">
-        <div class="segs" data-radio><button class="on">Live now</button><button>Upcoming</button><button>My games</button></div>
-        <h2 style="margin-top:4px">Featured match</h2>
-        <div class="card feature" data-go="live"><div class="row"><div class="grow"><div class="t"><span class="live-dot"></span>David vs. Butch</div><div class="s">Shade Tree weekly match · Hole 13 · 38 watching</div></div><div class="t" data-m="$240 in bets|240 pts">$240 in bets</div></div><button class="pillbtn">Watch and bet</button></div>
-        <h2>Open for bets</h2>
-        <div class="card"><div class="row"><div class="grow"><div class="t">Hank vs. Lisa</div><div class="s">Today · 3:00 PM · bets lock at tee off</div></div><div class="t">4 open</div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="match">See the bets</button></div>
-        <div class="card"><div class="row"><div class="grow"><div class="t">Hank vs. Jamil</div><div class="s">Saturday · 9:00 AM · featured match</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-sendto="Reminder set">Remind me</button></div>
-        <h2>Members' games</h2>
-        <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Patrick's Wolf game</div><div class="s">Patrick, Marcus, TJ, Ray · Hole 6 · bets locked at the start</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-tip="Watch only. Bets on a members' game lock when it starts.">Watch</button></div>
-        <div class="note2" style="margin:0 0 16px">Live betting opens for featured Shade Tree matches. To take bets on your own game, register it at least 30 minutes before you tee off.</div>
+        <div class="segs" id="fTabs"><button data-f="now" class="on">Live now</button><button data-f="next">Upcoming</button><button data-f="mine">My games</button></div>
+        <div data-fp="now">
+          <h2 style="margin-top:4px">Featured match</h2>
+          <div class="card feature" data-go="live"><div class="row"><div class="grow"><div class="t"><span class="live-dot"></span>David vs. Butch</div><div class="s">Shade Tree weekly match · Hole 13 · 38 watching</div></div><div class="t" data-m="$240 in bets|240 pts">$240 in bets</div></div><button class="pillbtn">Watch and bet</button></div>
+          <h2>Members' games</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Patrick's Wolf game</div><div class="s">Patrick, Marcus, TJ, Ray · Hole 6 · bets locked at the start</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-tip="Watch only. Bets on a members' game lock when it starts.">Watch</button></div>
+          <div class="note2" style="margin:0 0 16px">Live betting is open on featured Shade Tree matches only. A members' game locks its bets when it starts.</div>
+        </div>
+        <div data-fp="next" hidden>
+          <h2 style="margin-top:4px">Open for bets</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t">Hank vs. Lisa</div><div class="s">Today · 3:00 PM · front 9, back 9 or overall</div></div><div class="t" id="openN">5 open</div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="match">See the bets</button></div>
+          <div class="card"><div class="row"><div class="grow"><div class="t">Hank vs. Jamil</div><div class="s">Saturday · 9:00 AM · featured match</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-sendto="Reminder set">Remind me</button></div>
+          <div class="note2" style="margin:0 0 16px">Bets on an upcoming match lock at tee off.</div>
+        </div>
+        <div data-fp="mine" hidden>
+          <h2 style="margin-top:4px">On the course</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>David vs. Butch</div><div class="s">Hole 13 · 4 games on one scorecard</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="score">Keep score</button></div>
+          <h2>Coming up</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t">Saturday Skins</div><div class="s" id="regSub">Saturday · 8:10 AM · not open to bets yet</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" id="regBtn">Register it for bets</button></div>
+          <div class="note2" style="margin:0 0 16px">To take bets on your own game, register it at least 30 minutes before you tee off. Members get an alert, and bets lock when you start.</div>
+        </div>
       </div>
     </section>
 
@@ -837,7 +853,8 @@ html[data-mode=free] .cashonly{display:none!important}
     <div class="sheet" id="send"><div class="panel">
       <div class="grab"></div>
       <h2>Send this round</h2>
-      <div class="rank"><div class="av b">ST</div><div class="t"># Shade Tree group chat</div><button class="mini" data-post>Post</button></div>
+      <div class="rank"><div class="av b">ST</div><div class="t"># Shade Tree chat</div><button class="mini" data-post="st">Post</button></div>
+      <div class="rank"><div class="av">SS</div><div class="t"># Saturday Skins chat</div><button class="mini" data-post="ss">Post</button></div>
       <div class="rank"><div class="av p">IG</div><div class="t">Instagram story</div><button class="mini" data-sendto="Shared">Share</button></div>
       <div class="rank"><div class="av">PA</div><div class="t">Patrick</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
       <div class="rank"><div class="av b">MN</div><div class="t">Marcus</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
@@ -921,13 +938,32 @@ let hist=[];
 const ORDER=['splash','login','setup1','home','follow','live','match','scorecard','recap','courses','games','score','club','chat','group','rankings','events','sports','account','history','invite','join'];
 let splashTimer, balance=240, pending=0, bet=null, mode='cash', pts=1240, paySet=false, askThen=null, cur='';
 const MK={front:'Front 9',back:'Back 9',all:'Overall'};
-const B={live:{p:['David','Butch'],scr:'live',chat:'#chat',taker:'Patrick',mkt:'back',matched:240,waiting:3,n:6,bet:null,taken:{},closed:{front:'Final. David won the front nine 1 UP. Bets on it closed at the first tee.'},
+const B={live:{p:['David','Butch'],scr:'live',chat:'#mchat',lab:'David vs. Butch · live now',taker:'Patrick',mkt:'back',matched:240,waiting:3,n:6,bets:{},taken:{},pool:{front:60,back:80,all:100},
+  sub:'Member to member. A bet waits until another member takes it.',hc:'With handicaps, Butch gets 1 shot.',
+  st:{front:'Final',back:'Live · thru 3',all:'Live · thru 12'},now:{back:'Holes 10 to 18. All square through 3 holes.',all:'All 18 holes. David is 1 UP through 12.'},
+  closed:{front:'Final. David won the front nine 1 UP. This bet is closed.'},
   offers:{back:[['Hank','HK','p',20,'Butch','heads up'],['Lisa','LS','b',50,'David','with handicaps']],all:[['Marcus','MN','',25,'Butch','with handicaps'],['Ray','RC','p',40,'David','heads up']]}},
- pre:{p:['Hank','Lisa'],scr:'match',chat:'#chat2',taker:'TJ',mkt:'all',matched:120,waiting:5,n:3,bet:null,taken:{},closed:{},
+ pre:{p:['Hank','Lisa'],scr:'match',chat:'#chat2',lab:'Hank vs. Lisa · today 3:00 PM',taker:'TJ',mkt:'all',matched:120,waiting:5,n:3,bets:{},taken:{},pool:{front:20,back:40,all:60},
+  sub:'Open until they tee off at 3:00 PM. A bet waits until another member takes it.',hc:'With handicaps, Hank gets 4 shots, 2 on each nine.',
+  now:{front:'Holes 1 to 9.',back:'Holes 10 to 18.',all:'All 18 holes.'},closed:{},
   offers:{front:[['Marcus','MN','',20,'Lisa','heads up']],back:[['Ray','RC','p',25,'Hank','heads up'],['Patrick','PA','b',30,'Lisa','with handicaps']],all:[['Marcus','MN','',20,'Hank','heads up'],['Patrick','PA','b',50,'Lisa','with handicaps']]}}};
+const G={st:{name:'Shade Tree',sub:'24 members',msgs:[['Lisa','Hank and I tee off at 3 today. Get your bets in before we start.'],['bet','pre:all:0'],['bet','pre:back:0']],
+  re:[['$20 says Hank takes the front nine.','Marcus','Post it on the board and I might take Lisa.'],['Who is watching the stream at 3?','Butch','Me. I have Lisa on the back nine.'],['Good luck, you two.','Lisa','Thank you. Hank needs it.']],
+  acts:'<button class="btn ghost" data-go="match">Post a bet</button><button class="btn ghost" data-go="courses">Set up a game</button>',fine:'The club chat. A bet taken here locks on the match board too.'},
+ ss:{name:'Saturday Skins',sub:'8 members',msgs:[['Hank','Saturday round? 8:10 at Sample Golf Course.'],['Butch',"I'm in. Skins and a birdie pot?"],['me','Count me in.'],
+   ['card',()=>`<div class="cbet"><div class="s">Game · Saturday 8:10 AM</div><div class="rank"><div class="av">SS</div><div class="t">Skins and a birdie pot<div class="s">Sample Golf Course · ${U(5)} a skin · 3 of 4 in</div></div><button class="mini" data-sheet data-game="Skins">Set up</button></div></div>`],
+   ['Jamil',"I'm the fourth. Butch, you still owe me from last week."]],
+  re:[['$5 a skin and a birdie pot. Everybody good?','Butch','Good. Money in before the first tee.'],['Who is registering it so the club can bet?','Hank','You are. Bets lock when we tee off.'],['See you all Saturday.','Jamil','Bring your wallet, Leeks.']],
+  acts:'<button class="btn ghost" data-go="follow" data-f="mine">Register it for bets</button><button class="btn ghost" data-go="rankings">Money by opponent</button>',fine:'A group of friends inside Shade Tree. Register a game 30 minutes ahead to open it for bets.'},
+ gw:{name:'GodWave',sub:'Los Angeles · you are visiting',guest:1,msgs:[
+   ['card',()=>`<div class="cbet"><div class="s">Round · Saturday in Los Angeles</div><div class="rank"><div class="av p">DR</div><div class="t">Dre vs. Cole<div class="s">9:00 AM · bets among GodWave members</div></div><span>Watch only</span></div></div>`],
+   ['card',()=>`<div class="cbet"><div class="s">Bet · Dre vs. Cole</div><div class="rank"><div class="av">CL</div><div class="t">Cole<div class="s">${U(50)} on Dre · Overall · heads up</div></div><span>Members only</span></div></div>`],
+   ['card',()=>`<div class="cbet"><div class="s">Event · open to Shade Tree members</div><div class="rank"><div class="av b">GW</div><div class="t">GodWave in Los Angeles<div class="s">Hosted by GodWave</div></div><button class="mini" data-gs="Asked">Ask to join</button></div></div>`]],
+  re:[],acts:'<button class="btn" data-gs="Asked to join">Ask to join</button><button class="btn ghost" data-gs="Challenge sent">Challenge them</button><button class="btn ghost" data-go="group" style="grid-column:1/-1">See the GodWave page</button>',fine:'A club in the Shade Tree club. Shade Tree approves each group.'}};
+let grp='st';
 let bets=[],gReady=false,fan=false,gi=0;
 const R=(k,x)=>$(`[data-b="${k}"] ${x}`);
-for(const k in B)$(`[data-b="${k}"]`).innerHTML=`<div class="t">${k==='live'?'Bet this match':'Bet before they tee off'}</div><div class="s bsub">Member to member. A bet waits until another member takes it.</div><div class="segs bm">${Object.keys(MK).map(m=>`<button data-k="${m}">${MK[m]}</button>`).join('')}</div><div class="bclosed" hidden><div class="s" style="padding:10px 0 4px"></div></div><div class="bopen"><div class="boffers"></div><div class="t" style="margin-top:14px">Post your own</div><div class="opts">${B[k].p.map((n,i)=>`<button data-n="${n}"${i?'':' class="on"'}>${n}<small>to win</small></button>`).join('')}</div><div class="segs bstyle" data-radio><button class="on">Heads up</button><button>With handicaps</button></div><div class="chips">${[10,25,50,100].map(a=>`<button data-a="${a}"${a===50?' class="on"':''}></button>`).join('')}</div><button class="btn bplace"></button></div>`;
+for(const k in B)$(`[data-b="${k}"]`).innerHTML=`<div class="t">Bet the front 9, back 9 or overall</div><div class="s bsub"></div><div class="segs bm">${Object.keys(MK).map(m=>`<button data-k="${m}">${MK[m]}<small></small></button>`).join('')}</div><div class="bclosed" hidden><div class="s" style="padding:10px 0 4px"></div></div><div class="bopen"><div class="s bnow" style="text-align:center;padding:8px 0 0"></div><div class="boffers"></div><div class="t" style="margin-top:14px">Post your own</div><div class="opts">${B[k].p.map((n,i)=>`<button data-n="${n}"${i?'':' class="on"'}>${n}<small>to win</small></button>`).join('')}</div><div class="segs bstyle" data-radio><button class="on">Heads up</button><button>With handicaps</button></div><div class="bhc">${B[k].hc}</div><div class="chips">${[10,25,50,100].map(a=>`<button data-a="${a}"${a===50?' class="on"':''}></button>`).join('')}</div><button class="btn bplace"></button></div>`;
 const U=n=>mode==='free'?n+' pts':'$'+n;
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2);
 
@@ -949,17 +985,21 @@ function paint(){const free=mode==='free';
   $$('[data-m]').forEach(e=>e.textContent=e.dataset.m.split('|')[free?1:0]);
   $('#pending').textContent='Pending results · '+money(pending);
   $$('.chips button').forEach(b=>b.textContent=U(+b.dataset.a));
-  $('#pot').textContent=U(B.live.matched);$('#members').textContent=B.live.n+' matched · '+B.live.waiting+' waiting';$('#cnt2').textContent=B.pre.waiting+' waiting · '+B.pre.n+' matched';for(const k in B)if(!B[k].bet)label(k)}
-function setMode(m){mode=m;root.dataset.mode=m;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.setmode===m));paint();for(const k in B)offers(k);gameInfo()}
+  $('#pot').textContent=U(B.live.matched);$('#members').textContent=B.live.n+' matched · '+B.live.waiting+' waiting';$('#cnt2').textContent=B.pre.waiting+' waiting · '+B.pre.n+' matched';$('#openN').textContent=B.pre.waiting+' open';
+  $('#potMk').innerHTML=Object.keys(MK).map(m=>`<div>${MK[m]}<b>${U(B.live.pool[m])}</b>${B.live.closed[m]?'Closed':'Open'}</div>`).join('');for(const k in B)label(k)}
+function setMode(m){mode=m;root.dataset.mode=m;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.setmode===m));paint();for(const k in B)offers(k);gameInfo();renderChat()}
 function countTo(from,to){const free=mode==='free',set=v=>{if(free)pts=v;else balance=v},t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);set(from+(to-from)*(1-Math.pow(1-k,3)));paint();if(k<1)requestAnimationFrame(f);else{set(to);paint()}})(t0)}
 function addTx(label,sub,amt){const d=document.createElement('div');d.className='tx';d.innerHTML=`<div>${label}<small>${sub}</small></div><b>${(amt>0?'+':'')+money(amt)}</b>`;$('#txs').prepend(d);return d}
-function label(k){const o=R(k,'.opts .on'),a=+R(k,'.chips .on').dataset.a;R(k,'.bplace').textContent=`Post ${U(a)} on ${o.dataset.n}`}
-function offers(k){const c=B[k],m=c.mkt,b=c.bet;let h='';
-  if(b&&b.mkt===m)h+=`<div class="rank"><div class="av b">DL</div><div class="t">You<div class="s">${U(b.a)} on ${b.pick} · ${b.style}</div></div><span>${b.by?'Locked with '+b.by:'Waiting'}</span></div>`;
+function label(k){const c=B[k],b=c.bets[c.mkt],p=R(k,'.bplace'),o=R(k,'.opts .on'),a=+R(k,'.chips .on').dataset.a;p.disabled=!!b;
+  p.textContent=b?(b.by?`Locked · ${U(b.a)} on ${b.pick} vs. ${b.by}`:`Waiting for a taker · ${U(b.a)} on ${b.pick}`):`Post ${U(a)} on ${o.dataset.n} · ${MK[c.mkt]}`;
+  R(k,'.bsub').textContent=b?(b.by?`Matched with ${b.by}. `+(k==='live'?'It pays when both players verify the scores.':'No changes after they tee off at 3:00 PM.'):'Your bet is on hold until a member takes it.'):c.sub}
+function offers(k){const c=B[k],m=c.mkt,b=c.bets[m];let h='';
+  $$(`[data-b="${k}"] .bm button`).forEach(x=>{const y=x.dataset.k;$('small',x).textContent=c.st?c.st[y]:((c.offers[y]||[]).filter((o,i)=>!c.taken[k+':'+y+':'+i]).length+(c.bets[y]&&!c.bets[y].by?1:0))+' open'});
+  if(b)h+=`<div class="rank"><div class="av b">DL</div><div class="t">You<div class="s">${U(b.a)} on ${b.pick} · ${b.style}</div></div><span>${b.by?'Locked with '+b.by:'Waiting'}</span></div>`;
   (c.offers[m]||[]).forEach((o,i)=>{const key=k+':'+m+':'+i,side=o[4]===c.p[0]?c.p[1]:c.p[0];
     h+=`<div class="rank"><div class="av ${o[2]}">${o[1]}</div><div class="t">${o[0]}<div class="s">${U(o[3])} on ${o[4]} · ${o[5]}</div></div>${c.taken[key]?'<span>Locked</span>':`<button class="mini" data-take="${key}">Take ${side}</button>`}</div>`});
   R(k,'.boffers').innerHTML=h}
-function setMkt(k,m){const c=B[k];c.mkt=m;$$(`[data-b="${k}"] .bm button`).forEach(b=>b.classList.toggle('on',b.dataset.k===m));const cl=c.closed[m];R(k,'.bclosed').hidden=!cl;R(k,'.bopen').hidden=!!cl;if(cl)R(k,'.bclosed .s').textContent=cl;offers(k)}
+function setMkt(k,m){const c=B[k];c.mkt=m;$$(`[data-b="${k}"] .bm button`).forEach(b=>b.classList.toggle('on',b.dataset.k===m));const cl=c.closed[m];R(k,'.bclosed').hidden=!cl;R(k,'.bopen').hidden=!!cl;if(cl)R(k,'.bclosed .s').textContent=cl;R(k,'.bnow').textContent=c.now[m]||'';offers(k);label(k)}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-go],[data-toggle],[data-sheet],[data-like],[data-closewin],[data-closesheet],#themeSeg button,.opts button,.chips button,#fmt button,.bplace,#splash,#invite,[data-open],[data-sendto],[data-radio] button,.sheet');
@@ -978,26 +1018,36 @@ document.addEventListener('click',e=>{
   if(t.matches('#themeSeg button'))return setTheme(t.dataset.t);
   if(t.matches('[data-sheet]'))return $('#sheet').classList.add('on');
   if(t.matches('[data-like]')){const on=t.classList.toggle('liked'),s=$('span',t);s.textContent=+s.textContent+(on?1:-1);buzz(10);return}
-  if(t.matches('.opts button,.chips button')){const k=t.closest('[data-b]').dataset.b;if(B[k].bet)return;$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t));label(k);return}
+  if(t.matches('.opts button,.chips button')){const k=t.closest('[data-b]').dataset.b;if(B[k].bets[B[k].mkt])return;$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t));label(k);return}
   if(t.matches('#fmt button')){t.classList.toggle('on');if(!$('#fmt .on'))t.classList.add('on');gameInfo();return}
   if(t.matches('.bplace')){const k=t.closest('[data-b]').dataset.b;need(()=>placeBet(k))}
 });
 
 function need(f){if(fan){toast('Fans can watch. Become a member in Account to bet.');return}if(mode==='cash'&&!paySet){askThen=f;$('#askGo').textContent='Save and place the bet';$('#ask').classList.add('on');return}f()}
 function hold(b,l){if(mode==='free'){pts-=b.a;return}balance-=b.a;pending+=b.a;b.held=b.a;b.row=addTx(l,'Held until scores are verified',-b.a)}
-function placeBet(k){const c=B[k],o=R(k,'.opts .on'),a=+R(k,'.chips .on').dataset.a,tag=k==='pre'?' (Hank vs. Lisa)':'';
-  const b=c.bet={k,a,pick:o.dataset.n,mkt:c.mkt,style:R(k,'.bstyle .on').textContent.toLowerCase(),by:''};buzz(20);
-  hold(b,MK[c.mkt]+', '+b.pick+tag);c.waiting++;paint();offers(k);
-  const p=R(k,'.bplace');p.disabled=true;p.textContent=`Waiting for a taker · ${U(a)} on ${b.pick}`;
-  R(k,'.bsub').textContent='Your bet is on hold until a member takes it.';
-  say(k,'You',`${U(a)} on ${b.pick}, ${MK[b.mkt].toLowerCase()}. Who wants it?`);
-  setTimeout(()=>{b.by=c.taker;c.waiting--;c.n++;c.matched+=a*2;bets.push(b);say(k,c.taker,`I'll take that ${U(a)}`);paint();offers(k);
-    p.textContent=`Locked · ${U(a)} on ${b.pick} vs. ${c.taker}`;R(k,'.bsub').textContent=`Matched with ${c.taker}. `+(k==='live'?'It pays when both players verify the scores.':'No changes after they tee off at 3:00 PM.');
+function placeBet(k){const c=B[k],m=c.mkt,o=R(k,'.opts .on'),a=+R(k,'.chips .on').dataset.a,tag=k==='pre'?' (Hank vs. Lisa)':'';
+  const b=c.bets[m]={k,a,pick:o.dataset.n,mkt:m,style:R(k,'.bstyle .on').textContent.toLowerCase(),by:''};buzz(20);
+  hold(b,MK[m]+', '+b.pick+tag);c.waiting++;G.st.msgs.push(['my',b]);paint();offers(k);renderChat();
+  say(k,'You',`${U(a)} on ${b.pick}, ${MK[m].toLowerCase()}. Who wants it?`);
+  setTimeout(()=>{b.by=c.taker;c.waiting--;c.n++;c.matched+=a*2;c.pool[m]+=a*2;bets.push(b);say(k,c.taker,`I'll take that ${U(a)}`);G.st.msgs.push([c.taker,`I'll take that ${U(a)}.`]);paint();offers(k);renderChat();
     if(cur===c.scr)toast(`${c.taker} took your bet. It is locked.`);buzz([20,40,20])},2600);
 }
 function take(key){const [k,m,i]=key.split(':'),c=B[k],o=c.offers[m][+i],side=o[4]===c.p[0]?c.p[1]:c.p[0],b={k,a:o[3],pick:side,by:o[0],mkt:m};
-  hold(b,MK[m]+', '+side+' vs. '+o[0]);c.taken[key]=1;c.waiting--;c.n++;c.matched+=b.a*2;bets.push(b);paint();offers(k);
+  hold(b,MK[m]+', '+side+' vs. '+o[0]);c.taken[key]=1;c.waiting--;c.n++;c.matched+=b.a*2;c.pool[m]+=b.a*2;bets.push(b);G.st.msgs.push(['me',`I'll take ${o[0]}'s ${U(b.a)}. I have ${side}.`]);paint();offers(k);renderChat();
   say(k,'You',`I'll take ${o[0]}'s ${U(b.a)}. I have ${side}.`);toast(`Locked. ${U(b.a)} on ${side} against ${o[0]}.`);buzz(20)}
+function msgHTML(x){const a=x[0],v=x[1];
+  if(a==='me')return `<div class="bubble me">${v}</div>`;
+  if(a==='card')return v();
+  if(a==='bet'){const [k,m,i]=v.split(':'),c=B[k],o=c.offers[m][+i],side=o[4]===c.p[0]?c.p[1]:c.p[0];
+    return `<div class="cbet"><div class="s">Bet · ${c.lab}</div><div class="rank"><div class="av ${o[2]}">${o[1]}</div><div class="t">${o[0]}<div class="s">${U(o[3])} on ${o[4]} · ${MK[m]} · ${o[5]}</div></div>${c.taken[v]?'<span>Locked</span>':`<button class="mini" data-take="${v}">Take ${side}</button>`}</div></div>`}
+  if(a==='my')return `<div class="cbet"><div class="s">Bet · ${B[v.k].lab}</div><div class="rank"><div class="av b">DL</div><div class="t">You<div class="s">${U(v.a)} on ${v.pick} · ${MK[v.mkt]} · ${v.style}</div></div><span>${v.by?'Locked':'Waiting'}</span></div></div>`;
+  return `<div class="bubble"><b>${a}</b>${v}</div>`}
+function renderChat(down){const g=G[grp];$$('#gTabs button').forEach(b=>b.classList.toggle('on',b.dataset.chat===grp));
+  $('#gHead').textContent='# '+g.name+' · '+g.sub;$('#gmsgs').innerHTML=g.msgs.map(msgHTML).join('');
+  $('#gBox').style.display=g.guest?'none':'';$('#gGuest').hidden=!g.guest;$('#gActs').innerHTML=g.acts;$('#gFine').textContent=g.fine;
+  $$('#chat [data-gs]').forEach(b=>{if(g.sent&&g.sent[b.dataset.gs]){b.textContent=b.dataset.gs;b.classList.add('on')}});
+  if(down){const sc=$('#chat .scroll');sc.scrollTop=sc.scrollHeight}}
+function setF(f){$$('#fTabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));$$('[data-fp]').forEach(d=>d.hidden=d.dataset.fp!==f)}
 function setFan(v){fan=v;$('#roleSub').textContent='Shade Tree Golf Club · '+(v?'Fan':'Member');$('#roleRow').textContent=v?'Fan · become a member':'Member'}
 function verify(t){if(t.disabled)return;t.disabled=true;t.textContent='Waiting on Butch';$('#vYou').textContent='Confirmed';buzz(12);
   setTimeout(()=>{$('#vBu').textContent='Confirmed';$('#vHead').textContent='Scores verified';$('#vSub').textContent='Both players confirmed. Results are final.';t.textContent='Verified';$('#paidHead').textContent='Paid out';
@@ -1025,21 +1075,25 @@ function enter(){const to=after||'home';after=null;go(to);if(to==='live')toast('
 const GAMES={'play golf':['David + 3',0,''],'dogfight':['12 in the group',10,'a player'],'skins':['David, Butch, Hank, Jamil',5,'a skin'],'nassau':['David, Butch, Hank, Jamil',10,'front, back and total'],'wolf':['David, Butch, Hank, Jamil',2,'a point'],'banker':['David, Butch, Hank',2,'a point'],'match play':['David vs. Butch',25,'the match'],'net match':['David vs. Jamil',10,'the match'],'birdie pot':['David, Butch, Hank, Jamil',5,'a player'],'round robin':['David, Butch, Hank, Jamil',5,'a point'],'2 man low ball':['David, Butch, Hank, Jamil',10,'a team'],'2 man scramble':['David, Butch, Hank, Jamil',10,'a team']};
 function setGameReset(){$('#regSpan').textContent='Register 30 min ahead'}
 function setGame(n){setGameReset();const k=n.toLowerCase(),bs=$$('#fmt button');let b=bs.find(x=>x.textContent.toLowerCase()===k);if(!b){b=bs[0];b.textContent=n}bs.forEach(x=>x.classList.toggle('on',x===b));gReady=false;$('#gConf').textContent='Waiting on players';$('#gGo').textContent='Send to players to confirm';gameInfo()}
-document.addEventListener('click',e=>{const o=e.target.closest('[data-sheet]');if(o)setGame(o.dataset.game||o.firstChild.textContent.trim())},true);
+document.addEventListener('click',e=>{const o=e.target.closest('[data-sheet]');if(o)setGame(o.dataset.game||o.firstChild.textContent.trim());
+  const c=e.target.closest('[data-chat]');if(c){grp=c.dataset.chat;renderChat();$('#chat .scroll').scrollTop=0}
+  const f=e.target.closest('[data-f]');if(f)setF(f.dataset.f)},true);
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
-const HANDLED='[data-go],[data-toggle],[data-sheet],[data-like],[data-closewin],[data-closesheet],#themeSeg button,.opts button,.chips button,#fmt button,.bplace,#splash,#invite,[data-open],[data-sendto],[data-radio] button,[data-page],[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode],.bm button,[data-take],#gSend,#gGo,#verify,[data-fan],#memberRow,[data-post],#dispGo,#regRow';
+const HANDLED='[data-go],[data-toggle],[data-sheet],[data-like],[data-closewin],[data-closesheet],#themeSeg button,.opts button,.chips button,#fmt button,.bplace,#splash,#invite,[data-open],[data-sendto],[data-radio] button,[data-page],[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode],.bm button,[data-take],#gSend,#gGo,#verify,[data-fan],#memberRow,[data-post],#dispGo,#regRow,[data-chat],[data-f],#regBtn,[data-gs]';
 document.addEventListener('click',e=>{
-  const x=e.target.closest('.bm button,[data-take],#gSend,#gGo,#verify,[data-fan],#memberRow,[data-post],#dispGo,#regRow');
+  const x=e.target.closest('.bm button,[data-take],#gSend,#gGo,#verify,[data-fan],#memberRow,[data-post],#dispGo,#regRow,#regBtn,[data-gs]');
   if(x){
     if(x.dataset.k)setMkt(x.closest('[data-b]').dataset.b,x.dataset.k);
     else if(x.matches('[data-fan]')){setFan(true);go('home');toast('You are in as a fan. Fans watch. Members can bet.')}
     else if(x.id==='memberRow'){if(fan){setFan(false);toast('You are a member now, for this sample.')}else toast('You are a Shade Tree member.')}
-    else if(x.matches('[data-post]')){if(!x.classList.contains('on')){x.textContent='Posted';x.classList.add('on');$('#gmsgs').insertAdjacentHTML('beforeend','<div class="bubble me">Live now: David vs. Butch, hole 13. Bet now, come on.</div>');buzz(12)}}
+    else if(x.matches('[data-post]')){if(!x.classList.contains('on')){x.textContent='Posted';x.classList.add('on');G[x.dataset.post].msgs.push(['me','Live now: David vs. Butch, hole 13. Bet now, come on.']);renderChat();buzz(12)}}
+    else if(x.id==='regBtn'){x.disabled=true;x.textContent='Registered · members alerted';$('#regSub').textContent='Saturday · 8:10 AM · open for bets until tee off';G.ss.msgs.push(['me','I registered Saturday for bets. Front 9, back 9 or overall, until we tee off.']);renderChat();toast('Registered. Members can bet until you tee off.');buzz(12)}
+    else if(x.dataset.gs){const g=G[grp];(g.sent||(g.sent={}))[x.dataset.gs]=1;x.textContent=x.dataset.gs;x.classList.add('on');buzz(12)}
     else if(x.id==='dispGo'){$$('.sheet').forEach(s=>s.classList.remove('on'));$('#vSub').textContent='Hole 11 is disputed. Payouts wait until both players agree.';toast('Sent to Butch. Payouts are on hold.')}
     else if(x.id==='regRow'){$('#regSpan').textContent='Registered · members alerted';toast('Registered. Members get an alert and can bet until you tee off.')}
     else if(x.dataset.take){const k=x.dataset.take;need(()=>take(k))}
     else if(x.id==='verify')verify(x);
-    else if(x.id==='gSend'){const m=$('#gmsgs'),g=[['Tee time is 8:10. Who is our fourth?','Jamil','Me. Put me down.'],['$20 says I take Butch on the back nine.','Butch','Bet. Post it on the board.'],['See you all Saturday.','Lisa','Bring your wallet, Leeks.']][gi++%3];m.insertAdjacentHTML('beforeend',`<div class="bubble me">${g[0]}</div>`);buzz(10);setTimeout(()=>m.insertAdjacentHTML('beforeend',`<div class="bubble"><b>${g[1]}</b>${g[2]}</div>`),1100)}
+    else if(x.id==='gSend'){const g=G[grp],r=g.re[(g.i||0)%g.re.length];g.i=(g.i||0)+1;g.msgs.push(['me',r[0]]);renderChat(1);buzz(10);setTimeout(()=>{g.msgs.push([r[1],r[2]]);renderChat(cur==='chat')},1100)}
     else if(x.id==='gGo'){if(!gReady){gReady=true;$('#gConf').textContent=mode==='free'?'All 4 confirmed':'All 4 confirmed · money in';x.textContent='Tee it up';toast(mode==='free'?'Everyone confirmed the round.':'Everyone confirmed. Money is in before the first tee.');buzz(15)}else{$$('.sheet').forEach(s=>s.classList.remove('on'));go('score')}}
     return}
   if(e.target.closest('#joinIn')){after='live';go('login');return}
