@@ -44,8 +44,8 @@ section{padding:96px 6vw;scroll-margin-top:64px}
 @keyframes drift{from{transform:scale(1.04) translateX(-1.5%) rotate(-1.5deg)}to{transform:scale(1.1) translateX(1.5%) rotate(1.5deg)}}
 .sphere:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff40,#fff0 22%),radial-gradient(circle at 50% 50%,#0000 52%,#000a 78%,#000 100%)}
 .sphere .logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
-.sphere .logo img{max-width:42%;max-height:30%;filter:drop-shadow(0 0 18px #fffa) brightness(1.08)}
-.sphere .logo span{font-family:Anton,sans-serif;font-size:calc(var(--s)*.11);letter-spacing:2px;color:#fff;text-shadow:0 0 24px #fff,0 0 4px #fff;opacity:.92;text-align:center;line-height:1}
+.sphere .logo img{max-width:42%;max-height:30%;filter:drop-shadow(0 0 24px #000) drop-shadow(0 0 10px #fff8)}
+.sphere .logo span{font-family:Anton,sans-serif;font-size:calc(var(--s)*.11);letter-spacing:2px;color:#fff;text-shadow:0 0 30px #000,0 0 60px #000c,0 0 10px #fff9;opacity:.95;text-align:center;line-height:1}
 .plinth{width:calc(min(40vw,500px)*.5);height:38px;margin-top:-6px;border-radius:50%;background:radial-gradient(ellipse at center,#1b2a30,#05090b 70%);box-shadow:0 0 0 1px #5fe1f233,0 18px 40px #000;position:relative}
 .plinth:after{content:"";position:absolute;left:8%;right:8%;top:30%;height:2px;border-radius:2px;background:var(--cyan);opacity:.55;filter:blur(1px)}
 .floor{width:min(44vw,560px);height:80px;margin-top:-30px;background:radial-gradient(ellipse at center,var(--glow,#5fe1f2)18,#0000 60%);opacity:.6}
