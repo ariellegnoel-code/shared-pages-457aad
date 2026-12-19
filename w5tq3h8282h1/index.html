@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* login */
-#login{padding:50px 28px 34px;justify-content:space-between;align-items:center}
+#login{padding:50px 28px 34px;justify-content:space-between;align-items:center;cursor:pointer}
 #login .top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
 #login p{font-family:var(--serif);font-size:23px;font-weight:500;text-align:center;line-height:1.25;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:16px;font-weight:600;font-size:16px;background:var(--cta);color:var(--cta-text);transition:transform .12s}
@@ -1131,6 +1131,7 @@ document.addEventListener('click',e=>{
     return}
   if(e.target.closest('#joinIn')){after='live';go('login');return}
   if(e.target.closest('[data-enter]')){enter();return}
+  if(e.target.closest('#login')&&!e.target.closest('button,a')){enter();return}
   if(e.target.closest('#saveProfile')){if(hist[hist.length-1]==='account')go('account');else enter();return}
   if(e.target.closest(HANDLED))return;
   if(e.target.closest('#clubRank .rank')){go('rankings');return}
