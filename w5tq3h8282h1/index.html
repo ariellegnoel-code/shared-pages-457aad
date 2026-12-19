@@ -511,7 +511,7 @@ details.games[open]>summary{margin-bottom:4px}
         <div class="card">
           <div class="t" style="margin-bottom:4px">Match chat</div>
           <div class="chat" id="chat2">
-            <div><b>Marcus</b>Lisa is giving up 4 shots</div>
+            <div><b>Meta</b>Lisa is giving up 4 shots</div>
             <div><b>Ray</b>Nate all day</div>
           </div>
         </div>
@@ -777,7 +777,7 @@ details.games[open]>summary{margin-bottom:4px}
           <h2 style="margin-top:4px">Featured match</h2>
           <div class="card feature" data-go="live"><div class="row"><div class="grow"><div class="t"><span class="live-dot"></span>David vs. Butch</div><div class="s">Shade Tree weekly match · Hole 13 · 38 watching</div></div><div class="t" data-m="$240 in bets|240 pts">$240 in bets</div></div><button class="pillbtn">Watch and bet</button></div>
           <h2>Members' games</h2>
-          <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Patrick's Wolf game</div><div class="s">Patrick, Marcus, TJ, Ray · Hole 6 · bets locked at the start</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-tip="Watch only. Bets on a members' game lock when it starts.">Watch</button></div>
+          <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Patrick's Wolf game</div><div class="s">Patrick, Nate, TJ, Ray · Hole 6 · bets locked at the start</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-tip="Watch only. Bets on a members' game lock when it starts.">Watch</button></div>
           <div class="note2" style="margin:0 0 16px">Live betting is open on featured Shade Tree matches only. A members' game locks its bets when it starts.</div>
         </div>
         <div data-fp="next" hidden>
@@ -869,7 +869,7 @@ details.games[open]>summary{margin-bottom:4px}
       <div class="rank"><div class="av">SS</div><div class="t"># Saturday Skins chat</div><button class="mini" data-post="ss">Post</button></div>
       <div class="rank"><div class="av p">IG</div><div class="t">Instagram story</div><button class="mini" data-sendto="Shared">Share</button></div>
       <div class="rank"><div class="av">PA</div><div class="t">Patrick</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
-      <div class="rank"><div class="av b">MN</div><div class="t">Marcus</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
+      <div class="rank"><div class="av b">NT</div><div class="t">Nate</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
       <div class="rank"><div class="av p">TJ</div><div class="t">TJ</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
       <div class="rank"><div class="av">RC</div><div class="t">Ray</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
       <div class="actions" style="margin:16px 0 0"><button class="btn ghost" data-sendto="Link copied">Copy link</button><button class="btn" data-closesheet>Done</button></div>
@@ -955,13 +955,13 @@ const B={live:{p:['David','Butch'],scr:'live',chat:'#mchat',lab:'David vs. Butch
   sub:'Member to member. A bet waits until another member takes it.',hc:'With handicaps, Butch gets 1 shot.',
   st:{front:'Final',back:'Live · thru 3',all:'Live · thru 12'},now:{back:'Holes 10 to 18. All square through 3 holes.',all:'All 18 holes. David is 1 UP through 12.'},
   closed:{front:'Final. David won the front nine 1 UP. This bet is closed.'},
-  offers:{back:[['Nate','NT','p',20,'Butch','heads up'],['Lisa','LS','b',50,'David','with handicaps']],all:[['Marcus','MN','',25,'Butch','with handicaps'],['Ray','RC','p',40,'David','heads up']]}},
+  offers:{back:[['Nate','NT','p',20,'Butch','heads up'],['Lisa','LS','b',50,'David','with handicaps']],all:[['Nate','NT','',25,'Butch','with handicaps'],['Ray','RC','p',40,'David','heads up']]}},
  pre:{p:['Nate','Lisa'],scr:'match',chat:'#chat2',lab:'Nate vs. Lisa · today 3:00 PM',taker:'TJ',mkt:'all',matched:120,waiting:5,n:3,bets:{},taken:{},pool:{front:20,back:40,all:60},
   sub:'Open until they tee off at 3:00 PM. A bet waits until another member takes it.',hc:'With handicaps, Nate gets 4 shots, 2 on each nine.',
   now:{front:'Holes 1 to 9.',back:'Holes 10 to 18.',all:'All 18 holes.'},closed:{},
-  offers:{front:[['Marcus','MN','',20,'Lisa','heads up']],back:[['Ray','RC','p',25,'Nate','heads up'],['Patrick','PA','b',30,'Lisa','with handicaps']],all:[['Marcus','MN','',20,'Nate','heads up'],['Patrick','PA','b',50,'Lisa','with handicaps']]}}};
+  offers:{front:[['Nate','NT','',20,'Lisa','heads up']],back:[['Ray','RC','p',25,'Nate','heads up'],['Patrick','PA','b',30,'Lisa','with handicaps']],all:[['Nate','NT','',20,'Nate','heads up'],['Patrick','PA','b',50,'Lisa','with handicaps']]}}};
 const G={st:{name:'Shade Tree',sub:'24 members',msgs:[['Lisa','Nate and I tee off at 3 today. Get your bets in before we start.'],['bet','pre:all:0'],['bet','pre:back:0']],
-  re:[['$20 says Nate takes the front nine.','Marcus','Post it on the board and I might take Lisa.'],['Who is watching the stream at 3?','Butch','Me. I have Lisa on the back nine.'],['Good luck, you two.','Lisa','Thank you. Nate needs it.']],
+  re:[['$20 says Nate takes the front nine.','Nate','Post it on the board and I might take Lisa.'],['Who is watching the stream at 3?','Butch','Me. I have Lisa on the back nine.'],['Good luck, you two.','Lisa','Thank you. Nate needs it.']],
   acts:'<button class="btn ghost" data-go="match">Post a bet</button><button class="btn ghost" data-go="courses">Set up a game</button>',fine:'The club chat. A bet taken here locks on the match board too.'},
  ss:{name:'Saturday Skins',sub:'8 members',msgs:[['Meta','Saturday round? 8:10 at Sample Golf Course.'],['Butch',"I'm in. Skins and a birdie pot?"],['me','Count me in.'],
    ['card',()=>`<div class="cbet"><div class="s">Game · Saturday 8:10 AM</div><div class="rank"><div class="av">SS</div><div class="t">Skins and a birdie pot<div class="s">Sample Golf Course · ${U(5)} a skin · 3 of 4 in</div></div><button class="mini" data-sheet data-game="Skins">Set up</button></div></div>`],
