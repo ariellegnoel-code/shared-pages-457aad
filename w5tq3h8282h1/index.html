@@ -229,8 +229,9 @@ h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:1
 .back.float{position:absolute;top:58px;left:20px;z-index:5}
 .pager{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:45;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .pager svg{width:20px;fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pager.prev{left:6px}.pager.next{right:6px}.pager:active{transform:scale(.92)}
-.phone:has(.sheet.on) .pager{display:none}
+.pager.prev{left:-72px}.pager.next{right:-72px}.pager:active{transform:scale(.92)}
+.phone-wrap{position:relative}
+@media (max-width:560px){.pager{display:none}}
 .segs{display:flex;gap:6px;padding:4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 .segs button{flex:1;padding:9px 0;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .segs button.on{background:var(--cta);color:var(--cta-text)}
@@ -813,8 +814,6 @@ html[data-mode=free] .cashonly{display:none!important}
 
     <div class="note banner" id="banner" data-go="live"><div class="ico"><svg class="mark"><use href="#mark"/></svg></div><div class="grow"><div class="row"><div class="t">Butch sent you a live round</div><time>now</time></div><div class="s">David vs. Butch, hole 13. Tap to watch.</div></div></div>
     <div class="toast" id="toast"></div>
-    <button class="pager prev" data-page="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="pager next" data-page="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <nav class="tabs" id="tabs">
       <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>HOME</button>
       <button data-go="follow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></svg>LIVE</button>
@@ -822,7 +821,10 @@ html[data-mode=free] .cashonly{display:none!important}
       <button data-go="club"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.200"/><circle cx="17" cy="10" r="2.400"/><path d="M3 19c.500-3.200 3-5 6-5s5.500 1.800 6 5M16 14.500c2.400 0 4.300 1.400 5 4"/></svg>CLUB</button>
       <button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.500 20c.800-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg>ACCOUNT</button>
     </nav>
-  </div></div>
+  </div>
+    <button class="pager prev" data-page="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="pager next" data-page="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </div>
 
 <script>
