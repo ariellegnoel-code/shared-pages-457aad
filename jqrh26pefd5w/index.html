@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>microdot. Sphere · Your logo in 360° at your next event</title>
+<meta name="description" content="A glowing LED sphere with your logo inside, for galas, launches and kickoffs in Washington, DC and Los Angeles. Delivered, run and taken away by our crew.">
+<meta property="og:title" content="microdot. Sphere · Your logo in 360°">
+<meta property="og:description" content="A glowing LED sphere with your logo inside, for galas, launches and kickoffs in DC and LA.">
+<meta property="og:image" content="https://ariellegnoel-code.github.io/shared-pages-457aad/jqrh26pefd5w/assets/og.jpg">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="mark" href="index.html">microd<i>o</i>t.</a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="worlds.html">Shows &amp; worlds</a></li>
+  </ul>
+  <a class="btn p sm" href="#mockup">Free mockup</a>
+  <button class="burger" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button>
+</header>
+
+<!-- 1. One offer, said plainly -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">LED sphere experiences · Washington, DC &amp; Los Angeles</div>
+    <h1 class="display">Your logo inside a glowing sphere. <span class="c">Every angle is the front row.</span></h1>
+    <p class="lead">A 5 ft LED sphere plays an original world built around your brand, at your gala, launch, kickoff or booth. We deliver it, run it all day and take it away. You do nothing technical.</p>
+    <p class="price">Packages from <b>$11,500 a day</b>, delivery, setup, technician and teardown included.</p>
+    <div class="cta">
+      <a class="btn p" href="#mockup">Get a free mockup in 48 hours</a>
+      <a class="btn" href="#packages">See packages</a>
+    </div>
+    <div class="trust"><span>Free mockup, no commitment</span><span>Reply within one business day</span><span>Booking spring 2027</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="sphere" id="sphere"><div class="tex" id="tex"></div><div class="logo" id="logo"><span>YOUR<br>LOGO</span></div></div>
+    <div class="plinth"></div><div class="floor"></div>
+    <div class="worldpick" id="pick"></div>
+    <label class="btn sm" style="margin-top:14px">⬆ Try your own logo<input type="file" accept="image/*" hidden onchange="useLogo(this)"></label>
+    <div class="render">Live preview · your file stays on your device</div>
+  </div>
+</section>
+
+<!-- 2. Real rooms, real people -->
+<section class="strip">
+  <figure><img src="assets/gala-crowd.jpg" alt="Guests raising glasses at an evening gala"><figcaption>Galas</figcaption></figure>
+  <figure><img src="assets/reception-talk.jpg" alt="Guests talking at a reception"><figcaption>Receptions</figcaption></figure>
+  <figure><img src="assets/trade-show.jpg" alt="A busy trade show floor"><figcaption>Trade show booths</figcaption></figure>
+  <figure><img src="assets/hotel-lobby.jpg" alt="A hotel lobby"><figcaption>Lobbies &amp; atriums</figcaption></figure>
+</section>
+
+<!-- 3. How it works -->
+<section id="how">
+  <div class="head"><div class="eyebrow">How it works</div><h2 class="display">From hello to showtime</h2></div>
+  <div class="wrap steps">
+    <div class="step"><div class="n">01</div><h3>Send your logo</h3><p>We send a rendered mockup of your brand on the sphere within 48 hours. Free.</p></div>
+    <div class="step"><div class="n">02</div><h3>Pick a world</h3><p>Choose one of ours or have one built around your theme, colors and message.</p></div>
+    <div class="step"><div class="n">03</div><h3>We bring the show</h3><p>Delivery, setup, an on site technician all day, and live visuals if you want them.</p></div>
+    <div class="step"><div class="n">04</div><h3>Guests film it</h3><p>A 360° screen has no bad seat, so your logo ends up on every phone in the room.</p></div>
+  </div>
+</section>
+
+<!-- 4. Packages, side by side -->
+<section class="pk" id="packages">
+  <div class="head"><div class="eyebrow">Packages</div><h2 class="display">Three ways to bring the sphere</h2><p>Every package includes delivery, setup, an on site technician and teardown. Travel outside the DC area or Los Angeles is quoted separately.</p></div>
+  <div class="wrap pks">
+    <div class="card"><div class="ph"><img src="assets/hotel-lobby.jpg" alt=""></div><div class="b">
+      <h3>Hero</h3><div class="for">Lobbies, receptions and booths</div>
+      <div class="amt">$11,500 <small>per day</small></div><div class="guests">Best for up to 300 guests</div>
+      <ul><li>One 5 ft LED sphere</li><li>Your logo inside a microdot. world</li><li>Loops all day</li><li>Technician on site</li></ul>
+      <a class="btn" href="#mockup" onclick="pkg('Hero')">Request Hero</a></div></div>
+    <div class="card hot"><div class="ph"><img src="assets/toast.jpg" alt=""><span class="tag">Recommended</span></div><div class="b">
+      <h3>Live</h3><div class="for">Launches, kickoffs and parties</div>
+      <div class="amt">$22,500 <small>per day</small></div><div class="guests">Best for 300 to 800 guests</div>
+      <ul><li>Everything in Hero</li><li>A world built for your event</li><li>A live set: the music drives the visuals</li><li>Follows your run of show</li></ul>
+      <a class="btn p" href="#mockup" onclick="pkg('Live')">Request Live</a></div></div>
+    <div class="card"><div class="ph"><img src="assets/black-tie-table.jpg" alt=""></div><div class="b">
+      <h3>World</h3><div class="for">Galas and main stages</div>
+      <div class="amt">$45,000 <small>per event</small></div><div class="guests">Best for 500+ guests</div>
+      <ul><li>Everything in Live</li><li>A reactive LED floor or wall</li><li>The scene fills the whole room</li><li>Full production planning with your team</li></ul>
+      <a class="btn" href="#mockup" onclick="pkg('World')">Request World</a></div></div>
+  </div>
+  <p class="incl">Not sure which fits? Tell us the room and the guest count and we will recommend one.</p>
+</section>
+
+<!-- 5. Specs procurement asks for -->
+<section id="specs">
+  <div class="head"><div class="eyebrow">Specs &amp; logistics</div><h2 class="display">What your venue needs to know</h2></div>
+  <div class="wrap specs">
+    <div class="spec"><div class="k">Sphere size</div><div class="v">5 ft<small>4 ft and 9 ft also available</small></div></div>
+    <div class="spec"><div class="k">Floor space</div><div class="v">To confirm<small>sized on a free venue check</small></div></div>
+    <div class="spec"><div class="k">Power</div><div class="v">To confirm<small>our crew coordinates with the venue</small></div></div>
+    <div class="spec"><div class="k">Setup &amp; teardown</div><div class="v">Before doors<small>out the same night</small></div></div>
+    <div class="spec"><div class="k">Crew</div><div class="v">On site technician<small>all day, every package</small></div></div>
+    <div class="spec"><div class="k">Content</div><div class="v">Mockup in 48 hrs<small>final world before your event</small></div></div>
+    <div class="spec"><div class="k">Insurance</div><div class="v">COI on request<small>for your venue's file</small></div></div>
+    <div class="spec"><div class="k">Markets</div><div class="v">DC area &amp; LA<small>other cities quoted</small></div></div>
+  </div>
+</section>
+
+<!-- 6. Spring hook -->
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div><div class="eyebrow">Cherry Blossom 100 · Mar 20 to Apr 11, 2027</div>
+      <h2 class="display">Spring in DC, in 360°</h2>
+      <p>2027 is the National Cherry Blossom Festival's 100th year. Our Capital Bloom world gathers blossoms over the Tidal Basin into your logo, made for spring receptions, galas and activations.</p>
+      <p>Spring dates are limited. A hold is free and does not commit you.</p>
+      <div class="cta"><a class="btn p" href="#mockup" onclick="setWorld(0)">Hold a spring date, free</a></div></div>
+    <img src="assets/gala-guests.jpg" alt="Guests at an evening reception">
+  </div>
+</section>
+
+<!-- 7. Proof -->
+<section style="background:#05090b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="head"><div class="eyebrow">Who is behind it</div><h2 class="display">Built by Compass XR Studios</h2><p>The sphere is run by the immersive production studio behind these projects.</p></div>
+  <div class="wrap proof">
+    <div><b>PORTALS</b><span>Touring immersive storytelling with Busboys and Poets, five stops, Nov 2026 to Mar 2027</span></div>
+    <div><b>ARTECHOUSE</b><span>A microdot. production in development for ARTECHOUSE DC</span></div>
+    <div><b>FREQUENSEERS</b><span>Immersive cinema with LA visual artist Shiro Fujioka</span></div>
+    <div><b>Since 2018</b><span>Projection mapping, LED and dome productions in DC, New York and LA</span></div>
+  </div>
+</section>
+
+<!-- 8. A real person -->
+<section>
+  <div class="person">
+    <div class="pic" style="display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:64px;color:#2b4a50">MN</div>
+    <div><h3>Michael Noel</h3><div class="role">Founder, microdot. · CTO, Compass XR Studios</div>
+      <p>Producer and projection artist. You talk to Michael from first call to teardown, and he is in the room on the day.</p>
+      <div class="ct"><a class="btn p sm" href="mailto:michael.noel@compassdx.com">Email Michael</a><a class="btn sm" href="tel:+12023061838">(202) 306-1838</a><a class="btn sm" href="#mockup">Book a 15 minute call</a></div></div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="head" style="max-width:880px"><div class="eyebrow">FAQ</div><h2 class="display">Before you ask</h2></div>
+  <div class="faq">
+    <details><summary>What does the free mockup include?</summary><p>A rendered image of your logo inside the world you pick, on the sphere, within 48 hours. No cost and no commitment.</p></details>
+    <details><summary>How far ahead should we book?</summary><p>Six to eight weeks is ideal so the world can be built around your event. Spring 2027 dates around the Cherry Blossom Festival are going first.</p></details>
+    <details><summary>Can it be outdoors?</summary><p>Covered outdoor spaces can work. Tell us about the space and we will check it.</p></details>
+    <details><summary>Do you provide insurance and a W-9?</summary><p>Yes. We send a certificate of insurance for your venue and a W-9 for your finance team on request.</p></details>
+    <details><summary>How do we pay?</summary><p>A deposit holds your date and the balance is due before the event. Terms are in your proposal.</p></details>
+    <details><summary>Who will we work with?</summary><p>Michael Noel and the Compass XR Studios crew, from the first call through teardown.</p></details>
+  </div>
+</section>
+
+<!-- 10. The form -->
+<section id="mockup" style="background:#05090b;border-top:1px solid var(--line)">
+  <div class="wrap formwrap">
+    <div><div class="eyebrow">Free mockup</div><h2 class="display" style="font-size:clamp(38px,4.4vw,60px);margin:12px 0 14px">See your logo on the sphere</h2>
+      <p style="color:#cfd8da">Tell us about your event. We reply within one business day and send your mockup within 48 hours. Free, no commitment.</p></div>
+    <form class="q" name="mockup-request" data-netlify="true" onsubmit="return sent(this)">
+      <input name="name" placeholder="Your name" required>
+      <input name="company" placeholder="Company">
+      <input name="email" type="email" placeholder="Work email" required>
+      <input name="phone" placeholder="Phone (optional)">
+      <input name="date" placeholder="Event date">
+      <input name="guests" placeholder="Guest count">
+      <select name="city"><option>Washington, DC area</option><option>Los Angeles</option><option>Somewhere else</option></select>
+      <select name="package" id="pkgsel"><option>Package: not sure yet</option><option>Hero</option><option>Live</option><option>World</option></select>
+      <label class="file full">⬆ Attach your logo<input type="file" name="logo" hidden></label>
+      <button class="btn p full" type="submit">Request my free mockup</button>
+    </form>
+  </div>
+</section>
+
+<!-- 11. See it live -->
+<section style="padding-top:60px;padding-bottom:60px">
+  <div class="live"><div><h3>Want to see it in person?</h3><p>No public dates yet. Join the list and you will hear first when the sphere is somewhere you can visit.</p></div><a class="btn" href="#signup">Get notified</a></div>
+</section>
+
+<section class="signup" id="signup">
+  <div><div class="eyebrow">Stay in the loop</div><h2 class="display">Be first to new worlds</h2><p>New worlds, public dates and early booking windows. A few emails a season.</p></div>
+  <form name="signup" data-netlify="true" onsubmit="return sent(this)"><input name="name" placeholder="Name"><input name="email" type="email" required placeholder="Email"><button class="btn p" type="submit">Sign up</button></form>
+</section>
+
+<footer><a class="mark" href="index.html">microd<i>o</i>t.</a><nav><a href="#packages">Packages</a><a href="#specs">Specs</a><a href="#faq">FAQ</a><a href="worlds.html">Shows &amp; worlds</a><a href="https://compassxr.co">Compass XR Studios</a></nav><span>microdot. Sphere by Compass XR Studios · Washington, DC · Los Angeles</span></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// Sphere worlds: name, texture, glow. Edit here to add a world.
+const WORLDS=[
+ ["Capital Bloom","assets/sphere-capital-bloom.png","#ff8fd055"],
+ ["Monument Light","assets/sphere-monument-light.png","#6fa8ff55"],
+ ["Orbit","assets/sphere-orbit.png","#3f7bff55"],
+ ["Living Logo","assets/sphere-living-logo.png","#5fe1f255"],
+ ["Bioluminescence","assets/sphere-bioluminescence.png","#2fd6d055"],
+ ["Liquid Light","assets/sphere-liquid-light.png","#b07bff55"]];
+const tex=document.getElementById('tex'),sph=document.getElementById('sphere'),pick=document.getElementById('pick'),nav=document.getElementById('nav');
+WORLDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w[0];b.onclick=()=>setWorld(i);pick.appendChild(b)});
+function setWorld(i){const w=WORLDS[i];tex.style.backgroundImage=`url(${w[1]})`;sph.style.setProperty('--glow',w[2]);[...pick.children].forEach((b,j)=>b.classList.toggle('on',i===j))}
+setWorld(0);
+let n=0;const auto=setInterval(()=>{n=(n+1)%WORLDS.length;setWorld(n)},6000);
+pick.addEventListener('click',()=>clearInterval(auto));
+function useLogo(inp){const f=inp.files[0];if(!f)return;clearInterval(auto);const r=new FileReader();r.onload=e=>{document.getElementById('logo').innerHTML=`<img src="${e.target.result}" alt="Your logo">`};r.readAsDataURL(f)}
+function pkg(p){document.getElementById('pkgsel').value=p}
+function sent(f){fetch('/',{method:'POST',body:new FormData(f)}).catch(()=>{});f.reset();toast('Thank you. Michael will reply within one business day.');return false}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3200)}
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+</script>
+</body></html>
