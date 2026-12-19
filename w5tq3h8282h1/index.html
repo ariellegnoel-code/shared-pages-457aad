@@ -105,6 +105,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
 .tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{color:var(--text)}
+.tabs button{position:relative;transition:transform .12s,color .2s}.tabs button:before{content:"";position:absolute;inset:-6px 4px;border-radius:14px;background:var(--text);opacity:0;transition:opacity .2s}.tabs button.press{animation:tabpress .32s ease-out}.tabs button.press:before{animation:tabflash .4s ease-out}.tabs button:active{transform:scale(.88)}.tabs button.on svg{stroke-width:2.1}
+@keyframes tabpress{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:none}}@keyframes tabflash{0%{opacity:.16}100%{opacity:0}}
 .tabs .plus{flex:none;width:52px;height:52px;border-radius:50%;background:var(--cta);color:var(--cta-text);justify-content:center;margin:0 4px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
 .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--cypress);color:var(--ivory)}
@@ -1155,6 +1157,7 @@ syncGames();
 if(q.get('show'))setTimeout(()=>$('#'+q.get('show'))?.classList.add('on'),50);
 try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 go(q.get('at')&&$('#'+q.get('at')+'.screen')?q.get('at'):'splash');
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#tabs button');if(!b)return;b.classList.remove('press');void b.offsetWidth;b.classList.add('press');buzz(10)});
 </script>
 </body>
 </html>
