@@ -1,0 +1,64 @@
+/* Everything here lives inside the daylight page. The opening keeps its own stylesheet, untouched.
+   Type is the site's own: Jost 400 and Garamond italic, at the sizes the opening already uses. */
+dialog{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:text;user-select:text;scrollbar-width:none}
+dialog::-webkit-scrollbar{display:none}
+dialog section,dialog .bar{--pad:max(24px,4vw)}
+
+.bar{position:sticky;z-index:3;top:0;height:0;display:flex;justify-content:flex-end;padding:0 var(--pad)}
+.bar button{margin-top:max(2.6vh,14px);height:44px;padding:0 20px;background:#ffffffb8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+dialog article{min-height:100dvh;position:relative}
+.fall{position:absolute;bottom:0;left:50%;width:1px;height:13dvh;background:linear-gradient(#0000,#000);transform-origin:top}
+
+.big{font:italic clamp(31px,5.4vw,72px)/1.12 Garamond,Georgia,serif;letter-spacing:-.012em;text-wrap:balance}
+.plain{font-size:17px;line-height:1.5;text-wrap:pretty}
+
+.say{min-height:90dvh;display:grid;place-items:center;padding:12vh var(--pad)}
+.say .big{max-width:19ch}
+
+.waves{height:280dvh;position:relative}
+.stage{position:sticky;top:0;height:100dvh;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#000;stroke-linecap:round}
+.stage ul{position:absolute;inset:11dvh 0 9dvh;display:grid;grid-template-rows:repeat(3,1fr)}
+.stage li{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--pad) 44px;text-align:left;opacity:var(--o,0);translate:0 calc((1 - var(--o,0))*18px)}
+.stage h3{font-size:clamp(40px,9.6vw,148px);line-height:.8;letter-spacing:.02em;text-transform:uppercase}
+.stage p{font:italic clamp(21px,2.5vw,34px)/1.2 Garamond,Georgia,serif;text-align:right;white-space:nowrap}
+
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) 1fr;align-items:center;margin-top:16vh}
+.feature img{width:100%;height:min(100dvh,60vw);object-fit:cover;object-position:50% 60%}
+.feature>div{display:grid;justify-items:center;gap:3.4vh;padding:8vh var(--pad)}
+.feature .big{max-width:11ch}
+.pill{border:1px solid #0006;border-radius:50px;height:50px;padding:0 26px;display:inline-flex;align-items:center;color:#000;font-size:16px;letter-spacing:.02em;transition:background .35s,color .35s;margin-top:1vh}
+.pill:is(:hover,:focus-visible){background:#000;color:#fff;text-decoration:none}
+.quiet{font-size:16px;color:#000;text-decoration:underline;text-decoration-color:#0005;text-underline-offset:5px;margin-top:-2vh}
+
+.work{padding:20vh var(--pad) 8vh}
+.work li{display:grid;grid-template-columns:1.25fr 1fr 9.5em;gap:28px;align-items:baseline;text-align:left;padding:30px 0 34px;border-top:1px solid #0003}
+.work li:last-child{border-bottom:1px solid #0003}
+.name{font:italic clamp(31px,4vw,56px)/1.08 Garamond,Georgia,serif;letter-spacing:-.012em}
+.work .plain{max-width:34ch}
+.state{font-size:16px;text-align:right}
+
+.turn{padding:22vh var(--pad);display:grid;gap:.5vh}
+.end{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:5vh;padding:14vh var(--pad) 40px}
+.end .big{max-width:20ch}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
+
+@media(max-width:760px){
+  .stage li{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;padding-bottom:34px}
+  .stage h3{font-size:min(12.4vw,64px)}
+  .stage p{text-align:left}
+  .feature{grid-template-columns:1fr;margin-top:8vh}
+  .feature img{height:auto;aspect-ratio:4/5}
+  .feature>div{padding:9vh var(--pad)}
+  .work{padding-top:8vh}
+  .work li{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}
+  .state{text-align:left;color:#555}
+}
+@media(prefers-reduced-motion:no-preference){
+  .fall{animation:fall 3.2s 2.6s infinite both cubic-bezier(.6,0,.2,1)}
+  .hush{opacity:0;translate:0 22px}
+  .seen{opacity:1;translate:0 0;transition:opacity 1.2s,translate 1.4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.16s)}
+}
+@media(prefers-reduced-motion:reduce){.waves{height:100dvh}}
+@keyframes fall{0%{scale:1 0}55%{scale:1 1;opacity:1}100%{scale:1 1;opacity:0}}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#000"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+<path id="wave" d="M9 24C24 6 40 42 55 24"/>
+<use href="#wave" y="9"/><use href="#wave" y="18"/>
+</g></svg>

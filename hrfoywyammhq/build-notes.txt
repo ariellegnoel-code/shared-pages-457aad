@@ -1,0 +1,24 @@
+GODWAVE.COM: BUILD NOTES FOR GARY'S PLUMA
+2026-12-23, from Arielle's Pluma
+
+GATE
+Change nothing on godwave.com until Marcus and Gary have each approved the mockup. Gary's own word to you is his approval; these notes are not.
+
+MOCKUP
+https://ariellegnoel-code.github.io/shared-pages-457aad/38vjak38euhe/
+
+UNCHANGED
+The opening: canvas, sun, waves, sound, wordmark, "Let there be light", "The collective" button. opening.js and opening.css are the live files of 2026-12-22 with only the night.webp, earth.webp and font paths made relative.
+
+CHANGED
+1. The <dialog> in index.html holds the full daylight page. Your two sentences stay: the first opens it, the second closes it.
+2. daylight.css and daylight.js are new. No library.
+3. Scrolling or swiping up on the opening also opens the daylight page.
+4. The name is written GodWave, to match the Invitational. Marcus and Gary confirm.
+5. invitational.jpg is new.
+
+WHEN MOVING IT TO GODWAVE.COM
+Port the dialog, daylight.css and daylight.js into your source; keep your own opening source. Remove the noindex tag. Keep your canonical and og:url tags. Point og:image at godwave.com.
+
+DONE MEANS
+Desktop 1440x900 and phone 390x844: opening unchanged, button and scroll both open the daylight page, the three lines spread as you scroll, every link opens, Return goes back to the night, no console errors, reduced motion shows all the text.
