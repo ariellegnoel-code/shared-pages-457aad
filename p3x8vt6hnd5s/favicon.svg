@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="dawn" x1="9" y1="0" x2="55" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ffc233"/><stop offset=".5" stop-color="#ff4f6d"/><stop offset="1" stop-color="#8f5bff"/>
+</linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="#0a0424"/>
+<g fill="none" stroke="url(#dawn)" stroke-width="3" stroke-linecap="round">
+<path id="wave" d="M9 24C24 6 40 42 55 24"/>
+<use href="#wave" y="9"/><use href="#wave" y="18"/>
+</g></svg>
