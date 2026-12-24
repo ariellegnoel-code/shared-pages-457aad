@@ -17,10 +17,11 @@ CHANGED
 4. The name is written GodWave, to match the Invitational. Marcus and Gary confirm.
 5. invitational.jpg is new.
 6. The GODWAVE name on the opening is set in Cormorant 400 instead of Jost, same size and spacing. godwave-name.woff2 holds only the letters G O D W A V E. The canvas draws the h1 in its computed font, so it needs three things: the @font-face and h1 rule at the end of daylight.css, and "400 80px GodWaveName" in the document.fonts.load call in opening.js.
-7. og-image-2.jpg is the link preview with the new lettering.
+7. The name is solid white with no lit outline: in the opening.js shader the "dark stone" block is one line (stone = 12.). Two small changes keep the letters clear of the sun: the horizon offset is i*.07 instead of i*.022, and the "behind" lines hold the sky below white behind the name.
+8. og-image-3.jpg is the link preview with the new lettering.
 
 WHEN MOVING IT TO GODWAVE.COM
 Port the dialog, daylight.css and daylight.js into your source; keep your own opening source. Remove the noindex tag. Keep your canonical and og:url tags. Point og:image at godwave.com.
 
 DONE MEANS
-Desktop 1440x900 and phone 390x844: opening unchanged except the lettering of the name, button and scroll both open the daylight page, the three lines spread as you scroll, every link opens, Return goes back to the night, no console errors, reduced motion shows all the text.
+Desktop 1440x900 and phone 390x844: opening unchanged except the white name and the slightly lower sunrise, button and scroll both open the daylight page, the three lines spread as you scroll, every link opens, Return goes back to the night, no console errors, reduced motion shows all the text.

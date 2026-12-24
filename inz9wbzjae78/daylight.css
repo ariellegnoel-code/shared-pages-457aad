@@ -67,4 +67,4 @@ dialog article{min-height:100dvh;position:relative}
    The G glyph draws GOD and the W glyph draws WAVE, so the letters keep the logotype's own fit. */
 @font-face{font-family:GodWaveName;src:url(godwave-name.woff2)format("woff2");font-weight:400;font-display:block}
 main h1{font-family:GodWaveName,Garamond,Georgia,serif;letter-spacing:0;padding:0;font-size:min(23.5vw,42dvh);flex-direction:row;gap:0;line-height:1}
-@media(orientation:portrait){main h1{font-size:min(25.4vw,30dvh);gap:0;justify-content:center;bottom:50dvh}}
+@media(orientation:portrait){main h1{font-size:min(25.4vw,30dvh);gap:0;justify-content:center;bottom:50dvh}main h1 span:first-child{letter-spacing:0;margin:0}}
