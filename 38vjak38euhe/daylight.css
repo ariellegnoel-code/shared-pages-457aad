@@ -63,3 +63,6 @@ dialog article{min-height:100dvh;position:relative}
 @media(prefers-reduced-motion:reduce){.waves{height:100dvh}}
 @keyframes fall{0%{scale:1 0}55%{scale:1 1;opacity:1}100%{scale:1 1;opacity:0}}
 #title:focus-visible{outline:none}
+/* The GODWAVE name on the opening: Cormorant 400 (letters G O D W A V E only), at Gary's own size and spacing. */
+@font-face{font-family:GodWaveName;src:url(godwave-name.woff2)format("woff2");font-weight:400;font-display:block}
+main h1{font-family:GodWaveName,Garamond,Georgia,serif}
