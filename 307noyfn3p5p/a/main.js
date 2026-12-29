@@ -15,15 +15,15 @@ const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const small=Math.min(innerWidth,innerHeight)<700;
 //        beat  camera          look at         fov  light cloud shiftX shiftY phoneY
 const keys=[[0,   0,12.6,30,   0,9.5,-40,   44, .03, 4.2,  0,   0,   0],
-            [1.4, 0,12.2,19,   0,8.5,-45,   44, .09, 4.6,  0,   0,   .10],
-            [2.2,-2,12.4,9,    0,9,-55,     44, .22, 4.9,  .16, 0,   .26],
-            [3.1,-1,13.5,5,    0,8,-55,     44, .37, 4.6,  .18, 0,   .26],
-            [4.0,-4,14.5,8,   -10,3,-22,    46, .50, 3.9,  .32, .02, .30],
-            [4.95,0,15.5,8,   0,3,-24,      46, .57, 3.7,  .26, .02, .30],
-            [5.9, 4,14.5,8,   9,3,-22,      46, .64, 3.6,  .32, .02, .30],
-            [7.3, 0,17,-1,    0,12.5,-57,   42, .76, 5.0,  0,   -.17,-.06],
-            [8.5,-13,24,4,    0,8,-56,      46, .88, 5.0,  .24, -.02,.30],
-            [10.1,0,15,24,    -.5,11.8,-57, 40, 1,   5.2,  0,   -.13,-.16]];
+            [1.4, 0,12.4,22,   0,8.8,-46,   43, .09, 4.6,  0,   0,   .10],
+            [2.2,-1,12.6,15,   0,9,-55,     41, .22, 4.9,  .16, 0,   .26],
+            [3.1,-1,13.4,12,   0,8.2,-55,   40, .37, 4.6,  .18, 0,   .26],
+            [4.0,-2.2,14.4,12,-6.5,4.6,-30, 40, .50, 3.9,  .30, .02, .30],
+            [4.95,-.4,15.2,12, -1,4.6,-30,  40, .57, 3.7,  .28, .02, .30],
+            [5.9, 1.6,15.4,11, 4.5,4.8,-30, 40, .64, 3.6,  .30, .02, .30],
+            [7.3, 0,17,2,      0,12.5,-57,  39, .76, 5.0,  0,   -.17,-.06],
+            [8.5,-9,21,9,      0,9.5,-56,   39, .88, 5.0,  .24, -.02,.30],
+            [10.1,0,16,26,    -.5,11.8,-57, 39, 1,   5.2,  0,   -.13,-.16]];
 let sc=null,T=0,want=0,W=0,H=0,dpr=1,cap=1.6,mx=0,my=0,smx=0,smy=0,last=0,slow=0,n=0,shown=true;
 const px=pl.getContext('2d'),paths=WD.g.map(([x,p])=>[x,p.map(d=>new Path2D(d))]);
 const O={x:WD.g[1][0]+424.5,y:354};
@@ -47,11 +47,13 @@ function ui(){const phone=W<=860;const h=1-S(.10,.34,T);hero.style.opacity=h;her
  const v=S(6.75,7.05,T)*(1-S(7.65,7.9,T));pk.style.visibility=v>.01?'visible':'hidden';if(v>.01&&sc)tags.forEach((t,i)=>{const a=sc.project(sc.peaks[i]);t.style.opacity=S(i*.25,.6+i*.4,v);t.style.transform=`translate(${a[0]*W}px,${a[1]*H}px)`});
  const past=track.getBoundingClientRect().bottom<60;hd.classList.toggle('page',past);hd.classList.toggle('on',!past&&T>1.28);hd.classList.toggle('logo',past||(T>1.5&&T<9.2))}
 function target(){const r=track.getBoundingClientRect();want=Math.min(END,Math.max(0,-r.top/(track.offsetHeight-innerHeight)*END));shown=r.bottom>-50}
-const go=b=>scrollTo({top:track.offsetTop+b/END*(track.offsetHeight-innerHeight),behavior:'auto'});
+const go=b=>{const y=track.offsetTop+b/END*(track.offsetHeight-innerHeight);stage.style.transition='opacity .35s';stage.style.opacity=0;setTimeout(()=>{scrollTo({top:y,behavior:'auto'});target();T=want;vel=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.transition='opacity .8s';stage.style.opacity=1}))},360)};
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;close();if(a.dataset.b){e.preventDefault();go(+a.dataset.b)}});$('.mark').onclick=e=>{e.preventDefault();go(0)};
 addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{size();target()});
 if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(document.hidden)return;T+=(want-T)*(1-Math.exp(-dt/150));if(Math.abs(want-T)<.0004)T=want;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;if(!shown){ui();return}
+// The camera has weight: it eases into motion and settles, and never runs faster than an aerial shot would.
+let vel=0;function glide(dt){const s=Math.min(.05,dt/1000),k=T<1.3&&want<1.3?7:4.2;for(let i=0;i<2;i++){const h=s/2;vel+=(k*k*(want-T)-2*k*vel)*h;vel=Math.max(-1.7,Math.min(1.7,vel));T+=vel*h}}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(document.hidden)return;glide(dt);if(Math.abs(want-T)<.0004&&Math.abs(vel)<.002){T=want;vel=0}smx+=(mx-smx)*.018;smy+=(my-smy)*.018;if(!shown){ui();return}
  if(sc){sc.draw(T,t/1000+40,smx,smy);if(n++>20){slow=slow*.95+dt*.05;if(n>70&&slow>42&&cap>1.1){cap*=.85;fit();n=0;slow=16}}}plate();ui()}
 size();target();T=want;plate();ui();
 const boot=GoshenScene(cv,{keys,small,keep:q.has('shot')}).then(s=>{sc=s;s.draw(T,40,0,0);cv.classList.add('ready')});
