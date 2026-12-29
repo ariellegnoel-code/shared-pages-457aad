@@ -48,7 +48,7 @@ function ui(){const phone=W<=860;const h=1-S(.10,.34,T);hero.style.opacity=h;her
  const past=track.getBoundingClientRect().bottom<60;hd.classList.toggle('page',past);hd.classList.toggle('on',!past&&T>1.28);hd.classList.toggle('logo',past||(T>1.5&&T<9.2))}
 function target(){const r=track.getBoundingClientRect();want=Math.min(END,Math.max(0,-r.top/(track.offsetHeight-innerHeight)*END));shown=r.bottom>-50}
 const go=b=>{const y=track.offsetTop+b/END*(track.offsetHeight-innerHeight);stage.style.transition='opacity .35s';stage.style.opacity=0;setTimeout(()=>{scrollTo({top:y,behavior:'auto'});target();T=want;vel=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.transition='opacity .8s';stage.style.opacity=1}))},360)};
-nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;close();if(a.dataset.b){e.preventDefault();go(+a.dataset.b)}});$('.mark').onclick=e=>{e.preventDefault();go(0)};
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(e.detail)a.blur();close();if(a.dataset.b){e.preventDefault();go(+a.dataset.b)}});$('.mark').onclick=e=>{e.preventDefault();go(0)};
 addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{size();target()});
 if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 // The camera has weight: it eases into motion and settles, and never runs faster than an aerial shot would.
