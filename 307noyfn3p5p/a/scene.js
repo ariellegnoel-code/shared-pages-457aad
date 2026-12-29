@@ -95,7 +95,7 @@ precision highp float;in float al;in float hd;out vec4 o;void main(){float r=len
 window.GoshenScene=async function(cv,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});if(!gl)throw Error('no webgl2');
  const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- const [hi,ni]=await Promise.all([img('a/height.png?v=13'),img('a/normal.webp?v=13')]);
+ const [hi,ni]=await Promise.all([img('a/height.png?v=14'),img('a/normal.webp?v=14')]);
  const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(hi,0,0);const px=x2.getImageData(0,0,512,512).data,H=new Float32Array(512*512);for(let i=0;i<H.length;i++)H[i]=LO+(px[i*4]*256+px[i*4+1])/65535*(HI-LO);
  const hAt=(x,z)=>{let u=(x-X0)/W*511,v=(z-Z0)/W*511;if(u<0||v<0||u>510||v>510)return LO;const i=u|0,j=v|0;u-=i;v-=j;const k=j*512+i;return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+512]*(1-u)+H[k+513]*u)*v};
  // tiling noise, shared by clouds, grass and far ridges
@@ -141,7 +141,7 @@ window.GoshenScene=async function(cv,opt){
   const use=q=>{const{p,u:U}=prog[q];gl.useProgram(p);const s=(n,fn,...a)=>{if(U[n])gl[fn](U[n],...a)};s('uH','uniform1i',0);s('uN','uniform1i',1);s('uD','uniform1i',2);s('uG','uniform1i',3);s('uCam','uniform3fv',cam);s('uSun','uniform3fv',sun);s('uDisc','uniform3fv',disc);s('uL','uniform1f',L);s('uTime','uniform1f',time);s('uCloud','uniform1f',k[9]);s('uDrift','uniform1f',st.d);s('uHome','uniform1f',home);s('uVP','uniformMatrix4fv',false,vp);s('uR','uniform3fv',r);s('uU','uniform3fv',u);s('uF','uniform3fv',f);return s};
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);
   let s=use('land');s('uSteps','uniform1i',small?8:12);gl.bindVertexArray(land.o);gl.drawElements(gl.TRIANGLES,land.n,gl.UNSIGNED_INT,0);
-  s=use('sky');s('uP','uniform4f',tx,ty,sx,sy);s('uDeep','uniform1f',S(3.2,4,T)*.22+.74*S(6.2,7,T)*(1-S(7.7,8.3,T)));gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
+  s=use('sky');s('uP','uniform4f',tx,ty,sx,sy);s('uDeep','uniform1f',S(3.2,4,T)*.22+.74*S(6.2,7,T));gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   use('cloud');gl.bindVertexArray(cloud.o);gl.drawElements(gl.TRIANGLES,cloud.n,gl.UNSIGNED_INT,0);
   s=use('dots');s('uPx','uniform1f',h/(2*ty)*1);const vis=S(3.3,3.5,T)*(1-S(6.5,6.9,T));s('uTr','uniform3f',S(3.45,4.2,T)*vis,S(4.4,5.1,T)*vis,S(5.3,6,T)*vis);s('uDoor','uniform1f',0);s('uFin','uniform1f',S(9.0,9.75,T));s('uRad','uniform1f',30);s('uC','uniform3f',-.5,11.8,-57);
