@@ -1,10 +1,11 @@
 // The Goshen landscape. draw(T) is a pure function of one number (the scroll beat) plus a slow ambient clock.
 (function(){
-const LO=1.7068641185760498,HI=24.75217628479004,W=120,X0=-60,Z0=-90;
+const LO=1.6951074600219727,HI=24.581581115722656,W=120,X0=-60,Z0=-90;
 const COMMON=`#version 300 es
 precision highp float;precision highp sampler2D;
 uniform vec3 uCam,uSun;uniform float uL,uTime,uCloud,uDrift,uHome;uniform sampler2D uH,uN,uD;
 const float LO=${LO},HI=${HI};
+const float SNOW=0.;
 vec2 muv(vec2 p){return (p-vec2(-60.,-90.))/120.;}
 float hgt(vec2 p){vec2 u=muv(p);vec2 e=smoothstep(vec2(0.),vec2(.04),u)*smoothstep(vec2(0.),vec2(.04),1.-u);return mix(LO,texture(uH,clamp(u,.001,.999)).r,e.x*e.y);}
 vec3 lerp3(vec3 a,vec3 b,vec3 c,float t){return t<.5?mix(a,b,smoothstep(0.,1.,t*2.)):mix(b,c,smoothstep(0.,1.,t*2.-1.));}
@@ -18,7 +19,7 @@ vec3 tone(vec3 c){c*=1.02;float lu=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3
 float sm(vec2 u){u=u*256.+.5;vec2 i=floor(u),f=u-i;f=f*f*f*(f*(f*6.-15.)+10.);return textureLod(uD,(i+f-.5)/256.,0.).r;}
 float bil(float x){x=abs(x*2.-1.);return 1.-x;}
 float cloudH(vec2 p){float t=uTime*.004;p.x-=uDrift*1.1;return sm(p*.0125+vec2(t,t*.4))*3.0+bil(sm(p*.026+vec2(-t*1.2,t)))*1.25+bil(sm(p*.071+vec2(t*2.,-t)))*.42-.6;}
-float cloudY(vec2 p){float d=length(p-uCam.xz);return uCloud+cloudH(p)-2.5-smoothstep(120.,320.,d)*2.;}
+float cloudY(vec2 p){float d=length(p-uCam.xz);float h=cloudH(p);h=mix(2.4+(h-2.4)*.22,h,smoothstep(55.,120.,d));return uCloud+h-2.5-smoothstep(120.,320.,d)*2.;}
 `;
 const SH={
 sky:[`#version 300 es
@@ -46,6 +47,7 @@ void main(){vec2 uv=muv(w.xz);vec3 t=texture(uN,uv).rgb;vec3 n=vec3((t.rg*255.-1
  float g=smoothstep(.30,.72,cav+(d1-.5)*.35);
  vec3 al=mix(deep,mid,g);al=mix(al,lit,smoothstep(.55,.98,up)*smoothstep(.42,.80,cav+(d2-.5)*.3)*.85);al=mix(al,teal,smoothstep(.80,.50,up)*.32);
  float scrub=smoothstep(.56,.70,d2*.62+d1*.38+(.5-cav)*.35);al=mix(al,deep*.85,scrub*.75);al*=.80+.42*mix(.5,d3,near);
+ float line=mix(15.2,12.2,smoothstep(-3.,4.,w.x))+(d1-.5)*5.+(d2-.5)*2.-(cav-.5)*4.5;float snow=SNOW*smoothstep(line-.5,line+.9,w.y)*smoothstep(-38.,-44.,w.z);al=mix(al,vec3(.60,.64,.70),snow*.96);
  float sh=1.;float s=.5;for(int i=0;i<uSteps;i++){vec3 q=w+uSun*s+vec3(0.,.12,0.);sh=min(sh,1.-clamp((hgt(q.xz)-q.y)*2.2/(s*.12+.35),0.,1.));s*=1.52;}
  float nl=max(dot(n,uSun),0.);vec3 V=(uCam-w)/dist;
  vec3 amb=mix(zen(),hor(),.38)*(.55+.45*up)*mix(.40,1.05,cav);
@@ -56,9 +58,9 @@ void main(){vec2 uv=muv(w.xz);vec3 t=texture(uN,uv).rgb;vec3 n=vec3((t.rg*255.-1
  vec2 eg=min(uv,1.-uv);c=mix(hz,c,smoothstep(0.,.05,min(eg.x,eg.y)));
  o=vec4(tone(c),1.);}`],
 cloud:[COMMON+`layout(location=0)in vec2 p;uniform mat4 uVP;out vec3 w;void main(){float z=mix(-330.,34.,pow(p.y,.36));float hw=mix(70.,330.,1.-p.y);float x=(p.x*2.-1.);x=x*(.55+.45*abs(x))*mix(hw,70.,smoothstep(.75,1.,p.y));w=vec3(x,0.,z);w.y=cloudY(w.xz);gl_Position=uVP*vec4(w,1.);}`,
-COMMON+`in vec3 w;out vec4 o;void main(){vec2 p=w.xz;float dist=length(w-uCam);float e=.34+dist*.006;float h=cloudH(p);vec3 n=normalize(vec3(h-cloudH(p+vec2(e,0.)),e*1.15,h-cloudH(p+vec2(0.,e))));
+COMMON+`in vec3 w;out vec4 o;void main(){vec2 p=w.xz;float dist=length(w-uCam);float e=1.5+dist*.012;float h=cloudH(p);vec3 n=normalize(vec3(h-cloudH(p+vec2(e,0.)),e*1.15,h-cloudH(p+vec2(0.,e))));
  float th=w.y-hgt(p);float wisp=sm(p*.15+uTime*.006)*.8+sm(p*.37-uTime*.005)*.45;
- float a=smoothstep(.15,2.7,th+(wisp-.62)*2.1);a*=smoothstep(1.5,9.,dist);
+ float a=smoothstep(.15,2.7,th+(wisp-.62)*2.1);a*=smoothstep(1.5,9.,dist);float far=smoothstep(55.,120.,dist);a*=mix(mix(.13,.24,uL)*smoothstep(.10,1.15,wisp),1.,far);
  vec3 V=(w-uCam)/dist;float nl=dot(n,uSun)*.5+.5;float back=pow(max(dot(V,uSun),0.),3.);
  float cre=smoothstep(1.0,3.6,h);
  vec3 c=mix(zen(),hor(),.45)*(.50+.55*cre)*1.0+sunC()*(pow(nl,2.4)*.36+back*.20)*mix(.42,1.,cre);
@@ -75,7 +77,7 @@ precision highp float;in float al;in float hd;out vec4 o;void main(){float r=len
 window.GoshenScene=async function(cv,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});if(!gl)throw Error('no webgl2');
  const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- const [hi,ni]=await Promise.all([img('a/height.png'),img('a/normal.webp')]);
+ const [hi,ni]=await Promise.all([img('a/height.png?v=4'),img('a/normal.webp?v=4')]);
  const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(hi,0,0);const px=x2.getImageData(0,0,512,512).data,H=new Float32Array(512*512);for(let i=0;i<H.length;i++)H[i]=LO+(px[i*4]*256+px[i*4+1])/65535*(HI-LO);
  const hAt=(x,z)=>{let u=(x-X0)/W*511,v=(z-Z0)/W*511;if(u<0||v<0||u>510||v>510)return LO;const i=u|0,j=v|0;u-=i;v-=j;const k=j*512+i;return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+512]*(1-u)+H[k+513]*u)*v};
  // tiling noise, shared by clouds, grass and far ridges
