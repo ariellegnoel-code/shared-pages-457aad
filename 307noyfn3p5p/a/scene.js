@@ -15,7 +15,7 @@ vec3 sunC(){return lerp3(vec3(.95,.34,.20),vec3(2.35,1.52,.86),vec3(2.62,2.22,1.
 vec3 skyc(vec3 d){float y=max(d.y,0.);vec3 c=mix(hor(),zen(),1.-exp(-y*4.2));float s=max(dot(d,uSun),0.);
  c+=sunC()*(pow(s,6.)*.16+pow(s,48.)*.30+pow(s,900.)*2.2)*mix(1.,.55,uL);return c;}
 vec3 haze(vec3 d){vec3 c=mix(hor(),zen(),.42);float s=max(dot(d,normalize(vec3(uSun.x,.02,uSun.z))),0.);return c+sunC()*pow(s,5.)*.13;}
-vec3 tone(vec3 c){c*=1.02;float lu=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(lu),c,mix(1.14,.90,smoothstep(.10,.42,uL))),0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+vec3 tone(vec3 c){c*=1.02;float lu=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(lu),c,mix(1.14,1.0,smoothstep(.10,.42,uL))),0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 // film: fine grain and a gentle fall-off at the corners, only once we are inside the scene
 vec3 film(vec3 c,vec2 fc){float k=smoothstep(.10,.40,uL);float g=fract(sin(dot(fc+fract(uTime)*61.7,vec2(12.9898,78.233)))*43758.5453)-.5;return c+g*.015*k;}
 float sm(vec2 u){u=u*256.+.5;vec2 i=floor(u),f=u-i;f=f*f*f*(f*(f*6.-15.)+10.);return textureLod(uD,(i+f-.5)/256.,0.).r;}
@@ -54,14 +54,14 @@ void main(){vec2 uv=muv(w.xz);vec3 t=texture(uN,uv).rgb;vec3 n=vec3((t.rg*255.-1
  float steep=smoothstep(.80,.60,up0+(a3-.5)*.36+(a4-.5)*.22-smoothstep(9.,22.,w.y)*.08-(cav-.5)*.18);
  vec3 bump=t3.xyz*.075+t4.xyz*.070+t5.xyz*.050*nearK;bump-=n0*dot(bump,n0);
  n=normalize(n-bump*mix(.55,1.15,steep));float up=n.y;
- // muted alpine ground: moss and dry grass, dark forest in the folds, weathered rock where it is steep
- vec3 moss=vec3(.052,.072,.028),dry=vec3(.098,.096,.046),forest=vec3(.017,.030,.016),rockA=vec3(.124,.110,.093),rockB=vec3(.056,.052,.047);
+ // lush, rain-fed ground: between emerald and forest green, darker woods in the folds, a little dark wet rock on the steepest ribs
+ vec3 moss=vec3(.0085,.0290,.0170),dry=vec3(.0140,.0410,.0230),forest=vec3(.0045,.0140,.0085),rockA=vec3(.0150,.0265,.0190),rockB=vec3(.0065,.0120,.0090);
  vec3 al=mix(moss,dry,smoothstep(.34,.74,a1*.50+a2*.30+a3*.20+(w.y-6.)*.010));
  al=mix(al,moss*.74,smoothstep(.44,.74,a3*.55+a4*.45)*.6);
  float wood=smoothstep(.44,.64,a2*.34+a3*.22+a4*.16+a5*.10+(.5-cav)*.75+.09+.10*smoothstep(.97,.86,up0)-smoothstep(6.,14.,w.y)*.26);wood*=1.-steep*.8;
  al=mix(al,forest*(.70+.75*a5),wood*.92);
  float strata=nz(vec2(w.y*.075+a3*.22,.31+a2*.3));vec3 rock=mix(rockB,rockA,smoothstep(.32,.68,strata*.45+a4*.35+a5*.20));rock=mix(rock,moss*1.05,smoothstep(.46,.70,a3*.6+a4*.4)*.55*smoothstep(24.,8.,w.y));
- al=mix(al,rock,steep);al*=.76+.48*mix(.5,a5,nearK*.8+.2);
+ al=mix(al,rock,steep*.62*smoothstep(.76,.56,up0+(a4-.5)*.3));al*=(.76+.48*mix(.5,a5,nearK*.8+.2))*mix(1.,.74,smoothstep(.62,.95,uL));
  float sh=1.;float s=.5;for(int i=0;i<uSteps;i++){vec3 p=w+uSun*s+vec3(0.,.12,0.);sh=min(sh,1.-clamp((hgt(p.xz)-p.y)*2.2/(s*.12+.35),0.,1.));s*=1.52;}
  float day=smoothstep(.12,.42,uL);
  sh*=1.-.55*day*smoothstep(.50,.66,nz(w.xz*.0085+vec2(uTime*.0011,uTime*.0005))*.75+nz(w.xz*.031+uTime*.0012)*.25);   // shadows of passing clouds
@@ -92,7 +92,7 @@ precision highp float;in float al;in float hd;out vec4 o;void main(){float r=len
 window.GoshenScene=async function(cv,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});if(!gl)throw Error('no webgl2');
  const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- const [hi,ni]=await Promise.all([img('a/height.png?v=6'),img('a/normal.webp?v=6')]);
+ const [hi,ni]=await Promise.all([img('a/height.png?v=7'),img('a/normal.webp?v=7')]);
  const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(hi,0,0);const px=x2.getImageData(0,0,512,512).data,H=new Float32Array(512*512);for(let i=0;i<H.length;i++)H[i]=LO+(px[i*4]*256+px[i*4+1])/65535*(HI-LO);
  const hAt=(x,z)=>{let u=(x-X0)/W*511,v=(z-Z0)/W*511;if(u<0||v<0||u>510||v>510)return LO;const i=u|0,j=v|0;u-=i;v-=j;const k=j*512+i;return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+512]*(1-u)+H[k+513]*u)*v};
  // tiling noise, shared by clouds, grass and far ridges
