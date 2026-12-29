@@ -3,7 +3,7 @@
 const LO=1.7068641185760498,HI=24.75217628479004,W=120,X0=-60,Z0=-90;
 const COMMON=`#version 300 es
 precision highp float;precision highp sampler2D;
-uniform vec3 uCam,uSun;uniform float uL,uTime,uCloud;uniform sampler2D uH,uN,uD;
+uniform vec3 uCam,uSun;uniform float uL,uTime,uCloud,uDrift,uHome;uniform sampler2D uH,uN,uD;
 const float LO=${LO},HI=${HI};
 vec2 muv(vec2 p){return (p-vec2(-60.,-90.))/120.;}
 float hgt(vec2 p){vec2 u=muv(p);vec2 e=smoothstep(vec2(0.),vec2(.04),u)*smoothstep(vec2(0.),vec2(.04),1.-u);return mix(LO,texture(uH,clamp(u,.001,.999)).r,e.x*e.y);}
@@ -17,7 +17,7 @@ vec3 haze(vec3 d){vec3 c=mix(hor(),zen(),.42);float s=max(dot(d,normalize(vec3(u
 vec3 tone(vec3 c){c*=1.02;float lu=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(lu),c,1.14),0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 float sm(vec2 u){u=u*256.+.5;vec2 i=floor(u),f=u-i;f=f*f*f*(f*(f*6.-15.)+10.);return textureLod(uD,(i+f-.5)/256.,0.).r;}
 float bil(float x){x=abs(x*2.-1.);return 1.-x;}
-float cloudH(vec2 p){float t=uTime*.004;return sm(p*.0125+vec2(t,t*.4))*3.0+bil(sm(p*.026+vec2(-t*1.2,t)))*1.25+bil(sm(p*.071+vec2(t*2.,-t)))*.42-.6;}
+float cloudH(vec2 p){float t=uTime*.004;p.x-=uDrift*1.1;return sm(p*.0125+vec2(t,t*.4))*3.0+bil(sm(p*.026+vec2(-t*1.2,t)))*1.25+bil(sm(p*.071+vec2(t*2.,-t)))*.42-.6;}
 float cloudY(vec2 p){float d=length(p-uCam.xz);return uCloud+cloudH(p)-2.5-smoothstep(120.,320.,d)*2.;}
 `;
 const SH={
@@ -26,11 +26,15 @@ precision highp float;layout(location=0)in vec2 p;uniform vec3 uR,uU,uF;uniform 
 COMMON+`in vec3 d;out vec4 o;
 float rdg(float a,float s,float f){return texture(uD,vec2(a*f+s,s*.37)).r;}
 void main(){vec3 v=normalize(d);vec3 c=skyc(v);
- float cir=texture(uD,v.xz/(v.y+.16)*.11+uTime*.0006).r*texture(uD,v.xz/(v.y+.16)*.31).r;c=mix(c,mix(hor()*1.15,sunC()*.55,.3),smoothstep(.22,.55,cir)*smoothstep(.02,.22,v.y)*.55);
- float a=atan(v.x,-v.z);vec3 hz=haze(v);
- for(int i=0;i<3;i++){float f=float(i);float h=.020+.050*rdg(a,.13+f*.31,.55+f*.25)+.012*rdg(a,.7+f*.2,2.6)-.012*f+uCam.y*-.0004;
+ float cir=texture(uD,v.xz/(v.y+.16)*.11+uTime*.0006-vec2(uDrift*.0045,0.)).r*texture(uD,v.xz/(v.y+.16)*.31-vec2(uDrift*.0085,0.)).r;c=mix(c,mix(hor()*1.15,sunC()*.55,.3),smoothstep(.22,.55,cir)*smoothstep(.02,.22,v.y)*.55);
+ float a0=atan(v.x,-v.z);vec3 hz=haze(v);
+ for(int i=0;i<3;i++){float f=float(i);float a=a0-uDrift*(.010+.007*f);float h=.020+.050*rdg(a,.13+f*.31,.55+f*.25)+.012*rdg(a,.7+f*.2,2.6)-.012*f+uCam.y*-.0004;
   vec3 rc=mix(mix(vec3(.05,.10,.16),vec3(.09,.20,.24),uL),hz,.80-f*.16);c=mix(c,rc,smoothstep(.0015,-.0015,v.y-h));}
- c=mix(c,hz,smoothstep(.022,-.03,v.y));o=vec4(tone(c),1.);}`],
+ c=mix(c,hz,smoothstep(.022,-.03,v.y));
+ for(int i=0;i<2;i++){float f=float(i);vec2 q=vec2(a0*(.75+.45*f)-uDrift*(.022+.020*f)+f*.37,v.y*(3.6+1.4*f)+f*.53);
+  float n=texture(uD,q).r*.68+texture(uD,q*2.7+vec2(-uDrift*.008,0.)).r*.32;
+  c=mix(c,mix(hor()*(1.5+.5*f),sunC()*.75,.30),smoothstep(.47,.74,n)*(.62-.14*f)*uHome*smoothstep(.34,.12,v.y));}
+ o=vec4(tone(c),1.);}`],
 land:[COMMON+`layout(location=0)in vec2 p;uniform mat4 uVP;out vec3 w;void main(){vec2 q=vec2(-60.,-90.)+p*120.;w=vec3(q.x,hgt(q),q.y);gl_Position=uVP*vec4(w,1.);}`,
 COMMON+`in vec3 w;out vec4 o;uniform int uSteps;
 void main(){vec2 uv=muv(w.xz);vec3 t=texture(uN,uv).rgb;vec3 n=vec3((t.rg*255.-127.5)/127.,0.);n=vec3(n.x,sqrt(max(.02,1.-dot(n.xy,n.xy))),n.y);float cav=t.b;
@@ -95,7 +99,7 @@ window.GoshenScene=async function(cv,opt){
  for(const[r,s,al]of RING)for(let i=0;i<40;i++)pt.push((i+.5)/40*6.28318,r,0,0,s*2.1,4,al,0);
  const dv=gl.createVertexArray();gl.bindVertexArray(dv);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pt),gl.STATIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16)}
  const top=(x0,z0)=>{let b=[0,-1,0];for(let x=x0-7;x<x0+7;x+=.25)for(let z=z0-7;z<z0+7;z+=.25){const h=hAt(x,z);if(h>b[1])b=[x,h,z]}return b};const peaks=[top(-9.5,-60),top(10,-55)];
- const st={};
+ const st={d:0,t:null};
  // key: beat, cam xyz, look xyz, fov(landscape), light, cloud level, screen shift x,y (landscape), then phone overrides
  const K=opt.keys;const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
  const key=T=>{let i=0;while(i<K.length-2&&T>K[i+1][0])i++;const a=K[i],b=K[i+1],t=Math.min(1,Math.max(0,(T-a[0])/(b[0]-a[0]))),p=K[Math.max(0,i-1)],q=K[Math.min(K.length-1,i+2)];return a.map((_,d)=>{if(!d)return T;const h=b[0]-a[0],m0=i?(b[d]-p[d])/(b[0]-p[0])*h:0,m1=i<K.length-2?(q[d]-a[d])/(q[0]-a[0])*h:0,t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a[d]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[d]+(t3-t2)*m1})};
@@ -103,14 +107,15 @@ window.GoshenScene=async function(cv,opt){
  let vp;
  function draw(T,time,mx,my){
   const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,as=w/h,por=Math.min(1,Math.max(0,(1.25-as)/.75)),k=key(T);
-  const fin=S(8.9,9.7,T);let cam=[k[1]+mx*.7,k[2]+my*.35,k[3]+por*fin*27+por*S(6.2,7,T)*(1-S(7.8,8.4,T))*13],look=[k[4],k[5],k[6]];cam[1]=Math.max(cam[1],hAt(cam[0],cam[2])+2.6);
+  const home=1-S(.2,1.4,T);if(st.t!==null)st.d+=Math.min(.1,Math.max(0,time-st.t))*home*1.5;st.t=time;
+  const fin=S(8.9,9.7,T);let cam=[k[1]+mx*.7+Math.sin(time*.11)*1.1*home,k[2]+my*.35,k[3]+por*fin*27+por*S(6.2,7,T)*(1-S(7.8,8.4,T))*13],look=[k[4],k[5],k[6]];cam[1]=Math.max(cam[1],hAt(cam[0],cam[2])+2.6);
   let ty=Math.tan(k[7]*Math.PI/360);ty=ty*(1+por*.52);const tx=ty*as,sx=k[10]*(1-por),sy=k[11]*(1-por)+por*k[12];
   const f=norm(look.map((v,i)=>v-cam[i])),r=norm(cross(f,[0,1,0])),u=cross(r,f),n=.4,fr=700;
   const L=Math.min(1,Math.max(0,k[8])),az=.30-2.45*S(0,1,L),el=.05+.70*Math.pow(L,1.2);const sun=norm([Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)]);
   const P=[1/tx,0,0,0,0,1/ty,0,0,-sx,-sy,-(fr+n)/(fr-n),-1,0,0,-2*fr*n/(fr-n),0],V=[r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,cam),-dot(u,cam),dot(f,cam),1];
   vp=new Float32Array(16);for(let c=0;c<4;c++)for(let q=0;q<4;q++){let s=0;for(let i=0;i<4;i++)s+=P[i*4+q]*V[c*4+i];vp[c*4+q]=s}
   gl.viewport(0,0,w,h);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
-  const use=q=>{const{p,u:U}=prog[q];gl.useProgram(p);const s=(n,fn,...a)=>{if(U[n])gl[fn](U[n],...a)};s('uH','uniform1i',0);s('uN','uniform1i',1);s('uD','uniform1i',2);s('uCam','uniform3fv',cam);s('uSun','uniform3fv',sun);s('uL','uniform1f',L);s('uTime','uniform1f',time);s('uCloud','uniform1f',k[9]);s('uVP','uniformMatrix4fv',false,vp);s('uR','uniform3fv',r);s('uU','uniform3fv',u);s('uF','uniform3fv',f);return s};
+  const use=q=>{const{p,u:U}=prog[q];gl.useProgram(p);const s=(n,fn,...a)=>{if(U[n])gl[fn](U[n],...a)};s('uH','uniform1i',0);s('uN','uniform1i',1);s('uD','uniform1i',2);s('uCam','uniform3fv',cam);s('uSun','uniform3fv',sun);s('uL','uniform1f',L);s('uTime','uniform1f',time);s('uCloud','uniform1f',k[9]);s('uDrift','uniform1f',st.d);s('uHome','uniform1f',home);s('uVP','uniformMatrix4fv',false,vp);s('uR','uniform3fv',r);s('uU','uniform3fv',u);s('uF','uniform3fv',f);return s};
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);
   let s=use('land');s('uSteps','uniform1i',small?8:12);gl.bindVertexArray(land.o);gl.drawElements(gl.TRIANGLES,land.n,gl.UNSIGNED_INT,0);
   s=use('sky');s('uP','uniform4f',tx,ty,sx,sy);gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);

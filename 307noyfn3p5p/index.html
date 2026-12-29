@@ -53,6 +53,9 @@ footer{padding:28px var(--pad) 40px;color:var(--deepblue);font-size:16px}
 .still .p,.still #pk,.still #end{position:static;text-align:left;visibility:visible;opacity:1!important;transform:none!important;width:auto;min-height:88vh;padding:14vh var(--pad);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(rgba(8,26,36,.12),rgba(8,26,36,.72)),var(--im) center/cover}.still #end .btn{align-self:flex-start}
 .still #pk .tag{position:static;width:auto;margin:0 0 22px;opacity:1!important;transform:none!important;text-align:left}.still #pk .tag div{position:static}.still #pk .tag::after{display:none}
 #hero .w{display:none;width:min(78vw,900px);margin:0 auto 40px}
+/* Opening screen: the button and the top menu in the headline's blue. */
+#hero .btn{background:var(--deepblue)}#hero .btn:hover{background:#2a4c6e}
+header:not(.on):not(.page),header:not(.on):not(.page) nav,header:not(.on):not(.page) #menu{color:var(--deepblue)}
 </style></head>
 <body><a class="skip" href="#team">Skip to the team</a>
 <header id="hd"><a class="mark" href="#top" aria-label="Goshen, back to the top"></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -78,5 +81,5 @@ footer{padding:28px var(--pad) 40px;color:var(--deepblue);font-size:16px}
 <section id="talk"><div><h2>Tell us what you are building.</h2><p>We approach every partnership with discernment, because the work is relational, consequential, and built on trust.</p></div>
 <form><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Organization<input name="org" autocomplete="organization"></label><label>What decision are you facing?<textarea name="decision"></textarea></label><button class="btn">Start a conversation</button><p id="said" role="status"></p></form></section></main>
 <footer>© 2026 Goshen Global Group</footer>
-<script src="a/word.js"></script><script src="a/scene.js"></script><script src="a/main.js"></script>
+<script src="a/word.js"></script><script src="a/scene.js?v=3"></script><script src="a/main.js"></script>
 </body></html>
