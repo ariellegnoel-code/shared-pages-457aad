@@ -106,13 +106,13 @@ window.GoshenScene=async function(cv,opt){
  const K=opt.keys;const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
  const key=T=>{let i=0;while(i<K.length-2&&T>K[i+1][0])i++;const a=K[i],b=K[i+1],t=Math.min(1,Math.max(0,(T-a[0])/(b[0]-a[0]))),p=K[Math.max(0,i-1)],q=K[Math.min(K.length-1,i+2)];return a.map((_,d)=>{if(!d)return T;const h=b[0]-a[0],m0=i?(b[d]-p[d])/(b[0]-p[0])*h:0,m1=i<K.length-2?(q[d]-a[d])/(q[0]-a[0])*h:0,t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a[d]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[d]+(t3-t2)*m1})};
  const norm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
- let vp;
+ let vp,eye;
  function draw(T,time,mx,my){
   const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,as=w/h,por=Math.min(1,Math.max(0,(1.25-as)/.75)),k=key(T);
   const home=1-S(.2,1.4,T);if(st.t!==null)st.d+=Math.min(.1,Math.max(0,time-st.t))*home*1.5;st.t=time;
   const fin=S(8.9,9.7,T);let cam=[k[1]+mx*.7+Math.sin(time*.11)*1.1*home,k[2]+my*.35,k[3]+por*fin*27+por*S(6.2,7,T)*(1-S(7.8,8.4,T))*13],look=[k[4],k[5],k[6]];cam[1]=Math.max(cam[1],hAt(cam[0],cam[2])+2.6);
   let ty=Math.tan(k[7]*Math.PI/360);ty=ty*(1+por*.52);const tx=ty*as,sx=k[10]*(1-por),sy=k[11]*(1-por)+por*k[12];
-  const f=norm(look.map((v,i)=>v-cam[i])),r=norm(cross(f,[0,1,0])),u=cross(r,f),n=.4,fr=700;
+  const f=norm(look.map((v,i)=>v-cam[i])),r=norm(cross(f,[0,1,0])),u=cross(r,f),n=.4,fr=700;eye={f,r,u,tx,ty,sx,sy};
   const L=Math.min(1,Math.max(0,k[8])),az=.30-2.45*S(0,1,L),el=.05+.70*Math.pow(L,1.2);const sun=norm([Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)]);
   const P=[1/tx,0,0,0,0,1/ty,0,0,-sx,-sy,-(fr+n)/(fr-n),-1,0,0,-2*fr*n/(fr-n),0],V=[r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,cam),-dot(u,cam),dot(f,cam),1];
   vp=new Float32Array(16);for(let c=0;c<4;c++)for(let q=0;q<4;q++){let s=0;for(let i=0;i<4;i++)s+=P[i*4+q]*V[c*4+i];vp[c*4+q]=s}
@@ -127,6 +127,13 @@ window.GoshenScene=async function(cv,opt){
   gl.bindVertexArray(dv);gl.drawArrays(gl.POINTS,0,225);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.POINTS,225,pt.length/8-225);
  }
  const project=v=>{const q=[0,1,3].map(i=>vp[i]*v[0]+vp[4+i]*v[1]+vp[8+i]*v[2]+vp[12+i]);return[(q[0]/q[2]+1)/2,(1-q[1]/q[2])/2]};
- return{draw,project,peaks,gl};
+ // The clouds seen inside the letters, carried on across the white: same noise, same view, same drift, as a faint tint.
+ const nz=(x,y)=>{x=(x-Math.floor(x))*D;y=(y-Math.floor(y))*D;const i=x|0,j=y|0,a=x-i,b=y-j,i1=(i+1)%D,j0=(j%D)*D,j1=((j+1)%D)*D,q=i%D;return(dn[j0+q]*(1-a)+dn[j0+i1]*a)*(1-b)+(dn[j1+q]*(1-a)+dn[j1+i1]*a)*b};
+ const TINT=[[112,84,158,.08],[206,160,120,.065]];
+ function paper(im){if(!eye)return false;const{width:w,height:h,data:o}=im,{f,r,u,tx,ty,sx,sy}=eye;let k=0;
+  for(let y=0;y<h;y++){const py=(1-2*(y+.5)/h-sy)*ty;for(let x=0;x<w;x++,k+=4){const qx=(2*(x+.5)/w-1-sx)*tx,a=f[0]+r[0]*qx+u[0]*py,b=f[1]+r[1]*qx+u[1]*py,c=f[2]+r[2]*qx+u[2]*py,calm=1-.65*Math.exp(-Math.pow((x/w-.5)/.34,2)-Math.pow((y/h-.70)/.17,2)),vy=b/Math.hypot(a,b,c),an=Math.atan2(a,-c);let R=255,G=255,B=255;
+   for(let i=0;i<2;i++){const X=an*(.75+.45*i)-st.d*(.022+.020*i)+i*.37,Y=vy*(3.6+1.4*i)+i*.53,m=S(.42,.86,nz(X,Y)*.80+nz(X*2.7-st.d*.008,Y*2.7)*.20)*TINT[i][3]*calm;R+=(TINT[i][0]-R)*m;G+=(TINT[i][1]-G)*m;B+=(TINT[i][2]-B)*m}
+   o[k]=R;o[k+1]=G;o[k+2]=B;o[k+3]=255}}return true}
+ return{draw,project,peaks,gl,paper};
 };
 })();
