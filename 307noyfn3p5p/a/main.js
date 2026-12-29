@@ -1,21 +1,15 @@
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],q=new URLSearchParams(location.search);
 const WD=GOSHEN_WORD,svg=`<svg viewBox="44 -726 4162 744" aria-hidden="true">${WD.g.map(([x,p])=>`<path fill-rule="evenodd" transform="translate(${x}) scale(1,-1)" d="${p.join('')}"/>`).join('')}</svg>`;
-$('.mark').innerHTML=svg;const cue=$('#cue');
+$('.mark').innerHTML=svg.replace('44 -726 4162 744','44 -1854 4162 3000').replace('</svg>',"<circle cx=\"2790\" cy=\"222\" r=\"42\"/><circle cx=\"2601\" cy=\"386\" r=\"42\"/><circle cx=\"2373\" cy=\"490\" r=\"42\"/><circle cx=\"2125\" cy=\"526\" r=\"42\"/><circle cx=\"1877\" cy=\"490\" r=\"42\"/><circle cx=\"1649\" cy=\"386\" r=\"42\"/><circle cx=\"1460\" cy=\"222\" r=\"42\"/><circle cx=\"1460\" cy=\"-930\" r=\"42\"/><circle cx=\"1649\" cy=\"-1094\" r=\"42\"/><circle cx=\"1877\" cy=\"-1198\" r=\"42\"/><circle cx=\"2125\" cy=\"-1234\" r=\"42\"/><circle cx=\"2373\" cy=\"-1198\" r=\"42\"/><circle cx=\"2601\" cy=\"-1094\" r=\"42\"/><circle cx=\"2790\" cy=\"-930\" r=\"42\"/><circle cx=\"2926\" cy=\"340\" r=\"72\"/><circle cx=\"2698\" cy=\"538\" r=\"72\"/><circle cx=\"2424\" cy=\"663\" r=\"72\"/><circle cx=\"2125\" cy=\"706\" r=\"72\"/><circle cx=\"1826\" cy=\"663\" r=\"72\"/><circle cx=\"1552\" cy=\"538\" r=\"72\"/><circle cx=\"1324\" cy=\"340\" r=\"72\"/><circle cx=\"1324\" cy=\"-1048\" r=\"72\"/><circle cx=\"1552\" cy=\"-1246\" r=\"72\"/><circle cx=\"1826\" cy=\"-1371\" r=\"72\"/><circle cx=\"2125\" cy=\"-1414\" r=\"72\"/><circle cx=\"2424\" cy=\"-1371\" r=\"72\"/><circle cx=\"2698\" cy=\"-1246\" r=\"72\"/><circle cx=\"2926\" cy=\"-1048\" r=\"72\"/><circle cx=\"3077\" cy=\"471\" r=\"88\"/><circle cx=\"2806\" cy=\"706\" r=\"88\"/><circle cx=\"2480\" cy=\"855\" r=\"88\"/><circle cx=\"2125\" cy=\"906\" r=\"88\"/><circle cx=\"1770\" cy=\"855\" r=\"88\"/><circle cx=\"1444\" cy=\"706\" r=\"88\"/><circle cx=\"1173\" cy=\"471\" r=\"88\"/><circle cx=\"1173\" cy=\"-1179\" r=\"88\"/><circle cx=\"1444\" cy=\"-1414\" r=\"88\"/><circle cx=\"1770\" cy=\"-1563\" r=\"88\"/><circle cx=\"2125\" cy=\"-1614\" r=\"88\"/><circle cx=\"2480\" cy=\"-1563\" r=\"88\"/><circle cx=\"2806\" cy=\"-1414\" r=\"88\"/><circle cx=\"3077\" cy=\"-1179\" r=\"88\"/><circle cx=\"3444\" cy=\"248\" r=\"46\"/><circle cx=\"3221\" cy=\"596\" r=\"46\"/><circle cx=\"2909\" cy=\"866\" r=\"46\"/><circle cx=\"2534\" cy=\"1037\" r=\"46\"/><circle cx=\"2125\" cy=\"1096\" r=\"46\"/><circle cx=\"1716\" cy=\"1037\" r=\"46\"/><circle cx=\"1341\" cy=\"866\" r=\"46\"/><circle cx=\"1029\" cy=\"596\" r=\"46\"/><circle cx=\"806\" cy=\"248\" r=\"46\"/><circle cx=\"806\" cy=\"-956\" r=\"46\"/><circle cx=\"1029\" cy=\"-1304\" r=\"46\"/><circle cx=\"1341\" cy=\"-1574\" r=\"46\"/><circle cx=\"1716\" cy=\"-1745\" r=\"46\"/><circle cx=\"2125\" cy=\"-1804\" r=\"46\"/><circle cx=\"2534\" cy=\"-1745\" r=\"46\"/><circle cx=\"2909\" cy=\"-1574\" r=\"46\"/><circle cx=\"3221\" cy=\"-1304\" r=\"46\"/><circle cx=\"3444\" cy=\"-956\" r=\"46\"/>"+'</svg>');const cue=$('#cue');$('#hero .w').innerHTML=svg.replace('<svg','<svg fill="#2f5f56" style="width:100%"');
 const hd=$('#hd'),nav=$('#nav'),menu=$('#menu'),track=$('#track'),stage=$('#stage'),cv=$('#gl'),pl=$('#plate'),hero=$('#hero'),shade=$('#shade'),endS=$('#endshade'),tags=$$('#pk .tag'),pk=$('#pk');
 const END=10.1,panels=$$('.p[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out}));
 const close=()=>{nav.classList.remove('open');hd.classList.remove('open');menu.textContent='Menu';menu.setAttribute('aria-expanded',false)};
 menu.onclick=()=>{if(nav.classList.contains('open'))return close();nav.classList.add('open');hd.classList.add('open');menu.textContent='Close';menu.setAttribute('aria-expanded',true)};
 addEventListener('keydown',e=>e.key==='Escape'&&close());
 $('form').onsubmit=e=>{e.preventDefault();$('#said').textContent='This is a preview, so nothing was sent.'};
-// The logo's dot rings, drawn around GOSHEN: six rings, each holding more dots than the last, sized as in the logo.
-const HC=[2125,354],RINGS=[.05,.14,.235,.32,.31,.045];
-function rings(a,b,n,step){const out=[],e=2/n,N=1440,sg=v=>Math.sign(v)*Math.pow(Math.abs(v),e),base=[];
- for(let i=0;i<N;i++){const t=i/N*Math.PI*2,c=Math.cos(t),s=Math.sin(t),x=a*sg(c),y=b*sg(s);let nx=Math.sign(x)*Math.pow(Math.abs(x)/a,n-1)/a,ny=Math.sign(y)*Math.pow(Math.abs(y)/b,n-1)/b;const l=Math.hypot(nx,ny)||1;base.push([x,y,nx/l,ny/l])}
- RINGS.forEach((r,k)=>{const q=base.map(p=>[p[0]+p[2]*k*step,p[1]+p[3]*k*step]),L=[0];for(let i=0;i<N;i++){const u=q[i],v=q[(i+1)%N];L.push(L[i]+Math.hypot(v[0]-u[0],v[1]-u[1]))}
-  const cnt=Math.round(L[N]/(step*1.25)/4)*4;let j=0;for(let i=0;i<cnt;i++){const d=(i+(k%2)*.5)/cnt*L[N];while(L[j+1]<d)j++;const f=(d-L[j])/(L[j+1]-L[j]),u=q[j%N],v=q[(j+1)%N];out.push([HC[0]+u[0]+(v[0]-u[0])*f,HC[1]+u[1]+(v[1]-u[1])*f,r*step,k])}});return out}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('still');
-const still=()=>{const h=rings(2230,500,4,62);$('#hero .w').innerHTML=svg.replace('viewBox="44 -726 4162 744"','viewBox="-450 -1190 5150 1672"').replace('<svg','<svg fill="#5b3a72" style="width:100%"').replace('</svg>',h.map(d=>`<circle cx="${d[0]|0}" cy="${-d[1]|0}" r="${d[2].toFixed(1)}"/>`).join('')+'</svg>');document.documentElement.classList.add('still');hd.classList.add('page','logo');nav.querySelectorAll('[data-b]').forEach(a=>{a.onclick=e=>{e.preventDefault();close();const b=+a.dataset.b,t=b>7&&b<8?pk:panels.find(p=>b<=p.b).e;t.scrollIntoView()}})};
+const still=()=>{document.documentElement.classList.add('still');hd.classList.add('page','logo');nav.querySelectorAll('[data-b]').forEach(a=>{a.onclick=e=>{e.preventDefault();close();const b=+a.dataset.b,t=b>7&&b<8?pk:panels.find(p=>b<=p.b).e;t.scrollIntoView()}})};
 if(calm){nav.addEventListener('click',close);still();return}
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const small=Math.min(innerWidth,innerHeight)<700;
@@ -31,12 +25,10 @@ const keys=[[0,   0,12.6,30,   0,9.5,-40,   44, .03, 4.2,  0,   0,   0],
             [8.5,-9,21,9,      0,11.5,-56,   39, .88, 5.0,  .24, -.02,.30],
             [10.1,0,16,26,    -.5,11.8,-57, 39, 1,   5.2,  0,   -.13,-.16]];
 let sc=null,T=0,want=0,W=0,H=0,dpr=1,cap=1.6,mx=0,my=0,smx=0,smy=0,last=0,slow=0,n=0,shown=true;
-let halo=[],born=0;
 const px=pl.getContext('2d'),paths=WD.g.map(([x,p])=>[x,p.map(d=>new Path2D(d))]);
 const O={x:WD.g[1][0]+424.5,y:354};
 function size(){const r=stage.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;W=r.width;H=r.height;fit()}
-function fit(){dpr=Math.min(devicePixelRatio||1,cap);cv.width=W*dpr;cv.height=H*dpr;const d=Math.min(devicePixelRatio||1,2);pl.width=W*d;pl.height=H*d;const vis=Math.min(H,innerHeight),ww=Math.min(W*(W<700?.79:.815),1560,vis*2.08);word={s:ww/4162,d,vis};word.x=(W-ww)/2-44*word.s;const ph=W<700,S1=word.s,room=(W-ww)/2,step=(ph?room*.125:Math.min(vis*.0185,room*.115))/S1,ga=(ph?room*.24:Math.min(room*.26,vis*.045))/S1,a=2081+ga,b=354+(ph?W*.115:vis*.048)/S1;halo=rings(a,b,ph?2.6:4,step);
- const reach=(b+step*5.2)*S1,mid=Math.max(vis*(ph?.33:.355),(ph?66:62)+reach);word.y=mid+354*S1;hero.style.top=(mid+reach+vis*(ph?.045:.03))+'px'}
+function fit(){dpr=Math.min(devicePixelRatio||1,cap);cv.width=W*dpr;cv.height=H*dpr;const d=Math.min(devicePixelRatio||1,2);pl.width=W*d;pl.height=H*d;const vis=Math.min(H,innerHeight),ww=Math.min(W*(W<700?.90:.86),1560,vis*2.2);word={s:ww/4162,d,vis};word.x=(W-ww)/2-44*word.s;word.y=vis*(W<700?.36:.40)+354*word.s;hero.style.top=(word.y+vis*.075)+'px'}
 let word;
 const sky=document.createElement('canvas'),sx2=sky.getContext('2d');let skyI=null,skyA=0,skyN=0;
 // The white around the letters: pure white with the sunset's own clouds drifting across it, very faint.
@@ -48,9 +40,6 @@ function plate(){const k=Math.min(1,Math.max(0,(T-.22)/1.2)),on=k<1;pl.style.dis
  clouds();px.globalCompositeOperation='source-over';paper();
  const at=x=>px.setTransform(s*d,0,0,-s*d,(c[0]+(x-O.x)*s)*d,(c[1]+O.y*s)*d);
  px.globalCompositeOperation='destination-out';paths.forEach(([x,p],i)=>{at(x);px.fill(p[0])});
- // the halo is cut from the same sunset; it opens ring by ring, then breathes outward very slowly
- at(0);const now=performance.now()/1000;if(!born&&sc)born=now;const age=q.has('shot')?99:born?now-born:0,x0=O.x+(-c[0]-40)/s,x1=O.x+(W-c[0]+40)/s,y0=O.y-(H-c[1]+40)/s,y1=O.y+(c[1]+40)/s;px.beginPath();
- for(const[x,y,r,k]of halo){if(x<x0||x>x1||y<y0||y>y1)continue;const g=S(k*.16,k*.16+1.1,age)*(1+.16*Math.sin(now*.9-k*.85));const g2=g*(T>0?S(56,92,(c[1]+(O.y-y)*s)):1);if(g2>.01){px.moveTo(x+r*g2,y);px.arc(x,y,r*g2,0,6.2832)}}px.fill();
  const r=1-S(.02,.60,k);if(r>0){px.globalCompositeOperation='source-over';px.setTransform(s*r*d,0,0,-s*r*d,(c[0]-424.5*s*r)*d,(c[1]+O.y*s*r)*d);px.save();px.clip(paths[1][1][1]);paper();px.restore()}}
 function ui(){const phone=W<=860;const h=1-S(.10,.34,T);hero.style.opacity=h;hero.style.visibility=h>0?'visible':'hidden';hero.style.transform=`translateY(${-(1-h)*24}px)`;cue.style.opacity=h;let sh=0;
  for(const p of panels){const v=S(p.a-.10,p.a+.10,T)*(1-S(p.b-.08,p.b+.10,T));p.e.style.opacity=v;p.e.style.visibility=v>.01?'visible':'hidden';if(p.e.id!=='end'){sh=Math.max(sh,v);p.e.style.transform=phone?`translateY(${(p.a+.1-T)*14}px)`:`translateY(calc(-50% + ${((p.a+p.b)/2-T)*46}px))`}}
