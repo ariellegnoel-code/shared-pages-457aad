@@ -95,7 +95,7 @@ precision highp float;in float al;in float hd;out vec4 o;void main(){float r=len
 window.GoshenScene=async function(cv,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});if(!gl)throw Error('no webgl2');
  const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- const [hi,ni]=await Promise.all([img('a/height.png?v=19'),img('a/normal.webp?v=19')]);
+ const [hi,ni]=await Promise.all([img('a/height.png?v=20'),img('a/normal.webp?v=20')]);
  const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(hi,0,0);const px=x2.getImageData(0,0,512,512).data,H=new Float32Array(512*512);for(let i=0;i<H.length;i++)H[i]=LO+(px[i*4]*256+px[i*4+1])/65535*(HI-LO);
  const hAt=(x,z)=>{let u=(x-X0)/W*511,v=(z-Z0)/W*511;if(u<0||v<0||u>510||v>510)return LO;const i=u|0,j=v|0;u-=i;v-=j;const k=j*512+i;return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+512]*(1-u)+H[k+513]*u)*v};
  // tiling noise, shared by clouds, grass and far ridges
@@ -150,11 +150,11 @@ window.GoshenScene=async function(cv,opt){
  const project=v=>{const q=[0,1,3].map(i=>vp[i]*v[0]+vp[4+i]*v[1]+vp[8+i]*v[2]+vp[12+i]);return[(q[0]/q[2]+1)/2,(1-q[1]/q[2])/2]};
  // The clouds seen inside the letters, carried on across the white: same noise, same view, same drift, as a faint tint.
  const nz=(x,y)=>{x=(x-Math.floor(x))*D;y=(y-Math.floor(y))*D;const i=x|0,j=y|0,a=x-i,b=y-j,i1=(i+1)%D,j0=(j%D)*D,j1=((j+1)%D)*D,q=i%D;return(dn[j0+q]*(1-a)+dn[j0+i1]*a)*(1-b)+(dn[j1+q]*(1-a)+dn[j1+i1]*a)*b};
- const TINT=[[112,84,158,.08],[206,160,120,.065]];
+ const TINT=[[112,84,158,.13],[214,146,122,.115]];
  function paper(im){if(!eye)return false;const{width:w,height:h,data:o}=im,{f,r,u,tx,ty,sx,sy}=eye;let k=0;
-  for(let y=0;y<h;y++){const py=(1-2*(y+.5)/h-sy)*ty;for(let x=0;x<w;x++,k+=4){const qx=(2*(x+.5)/w-1-sx)*tx,a=f[0]+r[0]*qx+u[0]*py,b=f[1]+r[1]*qx+u[1]*py,c=f[2]+r[2]*qx+u[2]*py,calm=1-.65*Math.exp(-Math.pow((x/w-.5)/.34,2)-Math.pow((y/h-.70)/.17,2)),vy=b/Math.hypot(a,b,c),an=Math.atan2(a,-c);let R=255,G=255,B=255;
-   for(let i=0;i<2;i++){const X=an*(.75+.45*i)-st.d*(.022+.020*i)+i*.37,Y=vy*(3.6+1.4*i)+i*.53,m=S(.42,.86,nz(X,Y)*.80+nz(X*2.7-st.d*.008,Y*2.7)*.20)*TINT[i][3]*calm;R+=(TINT[i][0]-R)*m;G+=(TINT[i][1]-G)*m;B+=(TINT[i][2]-B)*m}
+  for(let y=0;y<h;y++){const py=(1-2*(y+.5)/h-sy)*ty;for(let x=0;x<w;x++,k+=4){const qx=(2*(x+.5)/w-1-sx)*tx,a=f[0]+r[0]*qx+u[0]*py,b=f[1]+r[1]*qx+u[1]*py,c=f[2]+r[2]*qx+u[2]*py,vy=b/Math.hypot(a,b,c),an=Math.atan2(a,-c);let R=255,G=255,B=255;
+   for(let i=0;i<2;i++){const X=an*(.75+.45*i)-st.d*(.022+.020*i)+i*.37,Y=vy*(3.6+1.4*i)+i*.53,m=S(.42,.86,nz(X,Y)*.80+nz(X*2.7-st.d*.008,Y*2.7)*.20)*TINT[i][3];R+=(TINT[i][0]-R)*m;G+=(TINT[i][1]-G)*m;B+=(TINT[i][2]-B)*m}
    o[k]=R;o[k+1]=G;o[k+2]=B;o[k+3]=255}}return true}
- return{draw,project,peaks,gl,paper};
+ const ring=()=>{const C=[-.5,11.8,-57],a=project(C),b=project(C.map((v,i)=>v+eye.r[i]*30));return{x:a[0],y:a[1],r:Math.abs(b[0]-a[0])}};return{draw,project,peaks,gl,paper,ring};
 };
 })();
