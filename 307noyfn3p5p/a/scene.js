@@ -95,7 +95,7 @@ precision highp float;in float al;in float hd;out vec4 o;void main(){float r=len
 window.GoshenScene=async function(cv,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});if(!gl)throw Error('no webgl2');
  const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- const [hi,ni]=await Promise.all([img('a/height.png?v=18'),img('a/normal.webp?v=18')]);
+ const [hi,ni]=await Promise.all([img('a/height.png?v=19'),img('a/normal.webp?v=19')]);
  const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(hi,0,0);const px=x2.getImageData(0,0,512,512).data,H=new Float32Array(512*512);for(let i=0;i<H.length;i++)H[i]=LO+(px[i*4]*256+px[i*4+1])/65535*(HI-LO);
  const hAt=(x,z)=>{let u=(x-X0)/W*511,v=(z-Z0)/W*511;if(u<0||v<0||u>510||v>510)return LO;const i=u|0,j=v|0;u-=i;v-=j;const k=j*512+i;return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+512]*(1-u)+H[k+513]*u)*v};
  // tiling noise, shared by clouds, grass and far ridges
