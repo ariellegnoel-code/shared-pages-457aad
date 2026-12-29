@@ -16,10 +16,10 @@ const still=()=>{document.documentElement.classList.add('still');const f=()=>{co
 if(calm){nav.addEventListener('click',close);still();return}
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 //  each picture: when it arrives, how it is framed, and a slow camera [beat, slide x, slide y, zoom, dolly]
-const wide=[{pic:'dusk',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.24,0,.66],[1.5,0,0,1.09,.02,.56],[3.3,.004,0,1.08,.045,.56],[4.8,.008,.001,1.085,.065,.56]],sun:[.985,.70,.20],from:0,to:0},
- {pic:'day',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.24,0,.66],[1.5,0,0,1.09,.02,.56],[3.3,.004,0,1.08,.045,.56],[4.8,.008,.001,1.085,.065,.56]],sun:[.952,.778,.16],from:2.2,to:3.1},
- {pic:'ridge',depth:'ridge-depth',at:[.5,.66],cam:[[4.2,-.012,-.002,1.09,.02],[6.1,.010,.002,1.09,.05]],from:4.2,to:4.86,mist:1}];
-const tall=wide.map(k=>({...k,sun:k.pic==='day'?[.95,.62,.2]:undefined,at:[.5,.5],cam:k.cam.map(c=>[c[0],c[1]*.7,c[2],c[3],c[4],...(c.length>5?[c[0]<1?c[5]-.05:.5]:[])])}));
+const wide=[{pic:'dusk',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[3.3,.003,0,1.09,.035,.54],[4.8,.006,.001,1.10,.05,.53]],from:0,to:0},
+ {pic:'day',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[3.3,.003,0,1.09,.035,.54],[4.8,.006,.001,1.10,.05,.53]],from:2.2,to:3.1},
+ {pic:'ridge',depth:'ridge-depth',at:[.5,.55],cam:[[4.2,-.008,-.002,1.06,.02],[6.1,.007,.002,1.09,.045]],from:4.2,to:4.86,mist:1}];
+const tall=wide.map(k=>({...k,at:[.5,.5],cam:k.cam.map(c=>[c[0],c[1]*.7,c[2],c[3],c[4],...(c.length>5?[c[0]<1?c[5]-.05:.5]:[])])}));
 let sc=null,T=0,want=0,W=0,H=0,dpr=1,cap=2,mx=0,my=0,smx=0,smy=0,last=0,slow=0,n=0,shown=true,now=40;
 function size(){const r=stage.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;W=r.width;H=r.height;fit()}
 function fit(){dpr=Math.min(devicePixelRatio||1,cap);cv.width=W*dpr;cv.height=H*dpr;}
