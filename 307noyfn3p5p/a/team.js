@@ -9,7 +9,8 @@ function open(b){const p=bio(b),was=btns.find(x=>x!==b&&x.getAttribute('aria-exp
  const h=p.offsetHeight;if(!calm){p.animate([{height:from+'px'},{height:h+'px'}],{duration:620,easing:E});p.querySelectorAll('.hd2,.ld,.more,.shut').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,delay:120+i*80,easing:E,fill:'backwards'}))}
  // bring the portrait and the start of the bio into view together, only when the bio would open off screen
  const y=b.getBoundingClientRect(),need=p.getBoundingClientRect().top+Math.min(h,innerHeight*.55)-innerHeight;if(need>0)scrollBy({top:Math.min(need,y.top-84),behavior:calm?'auto':'smooth'})}
-btns.forEach((b,i)=>{b.style.setProperty('--i',i<3?i:i-3);b.onclick=()=>b.getAttribute('aria-expanded')==='true'?shut(b):open(b);bio(b).querySelector('.shut').onclick=()=>{shut(b);b.focus({preventScroll:true});const t=b.getBoundingClientRect().top;if(t<84)scrollBy({top:t-84,behavior:calm?'auto':'smooth'})}});
+document.querySelectorAll('.who .tap').forEach((b,i)=>b.style.setProperty('--i',i<3?i:i-3));
+btns.forEach(b=>{b.onclick=()=>b.getAttribute('aria-expanded')==='true'?shut(b):open(b);bio(b).querySelector('.shut').onclick=()=>{shut(b);b.focus({preventScroll:true});const t=b.getBoundingClientRect().top;if(t<84)scrollBy({top:t-84,behavior:calm?'auto':'smooth'})}});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=btns.find(x=>x.getAttribute('aria-expanded')==='true');if(b){shut(b);if(bio(b).contains(document.activeElement))b.focus()}});
 addEventListener('resize',()=>{const b=btns.find(x=>x.getAttribute('aria-expanded')==='true');if(b){const r=bio(b).firstElementChild.getBoundingClientRect(),f=b.querySelector('.face').getBoundingClientRect();bio(b).style.setProperty('--nx',f.left+f.width/2-r.left+'px')}});
 // the dot rings open out around each portrait the first time the row is seen
