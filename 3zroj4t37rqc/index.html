@@ -119,7 +119,7 @@ h2{font:700 20px var(--head);margin:24px 0 8px}
 .rp .ll{display:flex;align-items:center;gap:8px;font-size:15.5px;width:100%;text-align:left;padding:3px 0}.rp .ll b{font-weight:600}.rp .ll .av.xs{width:22px;height:22px;font-size:8.5px;box-shadow:none}
 .rp p.cp{font-size:15.5px;padding:3px 0;margin:0}.rp .vw{display:block;font-size:15.5px;color:var(--accent);padding:4px 0}.rp .dt{font-size:14.5px;color:var(--muted);padding-top:3px}
 .rp .rc.bet{border:0;margin-bottom:0}.rp .rc .amt{font-weight:700;font-size:24px!important}.rp .rc .t{font-weight:500;font-size:16.5px}.rp .rc p{font-size:16.5px;padding:0;margin:0}.rp .rc p+*{margin-top:12px}.rp .rc.pic{padding:0;overflow:hidden;width:100%}.rp .rc .stk .av.xs{box-shadow:0 0 0 2px var(--bg)}.rp .rc .bet.inp{border:0;padding:0;margin:0}
-.rp.bday{padding:16px 20px}.rp .cp .tag{font-weight:500}.rp.bd .row{gap:11px}.rp.bd .rc{margin:0;padding:12px 15px}.rp.bd .av{width:42px;height:42px;font-size:14px}.rp.bd .t{font-weight:500}
+.rp.bday{padding:16px 20px}.rp .cp .tag{font-weight:500}.rp .cp b{font-weight:600}.rp.bd .row{gap:11px}.rp.bd .rc{margin:0;padding:12px 15px}.rp.bd .av{width:42px;height:42px;font-size:14px}.rp.bd .t{font-weight:500}
 @media(max-width:374px){.rp.bday{padding:14px}.rp{padding-left:14px;padding-right:14px}.rc{padding-left:11px;padding-right:11px}.fh{padding-left:14px}.rng b{width:58px;height:58px;font-size:20px}.rng small{font-size:13px}.ac2{gap:9px}}
 @media(max-width:339px){.sh2{font-size:14px}.sh2 button{font-size:15px}.rng b{width:54px;height:54px}.rng small{font-size:12.5px}}
 /* chat */
@@ -192,10 +192,10 @@ h2{font:700 20px var(--head);margin:24px 0 8px}
 @media(max-width:345px){.bar{padding:4px 4px;gap:2px}.bar h1{font-size:18px}.sct .yds{font-size:9.5px}.sct tr>:first-child{width:50px;font-size:13px}.sct tr>:last-child{width:32px}.sct em{width:20px;height:20px}.sct .db{width:16px;height:16px}.duel .mid span{font-size:13px;white-space:nowrap}.big .stp button{width:46px;height:48px;border-radius:24px}.big .stp b{width:40px;font-size:34px}.li.big{gap:9px}.li.big .s{font-size:13.5px}}
 @media(max-width:1000px) and (min-width:561px){.side{display:none}}
 @media(max-width:560px){
- .cover.mid{padding-bottom:29px}
+ .lock{min-height:0;overflow:hidden}.cover.mid{padding:calc(31px + env(safe-area-inset-bottom)) 0 0}
  .side,.stat{display:none}.stage,.wrap{display:block;width:100%;height:100dvh;transform:none!important}
- .phone{border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}.tabs{padding-bottom:max(9px,env(safe-area-inset-bottom))}
- .strip{display:flex;align-items:center;justify-content:center;gap:8px;height:32px;flex:none;background:var(--soft);font-size:13.5px;font-weight:600;color:var(--muted);width:100%}.strip svg{width:17px;height:17px}
+ .phone{border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}.tabs{padding-bottom:2px}.foot{padding-bottom:6px}
+ .strip{display:flex;align-items:center;justify-content:center;gap:7px;height:calc(28px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);flex:none;background:var(--bg);font-size:13px;font-weight:500;color:var(--muted);width:100%}.strip svg{width:15px;height:15px}
  .pg{width:26px;height:60px;margin-top:-30px;background:none;border:0;border-radius:0;color:var(--accent);filter:drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 3px var(--bg))}.pg svg{stroke-width:3}.pg.prev{left:-6px}.pg.next{right:-6px}
 }
 </style>
@@ -206,11 +206,11 @@ h2{font:700 20px var(--head);margin:24px 0 8px}
  <aside class="side"><div class="cap" id="cap"></div><nav class="menu" data-menu></nav></aside>
  <div class="wrap" id="wrap">
   <div class="phone" id="phone">
-   <button class="strip" data-do="menu"><span id="cnt"></span><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
    <div class="stat"><span>9:41</span><i></i></div>
    <div id="view"></div>
    <div id="rsm"></div>
    <nav class="tabs" id="tabs"></nav>
+   <button class="strip" data-do="menu"><span id="cnt"></span><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
    <div class="sheet" id="sheet"><div id="panel"></div></div>
    <div class="toast" id="toast" role="status"></div>
   </div>
@@ -397,7 +397,7 @@ const acts2=(p,i)=>`<div class="ac2"><button data-do="like" data-v="${i}" class=
 const need2=(p,i)=>p.photo?'':p.need?`<div class="q2"><span>${p.fx?`${esc(p.by)} fixed hole ${p.fx}. `:''}Is ${sum(pscore(p))} right?</span><button data-do="deny" data-v="${i}">No</button><button data-do="approve" data-v="${i}">Yes</button></div>`:p.bad?`<div class="dt">${esc(p.by)} is fixing hole ${p.bh}</div>`:'';
 const likes2=(p,i)=>{const c=p.f+(D.like[i]?1:0);if(!c)return'';const n=fans(p,i)[0];return `<button class="ll" data-do="bumps" data-v="${i}">${A(n==='You'?'David':n,'xs')}<span>Fist bump from <b>${n==='You'?'you':n}</b>${c>1?` and ${c-1} other${c>2?'s':''}`:''}</span></button>`};
 const day2=p=>p.ago==='now'?'Just now':(p.d||(/d$/.test(p.ago)?'Dec 22':'Dec 23'))+', 2026';
-const foot2=(p,i,cap)=>`${acts2(p,i)}${need2(p,i)}${likes2(p,i)}${cap&&p.x?`<p class="cp">${tags(p.x)}</p>`:''}${cmN(p)?`<button class="vw" data-do="comments" data-v="${i}">View ${cmN(p)>1?`all ${cmN(p)} comments`:'1 comment'}</button>`:''}<div class="dt">${day2(p)}</div>`;
+const foot2=(p,i,cap)=>`${acts2(p,i)}${need2(p,i)}${likes2(p,i)}${cap&&p.x?`<p class="cp"><b>${who(p.by)}:</b> ${tags(p.x)}</p>`:''}${cmN(p)?`<button class="vw" data-do="comments" data-v="${i}">View ${cmN(p)>1?`all ${cmN(p)} comments`:'1 comment'}</button>`:''}<div class="dt">${day2(p)}</div>`;
 function postUI(p,i){const say=s=>`<span class="wi">${s}</span>`;
  if(p.photo){const pic=!p.np&&p.im;return `<article class="post2 rp">${hdUI(p,say(p.bet?'posted a bet':p.spot?'posted a tee time':pic?'posted a photo':'posted'))}${pic?`<button class="rc pic" data-do="tap" data-v="${i}"><img class="ph" ${img(p.im)}></button>`:p.bet?`<div class="rc bet">${betUI(bet(p.bet),1)}</div>`:p.spot?`<div class="rc">${spotUI(p)}</div>`:`<div class="rc"><p>${tags(p.x||'')}</p></div>`}${foot2(p,i,pic||p.bet||p.spot)}</article>`}
  return `<article class="post2 rp">${hdUI(p,withUI(p))}<div class="rc"><div class="ln2">${I('green')}${esc(p.c)}</div><div class="ln2"><span class="teeb"></span>Blue${pscore(p)[9]?'':' · 9 holes'}</div><div class="sh2">Round stats<button data-do="post" data-v="${i}">Scorecard${I('grid')}</button></div>${rings(p,i)}${miles(p)}</div>${foot2(p,i,1)}</article>`}
