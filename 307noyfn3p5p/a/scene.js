@@ -95,7 +95,7 @@ precision highp float;in float al;in float hd;out vec4 o;void main(){float r=len
 window.GoshenScene=async function(cv,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.keep});if(!gl)throw Error('no webgl2');
  const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- const [hi,ni]=await Promise.all([img('a/height.png?v=9'),img('a/normal.webp?v=9')]);
+ const [hi,ni]=await Promise.all([img('a/height.png?v=10'),img('a/normal.webp?v=10')]);
  const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(hi,0,0);const px=x2.getImageData(0,0,512,512).data,H=new Float32Array(512*512);for(let i=0;i<H.length;i++)H[i]=LO+(px[i*4]*256+px[i*4+1])/65535*(HI-LO);
  const hAt=(x,z)=>{let u=(x-X0)/W*511,v=(z-Z0)/W*511;if(u<0||v<0||u>510||v>510)return LO;const i=u|0,j=v|0;u-=i;v-=j;const k=j*512+i;return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+512]*(1-u)+H[k+513]*u)*v};
  // tiling noise, shared by clouds, grass and far ridges
@@ -144,7 +144,7 @@ window.GoshenScene=async function(cv,opt){
   s=use('sky');s('uP','uniform4f',tx,ty,sx,sy);s('uDeep','uniform1f',S(3.2,4,T)*.22+.74*S(6.2,7,T)*(1-S(7.7,8.3,T)));gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   use('cloud');gl.bindVertexArray(cloud.o);gl.drawElements(gl.TRIANGLES,cloud.n,gl.UNSIGNED_INT,0);
-  s=use('dots');s('uPx','uniform1f',h/(2*ty)*1);const vis=S(3.3,3.5,T)*(1-S(6.5,6.9,T));s('uTr','uniform3f',S(3.45,4.2,T)*vis,S(4.4,5.1,T)*vis,S(5.3,6,T)*vis);s('uDoor','uniform1f',S(.55,1,T)*(1-S(1.7,2.1,T)));s('uFin','uniform1f',S(9.0,9.75,T));s('uRad','uniform1f',30);s('uC','uniform3f',-.5,11.8,-57);
+  s=use('dots');s('uPx','uniform1f',h/(2*ty)*1);const vis=S(3.3,3.5,T)*(1-S(6.5,6.9,T));s('uTr','uniform3f',S(3.45,4.2,T)*vis,S(4.4,5.1,T)*vis,S(5.3,6,T)*vis);s('uDoor','uniform1f',0);s('uFin','uniform1f',S(9.0,9.75,T));s('uRad','uniform1f',30);s('uC','uniform3f',-.5,11.8,-57);
   gl.bindVertexArray(dv);gl.drawArrays(gl.POINTS,0,225);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.POINTS,225,pt.length/8-225);
  }
  const project=v=>{const q=[0,1,3].map(i=>vp[i]*v[0]+vp[4+i]*v[1]+vp[8+i]*v[2]+vp[12+i]);return[(q[0]/q[2]+1)/2,(1-q[1]/q[2])/2]};
