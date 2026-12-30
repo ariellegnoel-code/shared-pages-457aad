@@ -4,7 +4,7 @@ const art=m=>`<svg viewBox="${m.view.join(' ')}" aria-hidden="true">${m.g.map(([
 // the opening carries the whole word; the top left carries the small logo, G3
 $('#intro .w').innerHTML=art(GOSHEN_WORD.word);$('.mark').innerHTML=art(GOSHEN_WORD.g3);
 const hd=$('#hd'),nav=$('#nav'),menu=$('#menu'),track=$('#track'),stage=$('#stage'),cv=$('#gl'),cue=$('#cue'),shade=$('#shade'),hero=$('#hero'),close2=$('#close'),pics=$$('.ph');
-const END=6.6,LEAD=2.2,sheet=$('#sheet'),blink=$('#blink'),line=$('#intro p'),names=$$('#intro b'),panels=$$('.p[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out,s:+e.dataset.shade||0,k:[...e.children]}));
+const END=7.2,LEAD=2.2,sheet=$('#sheet'),blink=$('#blink'),panels=$$('.p[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out,s:+e.dataset.shade||0,k:[...e.children]}));
 const close=()=>{nav.classList.remove('open');hd.classList.remove('open');menu.textContent='Menu';menu.setAttribute('aria-expanded',false)};
 menu.onclick=()=>{if(nav.classList.contains('open'))return close();nav.classList.add('open');hd.classList.add('open');menu.textContent='Close';menu.setAttribute('aria-expanded',true)};
 addEventListener('keydown',e=>e.key==='Escape'&&close());
@@ -19,24 +19,23 @@ if(calm){nav.addEventListener('click',close);still();return}
 const lg=$('.lg');if(lg&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{const cols=getComputedStyle(lg).gridTemplateColumns.split(' ').length;es.forEach(x=>{if(!x.isIntersecting)return;x.target.style.setProperty('--i',[...lg.children].indexOf(x.target)%cols);x.target.classList.add('in');io.unobserve(x.target)})},{rootMargin:'0px 0px -8% 0px'});lg.classList.add('wait');[...lg.children].forEach(l=>io.observe(l))}
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 //  each picture: when it arrives, how it is framed, and a slow camera [beat, slide x, slide y, zoom, dolly]
-const wide=[{pic:'dusk',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[4.4,.003,0,1.09,.035,.54],[5.9,.006,.001,1.10,.05,.53]],from:0,to:0},
- {pic:'day',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[4.4,.003,0,1.09,.035,.54],[5.9,.006,.001,1.10,.05,.53]],from:2.2,to:3.1},
- {pic:'ridge',depth:'ridge-depth',at:[.5,.55],cam:[[5.3,-.008,-.002,1.06,.02],[7.2,.007,.002,1.09,.045]],from:5.3,to:5.96,mist:1}];
+// the light of one day: morning blue, an orange sunset, then purple and pink; the mist clears on the high ridge
+const wide=[['day',0,0],['gold',.62,1.35],['dusk',2.72,3.42]].map(([pic,from,to])=>({pic,from,to,depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[4.4,.003,0,1.09,.035,.54],[5.9,.006,.001,1.10,.05,.53]]})).concat(
+ {pic:'ridge',depth:'ridge-depth',at:[.5,.55],cam:[[4.55,-.008,-.002,1.06,.02],[7.2,.007,.002,1.09,.045]],from:4.55,to:5.2,mist:1});
 const tall=wide.map(k=>({...k,at:[.5,.5],cam:k.cam.map(c=>[c[0],c[1]*.7,c[2],c[3],c[4],...(c.length>5?[c[0]<1?c[5]-.05:.5]:[])])}));
 let sc=null,T=0,want=0,W=0,H=0,dpr=1,cap=2,mx=0,my=0,smx=0,smy=0,last=0,slow=0,n=0,shown=true,now=40;
 function size(){const r=stage.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;W=r.width;H=r.height;fit()}
 function fit(){dpr=Math.min(devicePixelRatio||1,cap);cv.width=W*dpr;cv.height=H*dpr;}
-// The opening: a white sheet with GOSHEN cut out of it. One photograph for each of the six industries blinks inside the letters while its name lights up in the line below; scrolling moves through the H and into the mountains.
-const shots=names.map(b=>b.textContent).map(i=>{const m=new Image();m.alt='';m.src=`a/blink/${i}.webp?v=1`;blink.append(m);return m}),WV=GOSHEN_WORD.word.view,LT=GOSHEN_WORD.word.g.map(([x,p])=>[x,new Path2D(p)]),AX=GOSHEN_WORD.word.g[3][0]+141,AY=-368;
-let sx=null,sw=0,sh0=0,sd=0,drawn=-9,turn=-1,lh=0;
+// The opening: a white sheet with GOSHEN cut out of it. One photograph for each of the six industries blinks inside the letters; scrolling moves through the H and into the mountains.
+const shots=['technology','media','education','healthcare','sports','philanthropy'].map(i=>{const m=new Image();m.alt='';m.src=`a/blink/${i}.webp?v=2`;blink.append(m);return m}),WV=GOSHEN_WORD.word.view,LT=GOSHEN_WORD.word.g.map(([x,p])=>[x,new Path2D(p)]),AX=GOSHEN_WORD.word.g[3][0]+141,AY=-368;
+let sx=null,sw=0,sh0=0,sd=0,drawn=-9,turn=-1;
 const pass=()=>S(-LEAD+.04,-.98,T);
 function opening(t){const e=pass(),done=e>=.9995;sheet.style.visibility=done?'hidden':'visible';hd.classList.toggle('start',e<.6);hd.style.opacity=done?1:Math.max(1-S(.10,.34,e),S(.93,1,e));hd.style.pointerEvents=e>.3&&e<.93?'none':'';
- cue.style.opacity=line.style.opacity=1-S(.02,.16,e);line.style.visibility=e>.2?'hidden':'visible';const w=sheet.clientWidth,h=sheet.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
- const k0=Math.min(w*(w>860?.62:.86),1240)/WV[2],bw=WV[2]*k0,bh=WV[3]*k0,vh=innerHeight,x0=(w-bw)/2,gap=Math.max(26,bh*.36),y0=(vh-bh-gap-lh)/2;
+ cue.style.opacity=1-S(.02,.16,e);const w=sheet.clientWidth,h=sheet.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
+ const k0=Math.min(w*(w>860?.62:.86),1240)/WV[2],bw=WV[2]*k0,bh=WV[3]*k0,vh=innerHeight,x0=(w-bw)/2,y0=(vh-bh)/2;
  const still0=e<.0005;blink.style.visibility=still0?'visible':'hidden';
- if(still0){const n=Math.floor(t/620)%shots.length;if(n!==turn&&shots[n].complete&&shots[n].naturalWidth){turn=n;shots.forEach((m,i)=>{m.style.opacity=i===n?1:0;names[i].classList.toggle('on',i===n)})}}
- if(lh!==line.offsetHeight){lh=line.offsetHeight;sw=0;opening(t);return}
- if(sw!==w||sh0!==h||sd!==d){line.style.top=y0+bh+gap+'px';sw=w;sh0=h;sd=d;sheet.width=Math.round(w*d);sheet.height=Math.round(h*d);sx=sheet.getContext('2d');drawn=-9;blink.style.cssText+=`;left:${x0-1}px;top:${y0-1}px;width:${bw+2}px;height:${bh+2}px`}
+ if(still0){const n=Math.floor(t/620)%shots.length;if(n!==turn&&shots[n].complete&&shots[n].naturalWidth){turn=n;shots.forEach((m,i)=>{m.style.opacity=i===n?1:0})}}
+ if(sw!==w||sh0!==h||sd!==d){sw=w;sh0=h;sd=d;sheet.width=Math.round(w*d);sheet.height=Math.round(h*d);sx=sheet.getContext('2d');drawn=-9;blink.style.cssText+=`;left:${x0-1}px;top:${y0-1}px;width:${bw+2}px;height:${bh+2}px`}
  if(done||Math.abs(e-drawn)<1e-5)return;drawn=e;
  const big=1.12*Math.max(w/(126*k0),h/(708*k0)),k=k0*Math.exp(Math.log(big)*e),ax0=x0+(AX-WV[0])*k0,ay0=y0+(AY-WV[1])*k0,m=S(0,.7,e),ax=ax0+(w/2-ax0)*m,ay=ay0+(h/2-ay0)*m;
  sx.setTransform(1,0,0,1,0,0);sx.globalCompositeOperation='source-over';sx.fillStyle='#fff';sx.clearRect(0,0,sheet.width,sheet.height);sx.fillRect(0,0,sheet.width,sheet.height);sx.globalCompositeOperation='destination-out';
@@ -44,7 +43,7 @@ function opening(t){const e=pass(),done=e>=.9995;sheet.style.visibility=done?'hi
 function ui(){const hv=S(-.95,-.60,T)*(1-S(.16,.82,T));hero.style.opacity=hv;hero.style.visibility=hv>.01?'visible':'hidden';hero.style.transform=`translateY(${T<.1?0:(1-hv)*-26}px)`;let sh=[hv*.9,0];
  for(const p of panels){const v=S(p.a-.02,p.a+.26,T)*(1-S(p.b-.16,p.b+.02,T));p.e.style.visibility=v>.01?'visible':'hidden';p.e.style.opacity=v>.01?1:0;sh[p.s]=Math.max(sh[p.s],v);
   if(v>.01)p.k.forEach((c,i)=>{const w=S(p.a-.02+i*.07,p.a+.26+i*.07,T)*(1-S(p.b-.16,p.b+.02,T));c.style.opacity=w;c.style.transform=`translateY(${(1-S(p.a-.02+i*.07,p.a+.30+i*.07,T))*22}px)`})}
- shade.style.setProperty('--lo',sh[0]);shade.style.setProperty('--hi',sh[1]);shade.style.setProperty('--mid',S(5.74,6.02,T));
+ shade.style.setProperty('--lo',sh[0]);shade.style.setProperty('--hi',sh[1]);shade.style.setProperty('--mid',Math.max(S(4.98,5.26,T),W/H<.92?.8*S(3.0,3.3,T)*(1-S(4.4,4.55,T)):0));
  const past=track.getBoundingClientRect().bottom<60,w=past&&over();hd.classList.toggle('page',past&&!w);hd.classList.toggle('on',!past||w);hd.classList.toggle('logo',past||T>-.9);paperBar();
  for(const f of pics){const r=f.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)f.style.transform=`translateY(${((r.top+r.height/2)/innerHeight-.5)*-7}%) scale(1.12)`}}
 // The numbers run up each time their screen arrives, fast and then slower, landing one after another: the same count as the first mockup.
