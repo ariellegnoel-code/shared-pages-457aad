@@ -71,7 +71,7 @@ void main(){vec2 uv=muv(w.xz);vec3 t=texture(uN,uv).rgb;vec3 n=vec3((t.rg*255.-1
  float nl=max(dot(n,uSun),0.);vec3 V=(uCam-w)/dist;float ao=mix(.42,1.05,cav)*(1.-wood*.18);
  vec3 amb=mix(zen(),hor(),.45);amb=mix(amb,vec3(dot(amb,vec3(.3,.5,.2))),.30*day)*(.45+.55*max(n0.y,0.))*ao;
  vec3 c=al*1.18*(sunC()*nl*sh*2.45+amb*1.70+sunC()*vec3(.9,.95,.8)*.045*(1.-n0.y)*sh);
- float mist=exp(-max(w.y-uCloud+.4,0.)*.8)*mix(.34,.11,smoothstep(.05,.5,uL))*smoothstep(4.,30.,dist);
+ float mist=exp(-max(w.y-uCloud+.4,0.)*.8)*mix(.30,.06,smoothstep(.05,.5,uL))*smoothstep(4.,30.,dist);
  vec3 hz=haze(-V);float fg=(1.-exp(-pow(dist*mix(.0084,.0050,uL),2.0)))*.90;c=mix(c,hz,clamp(fg+mist*(1.-fg),0.,1.));
  vec2 eg=min(uv,1.-uv);c=mix(hz,c,smoothstep(0.,.05,min(eg.x,eg.y)));
  o=vec4(film(tone(c),gl_FragCoord.xy),1.);}`],
@@ -82,7 +82,7 @@ COMMON+`in vec3 w;out vec4 o;void main(){vec2 p=w.xz;float dist=length(w-uCam);f
  vec3 V=(w-uCam)/dist;float nl=dot(n,uSun)*.5+.5;float back=pow(max(dot(V,uDisc),0.),3.);
  float cre=smoothstep(1.0,3.6,h);
  vec3 c=mix(zen(),hor(),.45)*(.50+.55*cre)*1.0+sunC()*(pow(nl,2.4)*.36+back*.20)*mix(.42,1.,cre);
- vec3 hz=haze(V);float fg=1.-exp(-pow(dist*.0072,1.6));c=mix(c,hz,fg);o=vec4(tone(c),a*.97);}`],
+ vec3 hz=haze(V);float fg=1.-exp(-pow(dist*.0072,1.6));c=mix(c,hz,fg);o=vec4(tone(c),a*.66);}`],
 dots:[COMMON+`layout(location=0)in vec4 a;layout(location=1)in vec4 b;uniform mat4 uVP;uniform float uPx,uDoor,uFin;uniform vec3 uTr,uR,uU,uC;uniform float uRad;out float al;out float hd;
 void main(){vec3 w;float sz=b.x;al=0.;hd=0.;
  if(b.y<3.){int i=int(b.y);float r=i==0?uTr.x:(i==1?uTr.y:uTr.z);w=a.xyz;float t=a.w;al=smoothstep(t-.004,t+.03,r)*(r>0.?1.:0.);hd=exp(-abs(t-r*1.02)*26.)*step(r,.999);hd=0.;sz*=.42;al*=.72;}
@@ -150,7 +150,7 @@ window.GoshenScene=async function(cv,opt){
  const project=v=>{const q=[0,1,3].map(i=>vp[i]*v[0]+vp[4+i]*v[1]+vp[8+i]*v[2]+vp[12+i]);return[(q[0]/q[2]+1)/2,(1-q[1]/q[2])/2]};
  // The clouds seen inside the letters, carried on across the white: same noise, same view, same drift, as a faint tint.
  const nz=(x,y)=>{x=(x-Math.floor(x))*D;y=(y-Math.floor(y))*D;const i=x|0,j=y|0,a=x-i,b=y-j,i1=(i+1)%D,j0=(j%D)*D,j1=((j+1)%D)*D,q=i%D;return(dn[j0+q]*(1-a)+dn[j0+i1]*a)*(1-b)+(dn[j1+q]*(1-a)+dn[j1+i1]*a)*b};
- const TINT=[[112,84,158,.13],[214,146,122,.115]];
+ const TINT=[[112,84,158,.10],[214,146,122,.09]];
  function paper(im){if(!eye)return false;const{width:w,height:h,data:o}=im,{f,r,u,tx,ty,sx,sy}=eye;let k=0;
   for(let y=0;y<h;y++){const py=(1-2*(y+.5)/h-sy)*ty;for(let x=0;x<w;x++,k+=4){const qx=(2*(x+.5)/w-1-sx)*tx,a=f[0]+r[0]*qx+u[0]*py,b=f[1]+r[1]*qx+u[1]*py,c=f[2]+r[2]*qx+u[2]*py,vy=b/Math.hypot(a,b,c),an=Math.atan2(a,-c);let R=255,G=255,B=255;
    for(let i=0;i<2;i++){const X=an*(.75+.45*i)-st.d*(.022+.020*i)+i*.37,Y=vy*(3.6+1.4*i)+i*.53,m=S(.42,.86,nz(X,Y)*.80+nz(X*2.7-st.d*.008,Y*2.7)*.20)*TINT[i][3];R+=(TINT[i][0]-R)*m;G+=(TINT[i][1]-G)*m;B+=(TINT[i][2]-B)*m}
