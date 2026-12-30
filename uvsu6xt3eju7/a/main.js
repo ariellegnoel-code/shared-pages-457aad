@@ -14,6 +14,8 @@ const over=()=>{const r=close2.getBoundingClientRect();return r.top<34&&r.bottom
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('still');
 const still=()=>{document.documentElement.classList.add('still');const f=()=>{const w=over()||hero.getBoundingClientRect().bottom>60;hd.classList.toggle('logo',hero.getBoundingClientRect().bottom<innerHeight*.5);hd.classList.toggle('page',!w);hd.classList.toggle('on',w);paperBar()};addEventListener('scroll',f,{passive:true});f();nav.querySelectorAll('[data-b]').forEach(a=>{a.onclick=e=>{e.preventDefault();close();panels.find(p=>+a.dataset.b<=p.b).e.scrollIntoView()}})};
 if(calm){nav.addEventListener('click',close);still();return}
+// the logos wait until they are reached, then rise in from left to right, once
+const lg=$('.lg');if(lg&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{const cols=getComputedStyle(lg).gridTemplateColumns.split(' ').length;es.forEach(x=>{if(!x.isIntersecting)return;x.target.style.setProperty('--i',[...lg.children].indexOf(x.target)%cols);x.target.classList.add('in');io.unobserve(x.target)})},{rootMargin:'0px 0px -8% 0px'});lg.classList.add('wait');[...lg.children].forEach(l=>io.observe(l))}
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 //  each picture: when it arrives, how it is framed, and a slow camera [beat, slide x, slide y, zoom, dolly]
 const wide=[{pic:'dusk',depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[3.3,.003,0,1.09,.035,.54],[4.8,.006,.001,1.10,.05,.53]],from:0,to:0},
