@@ -19,9 +19,8 @@ if(calm){nav.addEventListener('click',close);still();return}
 const lg=$('.lg');if(lg&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{const cols=getComputedStyle(lg).gridTemplateColumns.split(' ').length;es.forEach(x=>{if(!x.isIntersecting)return;x.target.style.setProperty('--i',[...lg.children].indexOf(x.target)%cols);x.target.classList.add('in');io.unobserve(x.target)})},{rootMargin:'0px 0px -8% 0px'});lg.classList.add('wait');[...lg.children].forEach(l=>io.observe(l))}
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 //  each picture: when it arrives, how it is framed, and a slow camera [beat, slide x, slide y, zoom, dolly]
-// the light of one day: morning blue, an orange sunset, then purple and pink; the mist clears on the high ridge
-const wide=[['day',0,0],['gold',.62,1.35],['dusk',2.72,3.42]].map(([pic,from,to])=>({pic,from,to,depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[4.4,.003,0,1.09,.035,.54],[5.9,.006,.001,1.10,.05,.53]]})).concat(
- {pic:'ridge',depth:'ridge-depth',at:[.5,.55],cam:[[4.55,-.008,-.002,1.06,.02],[7.2,.007,.002,1.09,.045]],from:4.55,to:5.2,mist:1});
+// the light of one day: morning blue, an orange sunset, then purple and pink, then blue hour behind the last two screens
+const wide=[['day',0,0],['gold',.62,1.35],['dusk',2.72,3.42],['blue',4.5,5.15]].map(([pic,from,to])=>({pic,from,to,depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[1.5,0,0,1.07,.015,.57],[4.4,.003,0,1.09,.035,.54],[7.2,.006,.001,1.105,.052,.53]]}));
 const tall=wide.map(k=>({...k,at:[.5,.5],cam:k.cam.map(c=>[c[0],c[1]*.7,c[2],c[3],c[4],...(c.length>5?[c[0]<1?c[5]-.05:.5]:[])])}));
 let sc=null,T=0,want=0,W=0,H=0,dpr=1,cap=2,mx=0,my=0,smx=0,smy=0,last=0,slow=0,n=0,shown=true,now=40;
 function size(){const r=stage.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;W=r.width;H=r.height;fit()}
@@ -43,7 +42,7 @@ function opening(t){const e=pass(),done=e>=.9995;sheet.style.visibility=done?'hi
 function ui(){const hv=S(-.95,-.60,T)*(1-S(.16,.82,T));hero.style.opacity=hv;hero.style.visibility=hv>.01?'visible':'hidden';hero.style.transform=`translateY(${T<.1?0:(1-hv)*-26}px)`;let sh=[hv*.9,0];
  for(const p of panels){const v=S(p.a-.02,p.a+.26,T)*(1-S(p.b-.16,p.b+.02,T));p.e.style.visibility=v>.01?'visible':'hidden';p.e.style.opacity=v>.01?1:0;sh[p.s]=Math.max(sh[p.s],v);
   if(v>.01)p.k.forEach((c,i)=>{const w=S(p.a-.02+i*.07,p.a+.26+i*.07,T)*(1-S(p.b-.16,p.b+.02,T));c.style.opacity=w;c.style.transform=`translateY(${(1-S(p.a-.02+i*.07,p.a+.30+i*.07,T))*22}px)`})}
- shade.style.setProperty('--lo',sh[0]);shade.style.setProperty('--hi',sh[1]);shade.style.setProperty('--mid',Math.max(S(4.98,5.26,T),W/H<.92?.8*S(3.0,3.3,T)*(1-S(4.4,4.55,T)):0));
+ shade.style.setProperty('--lo',sh[0]);shade.style.setProperty('--hi',sh[1]);shade.style.setProperty('--mid',Math.max(W/H<.92?.55*S(4.98,5.26,T):0,W/H<.92?.8*S(3.0,3.3,T)*(1-S(4.4,4.55,T)):0));
  const past=track.getBoundingClientRect().bottom<60,w=past&&over();hd.classList.toggle('page',past&&!w);hd.classList.toggle('on',!past||w);hd.classList.toggle('logo',past||T>-.9);paperBar();
  for(const f of pics){const r=f.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)f.style.transform=`translateY(${((r.top+r.height/2)/innerHeight-.5)*-7}%) scale(1.12)`}}
 // The numbers run up each time their screen arrives, fast and then slower, landing one after another: the same count as the first mockup.
