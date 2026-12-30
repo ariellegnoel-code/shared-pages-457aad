@@ -33,7 +33,7 @@ let sx=null,sw=0,sh0=0,sd=0,drawn=-9;
 const pass=()=>S(-LEAD+.04,-.98,T),drift=()=>(1-pass())*(W/H<.92?6:2.8)*Math.sin(now*.16);   // a slow look from side to side, only on the opening
 function opening(t){const e=pass(),done=e>=.9995;sheet.style.visibility=done?'hidden':'visible';hd.classList.toggle('start',e<.6);hd.style.opacity=done?1:Math.max(1-S(.10,.34,e),S(.93,1,e));hd.style.pointerEvents=e>.3&&e<.93?'none':'';
  cue.style.opacity=1-S(.02,.16,e);const w=sheet.clientWidth,h=sheet.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
- const k0=Math.min(w*(w>860?.62:.86),1240)/WV[2],bw=WV[2]*k0,bh=WV[3]*k0,vh=innerHeight,x0=(w-bw)/2,y0=(vh-bh)/2;
+ const k0=Math.min(w*(w>860?.90:.92),2300)/WV[2],bw=WV[2]*k0,bh=WV[3]*k0,vh=innerHeight,x0=(w-bw)/2,y0=(vh-bh)/2;
  if(sw!==w||sh0!==h||sd!==d){sw=w;sh0=h;sd=d;sheet.width=Math.round(w*d);sheet.height=Math.round(h*d);sx=sheet.getContext('2d');drawn=-9}
  if(done||Math.abs(e-drawn)<1e-5)return;drawn=e;
  const big=1.12*Math.max(w/(126*k0),h/(708*k0)),k=k0*Math.exp(Math.log(big)*e),ax0=x0+(AX-WV[0])*k0,ay0=y0+(AY-WV[1])*k0,m=S(0,.7,e),ax=ax0+(w/2-ax0)*m,ay=ay0+(h/2-ay0)*m;
