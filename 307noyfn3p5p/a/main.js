@@ -11,6 +11,8 @@ $('form').onsubmit=e=>{e.preventDefault();$('#said').textContent='This is a prev
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('still');
 const still=()=>{document.documentElement.classList.add('still');hd.classList.add('page','logo');nav.querySelectorAll('[data-b]').forEach(a=>{a.onclick=e=>{e.preventDefault();close();const b=+a.dataset.b,t=b>7&&b<8?pk:panels.find(p=>b<=p.b).e;t.scrollIntoView()}})};
 if(calm){nav.addEventListener('click',close);still();return}
+// The opening move through the O takes a quarter more scroll than the rest of the story, so it plays slower.
+const OPEN=1.4,SLOW=1.25,EXTRA=OPEN*(SLOW-1),FULL=END+EXTRA,beatAt=u=>u<OPEN*SLOW?u/SLOW:u-EXTRA,scrollAt=b=>b<OPEN?b*SLOW:b+EXTRA;
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const small=Math.min(innerWidth,innerHeight)<700;
 //        beat  camera          look at         fov  light cloud shiftX shiftY phoneY
@@ -44,18 +46,25 @@ function plate(){const k=Math.min(1,Math.max(0,(T-.22)/1.2)),on=k<1;pl.style.dis
 const endP=$('#end'),endH=$('#end h2'),endB=$('#end .btn');
 function closing(){const g=sc.ring(),R=g.r*W,cx=g.x*W,cy=g.y*H,inn=R*.52,f=Math.min(38,Math.max(16,inn*.196)),V=(k,v)=>endP.style.setProperty(k,v+'px');V('--ef',f);V('--ew',inn*1.72);V('--ex',cx);
  const hh=endH.offsetHeight,bh=endB.offsetHeight,gap=22,inside=inn>165;V('--ey',inside?cy-(gap+bh)/2:cy);V('--eb',inside?cy+(hh+gap-bh)/2:Math.min(cy+R+22,word.vis-bh-22));V('--er',inn*1.25);V('--ec',cy)}
+// The numbers run up like a jackpot each time their screen arrives: fast, then slower, landing one after another.
+// Someone who scrolls on early still leaves with the final numbers. A screen reader only ever hears the final ones.
+const num=panels.find(p=>p.e.id==='num'),reels=[[1700,2.4,e=>`$${Math.floor(1+e*999)}M`],[2200,2.4,e=>`${Math.floor(1+e*999)}K`],[2700,1.6,e=>`${Math.floor(1+e*5)}`]].map(([ms,p,at],i)=>{const d=$$('#num dt')[i],end=d.textContent;d.innerHTML=`<span class="hid">${end}</span><span aria-hidden="true">${end}</span>`;return{ms,p,at,end,s:d.lastChild}});
+let ran=0;const put=(r,x)=>{if(r.s.textContent!==x)r.s.textContent=x};
+function count(v){if(q.has('shot'))return;const now=performance.now(),leaving=v<.9&&(T<(num.a+num.b)/2)===(vel<0)&&Math.abs(vel)>.002;
+ if(v<=.01)ran=0;else if(!ran&&v>.2)ran=now;if(leaving&&ran)ran=-1e9;
+ for(const r of reels){const t=ran?(now-ran)/r.ms:0;put(r,t>=1?r.end:r.at(1-Math.pow(1-t,r.p)))}}
 function ui(){const phone=W<=860;const h=1-S(.10,.34,T);hero.style.opacity=h;hero.style.visibility=h>0?'visible':'hidden';hero.style.transform=`translateY(${-(1-h)*24}px)`;cue.style.opacity=h;let sh=0;
- for(const p of panels){const v=S(p.a-.10,p.a+.10,T)*(1-S(p.b-.08,p.b+.10,T));p.e.style.opacity=v;p.e.style.visibility=v>.01?'visible':'hidden';if(p.e.id!=='end'){sh=Math.max(sh,v);p.e.style.transform=phone?`translateY(${(p.a+.1-T)*14}px)`:`translateY(calc(-50% + ${((p.a+p.b)/2-T)*46}px))`}}
+ for(const p of panels){const v=S(p.a-.10,p.a+.10,T)*(1-S(p.b-.08,p.b+.10,T));p.e.style.opacity=v;p.e.style.visibility=v>.01?'visible':'hidden';if(p===num)count(v);if(p.e.id!=='end'){sh=Math.max(sh,v);p.e.style.transform=phone?`translateY(${(p.a+.1-T)*14}px)`:`translateY(calc(-50% + ${((p.a+p.b)/2-T)*46}px))`}}
  shade.style.opacity=sh;if(sc&&T>9)closing();endS.style.opacity=S(9.3,9.8,T);
  const v=S(6.75,7.05,T)*(1-S(7.65,7.9,T));pk.style.visibility=v>.01?'visible':'hidden';if(v>.01&&sc)tags.forEach((t,i)=>{const a=sc.project(sc.peaks[i]);t.style.opacity=S(i*.25,.6+i*.4,v);t.style.transform=`translate(${a[0]*W}px,${a[1]*H}px)`});
  const past=track.getBoundingClientRect().bottom<60;hd.classList.toggle('page',past);hd.classList.toggle('on',!past&&T>1.28);hd.classList.toggle('logo',past||(T>1.5&&T<9.2))}
-function target(){const r=track.getBoundingClientRect();want=Math.min(END,Math.max(0,-r.top/(track.offsetHeight-innerHeight)*END));shown=r.bottom>-50}
-const go=b=>{const y=track.offsetTop+b/END*(track.offsetHeight-innerHeight);stage.style.transition='opacity .35s';stage.style.opacity=0;setTimeout(()=>{scrollTo({top:y,behavior:'auto'});target();T=want;vel=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.transition='opacity .8s';stage.style.opacity=1}))},360)};
+function target(){const r=track.getBoundingClientRect();want=Math.min(END,beatAt(Math.max(0,-r.top/(track.offsetHeight-innerHeight)*FULL)));shown=r.bottom>-50}
+const go=b=>{const y=track.offsetTop+scrollAt(b)/FULL*(track.offsetHeight-innerHeight);stage.style.transition='opacity .35s';stage.style.opacity=0;setTimeout(()=>{scrollTo({top:y,behavior:'auto'});target();T=want;vel=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.transition='opacity .8s';stage.style.opacity=1}))},360)};
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(e.detail)a.blur();close();if(a.dataset.b){e.preventDefault();go(+a.dataset.b)}});$('.mark').onclick=e=>{e.preventDefault();go(0)};
 addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{size();target()});
 if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 // The camera has weight: it eases into motion and settles, and never runs faster than an aerial shot would.
-let vel=0;function glide(dt){const s=Math.min(.05,dt/1000),k=T<1.3&&want<1.3?7:4.2;for(let i=0;i<2;i++){const h=s/2;vel+=(k*k*(want-T)-2*k*vel)*h;vel=Math.max(-1.7,Math.min(1.7,vel));T+=vel*h}}
+let vel=0;function glide(dt){const s=Math.min(.05,dt/1000),k=T<1.3&&want<1.3?5.6:4.2,top=1.3+.4*S(1.2,1.8,T);for(let i=0;i<2;i++){const h=s/2;vel+=(k*k*(want-T)-2*k*vel)*h;vel=Math.max(-top,Math.min(top,vel));T+=vel*h}}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(document.hidden)return;glide(dt);if(Math.abs(want-T)<.0004&&Math.abs(vel)<.002){T=want;vel=0}smx+=(mx-smx)*.018;smy+=(my-smy)*.018;if(!shown){ui();return}
  if(sc){sc.draw(T,t/1000+40,smx,smy);if(n++>20){slow=slow*.95+dt*.05;if(n>70&&slow>42&&cap>1.1){cap*=.85;fit();n=0;slow=16}}}plate();ui()}
 size();target();T=want;plate();ui();
