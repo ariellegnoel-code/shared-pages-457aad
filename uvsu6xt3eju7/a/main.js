@@ -1,7 +1,8 @@
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],q=new URLSearchParams(location.search);
-const WD=GOSHEN_WORD,svg=`<svg viewBox="44 -726 4162 744" aria-hidden="true">${WD.g.map(([x,p])=>`<path fill-rule="evenodd" transform="translate(${x}) scale(1,-1)" d="${p.join('')}"/>`).join('')}</svg>`;
-$('.mark').innerHTML=svg;$('#hero .w').innerHTML=svg;
+const art=m=>`<svg viewBox="0 -14.2 ${m.w} 1028.2" aria-hidden="true">${m.g.map(([x,p])=>`<path fill-rule="evenodd" transform="translate(${x})" d="${p}"/>`).join('')}</svg>`;
+// the opening carries the whole word; the top left carries the small logo, G3
+$('#hero .w').innerHTML=art(GOSHEN_WORD.word);$('.mark').innerHTML=art(GOSHEN_WORD.g3);
 const hd=$('#hd'),nav=$('#nav'),menu=$('#menu'),track=$('#track'),stage=$('#stage'),cv=$('#gl'),cue=$('#cue'),shade=$('#shade'),hero=$('#hero'),close2=$('#close'),pics=$$('.ph');
 const END=5.5,panels=$$('.p[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out,s:+e.dataset.shade||0,k:[...e.children]}));
 const close=()=>{nav.classList.remove('open');hd.classList.remove('open');menu.textContent='Menu';menu.setAttribute('aria-expanded',false)};
