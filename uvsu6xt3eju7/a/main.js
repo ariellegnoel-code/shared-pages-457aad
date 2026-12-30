@@ -9,7 +9,7 @@ menu.onclick=()=>{if(nav.classList.contains('open'))return close();nav.classList
 addEventListener('keydown',e=>e.key==='Escape'&&close());
 $('form').onsubmit=e=>{e.preventDefault();$('#said').textContent='This is a preview, so nothing was sent.'};
 // over the closing photograph the menu turns white again
-const ivory=$('.iv'),paperBar=()=>{const r=ivory.getBoundingClientRect();hd.classList.toggle('ivory',r.top<40&&r.bottom>40)};
+const ivory=[...document.querySelectorAll('.iv')],paperBar=()=>hd.classList.toggle('ivory',ivory.some(e=>{const r=e.getBoundingClientRect();return r.top<40&&r.bottom>40}));
 const over=()=>{const r=close2.getBoundingClientRect();return r.top<34&&r.bottom>60};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('still');
 const still=()=>{document.documentElement.classList.add('still');const f=()=>{const w=over()||hero.getBoundingClientRect().bottom>60;hd.classList.toggle('logo',hero.getBoundingClientRect().bottom<innerHeight*.5);hd.classList.toggle('page',!w);hd.classList.toggle('on',w);paperBar()};addEventListener('scroll',f,{passive:true});f();nav.querySelectorAll('[data-b]').forEach(a=>{a.onclick=e=>{e.preventDefault();close();panels.find(p=>+a.dataset.b<=p.b).e.scrollIntoView()}})};
