@@ -21,7 +21,7 @@ const sv=$$('.sv');if(sv.length&&'IntersectionObserver'in window){const at=new M
 const S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 //  each picture: when it arrives, how it is framed, and a slow camera [beat, slide x, slide y, zoom, dolly]
 // the light of one day, each change slow: morning blue through the Scripture line, orange, purple behind the numbers, then all of Who We Serve to reach blue hour for Point of View
-const wide=[['day',0,0],['gold',.10,.85],['dusk',.92,1.80],['blue',2.80,4.75]].map(([pic,from,to])=>({pic,from,to,depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[.9,0,0,1.07,.015,.57],[2.45,.003,0,1.09,.035,.54],[5.25,.006,.001,1.105,.052,.53]]}));
+const wide=[['day',0,0],['gold',-.45,.15],['dusk',.74,1.40],['blue',2.40,4.85,[3.05,4.15,.5]]].map(([pic,from,to,hold])=>({pic,from,to,hold,depth:'day-depth',at:[.5,.56],cam:[[0,0,0,1.05,0,.62],[.9,0,0,1.07,.015,.57],[2.45,.003,0,1.09,.035,.54],[5.25,.006,.001,1.105,.052,.53]]}));
 const tall=wide.map(k=>({...k,at:[.5,.5],cam:[[-LEAD,0,0,1.5,0,.555],[-.98,0,0,1.05,0,.57],...k.cam.map(c=>[c[0],c[1]*.7,c[2],c[3],c[4],...(c.length>5?[c[0]<1?c[5]-.05:.5]:[])])]}));
 let sc=null,T=0,want=0,W=0,H=0,dpr=1,cap=2,mx=0,my=0,smx=0,smy=0,last=0,slow=0,n=0,shown=true,now=40;
 function size(){const r=stage.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;W=r.width;H=r.height;fit()}
@@ -41,7 +41,7 @@ function opening(t){const e=pass(),done=e>=.9995;sheet.style.visibility=done?'hi
  sx.setTransform(1,0,0,1,0,0);sx.globalCompositeOperation='source-over';sx.fillStyle=VEIL;sx.clearRect(0,0,sheet.width,sheet.height);sx.fillRect(0,0,sheet.width,sheet.height);sx.globalCompositeOperation='destination-out';sx.fillStyle='#000';
  for(const[x,p]of LT){sx.setTransform(k*d,0,0,-k*d,(ax+(x-AX)*k)*d,(ay-AY*k)*d);sx.fill(p,'evenodd')}
  sx.globalAlpha=S(.03,.5,e);sx.setTransform(k*d,0,0,-k*d,(ax+(OX-AX)*k)*d,(ay-AY*k)*d);sx.fill(HOLE);sx.lineWidth=3;sx.stroke(HOLE);sx.globalAlpha=1}
-function ui(){const hv=S(-.95,-.60,T)*(1-S(.16,.82,T));hero.style.opacity=hv;hero.style.visibility=hv>.01?'visible':'hidden';hero.style.transform=`translateY(${T<.1?0:(1-hv)*-26}px)`;let sh=[hv*.9,0];
+function ui(){const hv=S(-.95,-.60,T)*(1-S(.66,.96,T));hero.style.opacity=hv;hero.style.visibility=hv>.01?'visible':'hidden';hero.style.transform=`translateY(${T<.1?0:(1-hv)*-26}px)`;let sh=[hv*.9,0];
  for(const p of panels){const v=S(p.a-.02,p.a+.26,T)*(1-S(p.b-.16,p.b+.02,T));p.e.style.visibility=v>.01?'visible':'hidden';p.e.style.opacity=v>.01?1:0;sh[p.s]=Math.max(sh[p.s],v);
   if(v>.01)p.k.forEach((c,i)=>{const a=c.dataset.in?+c.dataset.in:p.a+i*.07,w=S(a-.02,a+.26,T)*(1-S(p.b-.16,p.b+.02,T));c.style.opacity=w;c.style.transform=`translateY(${(1-S(a-.02,a+.30,T))*22}px)`})}
  shade.style.setProperty('--lo',sh[0]);shade.style.setProperty('--hi',sh[1]);shade.style.setProperty('--why',0);shade.style.setProperty('--mid',Math.max(W/H<.92?.55*S(3.03,3.31,T):0,W/H<.92?.8*S(1.05,1.35,T)*(1-S(2.45,2.6,T)):0));

@@ -78,7 +78,7 @@ const mixk=(k,T)=>{let i=0;while(i<k.length-2&&T>k[i+1][0])i++;const a=k[i],b=k[
 let on=null;
 return{load,draw(T,time,mx,my,by=[0,0]){const tall=cv.width/cv.height<.92,s=load(tall),K=tall?o.tall:o.wide;if(!s.d['day-depth']||!s.p.day)return false;
  // which picture, and how far into the next
- let a=K[0],b=null,m=0;for(let i=1;i<K.length;i++){const q=K[i];if(T>=q.from){a=q;b=null;m=0;if(T<q.to){a=K[i-1];b=q;m=(T-q.from)/(q.to-q.from);m=m*m*(3-2*m)}}}
+ let a=K[0],b=null,m=0;for(let i=1;i<K.length;i++){const q=K[i];if(T>=q.from){a=q;b=null;m=0;if(T<q.to){a=K[i-1];b=q;const z=(x,y)=>{const e=Math.min(1,Math.max(0,(T-x)/(y-x)));return e*e*(3-2*e)},h=q.hold;m=h?h[2]*z(q.from,h[0])+(1-h[2])*z(h[1],q.to):z(q.from,q.to)}}}
  const ok=q=>s.p[q.pic]&&s.d[q.depth];if(b&&!ok(b)){b=null;m=0}if(!ok(a))a=[...K].reverse().find(q=>q.from<=a.from&&ok(q))||K[0];
  const set=(q,c,f,sn,n)=>{const g=mixk(q.cam,T);gl.uniform4f(c,g[0]+mx*.006,g[1]+my*.004,g[2],g[3]);gl.uniform4f(f,q.at[0]+by[0],(g[4]===undefined?q.at[1]:g[4])+by[1],s.p[q.pic].a,q.near||0);gl.uniform3f(sn,...(q.sun||[9,9,.1]));bind(n,s.p[q.pic].x);bind(n+1,s.d[q.depth].x)};
  set(a,u.ca,u.fa,u.sa,0);set(b||a,u.cb,u.fb,u.sb,2);gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(u.mx,m);gl.uniform1f(u.fog,b&&b.mist?1:0);gl.uniform1f(u.t,time);gl.uniform1f(u.asp,cv.width/cv.height);gl.drawArrays(gl.TRIANGLES,0,3);
