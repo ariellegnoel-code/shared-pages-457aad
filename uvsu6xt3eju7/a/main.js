@@ -29,6 +29,14 @@ function ui(){const hv=1-S(.12,.78,T);hero.style.opacity=hv;hero.style.visibilit
  shade.style.setProperty('--lo',sh[0]);shade.style.setProperty('--hi',sh[1]);
  const past=track.getBoundingClientRect().bottom<60,w=past&&over();hd.classList.toggle('page',past&&!w);hd.classList.toggle('on',!past||w);hd.classList.toggle('logo',past||T>.8);paperBar();
  for(const f of pics){const r=f.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)f.style.transform=`translateY(${((r.top+r.height/2)/innerHeight-.5)*-7}%) scale(1.12)`}}
+// The figures roll up like an odometer each time they come into view, and settle one after another.
+const reels=[];$$('#num dt').forEach((d,di)=>{const s=d.textContent,U=['K','M','B'];d.innerHTML=`<span class="hid">${s}</span><span class="od" aria-hidden="true"></span>`;const box=d.lastChild;let k=0;
+ for(const ch of s){const dig=/\d/.test(ch),unit=U.includes(ch),r=document.createElement('span');r.className='rl0';r.innerHTML=`<b>${ch}</b>`;box.append(r);if(!dig&&!unit)continue;
+  const list=dig?[...Array(21+ +ch)].map((_,i)=>i%10):U.slice(0,U.indexOf(ch)+1),st=document.createElement('span');st.className='strip';st.innerHTML=list.map(c=>`<i>${c}</i>`).join('');r.append(st);
+  reels.push({r,st,n:list.length-1,at:di*.22+k*.30,dur:dig?2.1:1.5,w:null});k++}});
+let rolled=-1,rollOn=false;const measure=()=>reels.forEach(x=>{x.w=[...x.st.children].map(i=>i.getBoundingClientRect().width)});
+function roll(p){for(const x of reels){const q=Math.min(1,Math.max(0,(p-x.at)/x.dur)),e=1-Math.pow(1-q,4),y=e*x.n,i=Math.min(x.n-1,Math.floor(y)),f=y-i;x.st.style.transform=`translate3d(0,${-y*100/(x.n+1)}%,0)`;x.r.style.width=q>=1?'':(x.w[i]+(x.w[i+1]-x.w[i])*f)+'px';x.r.classList.toggle('go',q<1)}}
+function figures(t){const p=panels.find(p=>p.e.id==='num'),v=T>p.a+.04&&T<p.b;if(v&&!rollOn){rollOn=true;rolled=t;measure()}else if(!v&&rollOn&&(T<p.a-.02||T>p.b+.02)){rollOn=false;rolled=-1}if(rolled>=0){const s=(t-rolled)/1000;roll(s);if(s>4)rolled=-1}}
 function target(){const r=track.getBoundingClientRect();want=Math.min(END,Math.max(0,-r.top/(track.offsetHeight-innerHeight)*END));shown=r.bottom>-50}
 const go=b=>{const y=track.offsetTop+b/END*(track.offsetHeight-innerHeight);stage.style.transition='opacity .35s';stage.style.opacity=0;setTimeout(()=>{scrollTo({top:y,behavior:'auto'});target();T=want;vel=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.transition='opacity .8s';stage.style.opacity=1}))},360)};
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(e.detail)a.blur();close();if(a.dataset.b){e.preventDefault();go(+a.dataset.b)}});$('.mark').onclick=e=>{e.preventDefault();go(0)};
@@ -36,12 +44,12 @@ addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 // The camera has weight: it eases into motion and settles.
 let vel=0;function glide(dt){const s=Math.min(.05,dt/1000),k=4.4;for(let i=0;i<2;i++){const h=s/2;vel+=(k*k*(want-T)-2*k*vel)*h;vel=Math.max(-1.5,Math.min(1.5,vel));T+=vel*h}}
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(document.hidden)return;glide(dt);if(Math.abs(want-T)<.0004&&Math.abs(vel)<.002){T=want;vel=0}smx+=(mx-smx)*.018;smy+=(my-smy)*.018;now=t/1000+40;if(!shown){ui();return}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(document.hidden)return;glide(dt);if(Math.abs(want-T)<.0004&&Math.abs(vel)<.002){T=want;vel=0}figures(t);smx+=(mx-smx)*.018;smy+=(my-smy)*.018;now=t/1000+40;if(!shown){ui();return}
  if(sc){if(sc.draw(T,now,smx,smy))cv.classList.add('ready');if(n++>20){slow=slow*.95+dt*.05;if(n>70&&slow>42&&cap>1){cap*=.8;fit();n=0;slow=16}}}ui()}
 size();target();T=want;
 try{sc=GoshenPhoto(cv,{wide,tall,keep:q.has('shot'),v:GOSHEN_V})}catch(e){console.error(e);still();return}
-const boot=()=>{const s=sc.load(W/H<.92);s.first.catch(e=>{console.error(e);still()});return s.all};const ready=boot();addEventListener('resize',boot);
+const boot=()=>{const s=sc.load(W/H<.92);s.first.catch(e=>{console.error(e);still()});return Promise.all([s.all,s.sky,s.full])};const ready=boot();addEventListener('resize',boot);try{GoshenSea($('#how .pic .ph'),GOSHEN_V)}catch(e){console.error(e)}
 ui();
-window.__shot=async(t,time)=>{await ready;size();T=want=t;now=time||40;await new Promise(r=>requestAnimationFrame(()=>{sc.draw(t,now,0,0);cv.classList.add('ready');ui();requestAnimationFrame(r)}))};
+window.__roll=s=>{measure();roll(s)};window.__shot=async(t,time)=>{await ready;size();T=want=t;now=time||40;await new Promise(r=>requestAnimationFrame(()=>{sc.draw(t,now,0,0);cv.classList.add('ready');ui();requestAnimationFrame(r)}))};
 if(q.has('shot'))document.documentElement.classList.add('shot');else requestAnimationFrame(frame);
 })();
