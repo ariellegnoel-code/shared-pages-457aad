@@ -1,6 +1,6 @@
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],q=new URLSearchParams(location.search);
-const art=m=>`<svg viewBox="0 -14.2 ${m.w} 1028.2" aria-hidden="true">${m.g.map(([x,p])=>`<path fill-rule="evenodd" transform="translate(${x})" d="${p}"/>`).join('')}</svg>`;
+const art=m=>`<svg viewBox="${m.view.join(' ')}" aria-hidden="true">${m.g.map(([x,p])=>`<path fill-rule="evenodd" transform="translate(${x}) scale(1,-1)" d="${p}"/>`).join('')}</svg>`;
 // the opening carries the whole word; the top left carries the small logo, G3
 $('#hero .w').innerHTML=art(GOSHEN_WORD.word);$('.mark').innerHTML=art(GOSHEN_WORD.g3);
 const hd=$('#hd'),nav=$('#nav'),menu=$('#menu'),track=$('#track'),stage=$('#stage'),cv=$('#gl'),cue=$('#cue'),shade=$('#shade'),hero=$('#hero'),close2=$('#close'),pics=$$('.ph');
