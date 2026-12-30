@@ -1,4 +1,4 @@
-// The opening: a field of lights gathers into Marcus Garvey, a red ring paints itself, his words arrive.
+// The opening: a field of lights gathers into Marcus Garvey, a gold ring paints itself, his words arrive.
 // Everything is a function of T (seconds). ?t=9 holds one moment; a tap plays it again.
 (async()=>{
 const $=s=>document.querySelector(s), cv=$('#c'), q=$('#q'), p=q.querySelector('p'), cite=q.querySelector('cite');
@@ -6,7 +6,7 @@ const LINES=['none but ourselves','can free the mind'];
 p.innerHTML=LINES.map((l,i)=>`<i aria-hidden="true">${l.split(' ').map((w,j,a)=>`<span>${i===0&&j===0?'<b>“</b>':''}${w}${i===1&&j===a.length-1?'”':j<a.length-1?' ':''}</span>`).join('')}</i>`).join('');
 const words=[...p.querySelectorAll('span')];
 const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
-const [por,ring]=await Promise.all([load('portrait.png'),load('ring.png'),document.fonts.load('italic 40px Abel').catch(()=>0)]);
+const [por,ring]=await Promise.all([load('portrait.png'),load('ring.png'),Promise.race([document.fonts.load('40px "League Gothic"').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
 const hold=new URLSearchParams(location.search).get('t'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const look=1; // 1 = Flag, Arielle's pick 2026-12-29 (0 original, 2 flag + warm portrait, 3 gold)
 const WARM=['1.,.985,.965','1.,.985,.965','1.,.83,.64','1.,.87,.66'][look], AUR=[0,1,1,0][look];
@@ -115,7 +115,7 @@ void main(){vec2 o=(uv-vec2(484.,487.)/970.)*970./450.;float r=length(o);
   float lead=g*1.12-br*.055*(.4+g);
   float on=smoothstep(0.,.006,lead-a);
   float wet=1.+.35*exp(-max(0.,lead-a)*28.)*(1.-step(1.,g));
-  float c=texture2D(tx,uv).r*on;gl_FragColor=vec4(vec3(.933,.192,.231)*wet*c,1.);}`);
+  float c=texture2D(tx,uv).r*on;gl_FragColor=vec4(vec3(.86,.66,.29)*wet*c,1.);}`);
 
 const PH=prog(`attribute vec2 A;uniform vec2 res,cen;uniform float rad;varying vec2 uv;
 void main(){uv=A;vec2 o=(A*vec2(${W}.,${H}.)-vec2(${PX}.,${PY}.))*${PS.toFixed(8)};gl_Position=vec4((cen+vec2(o.x,-o.y)*rad)/res*2.-1.,0.,1.);}`,
@@ -139,9 +139,9 @@ function layout(){
   const w=$('#stage').clientWidth,h=$('#stage').clientHeight,dpr=Math.min(devicePixelRatio||1,2),wide=w/h>1.15;
   let rad,cx,cy,fs;
   if(wide){rad=Math.min(h*.435,w*.255);cx=Math.max(rad*1.12,w*.30);cy=h*.5;
-    const x=cx+rad*1.16;fs=Math.min((w-x-w*.05)/7.6,h*.12);
+    const x=cx+rad*1.16;fs=Math.min((w-x-w*.05)/7.6,h*.12)*1.12;
     q.style.cssText=`left:${x}px;top:50%;transform:translateY(-50%);font-size:${fs}px;text-align:left`;
-  }else{fs=Math.min(w*.84/7.15,h*.075);rad=Math.min(w*.455,(h-fs*4.6)*.44);cx=w/2;
+  }else{fs=Math.min(w*.84/7.15,h*.075)*1.06;rad=Math.min(w*.455,(h-fs*4.6)*.44);cx=w/2;
     const block=rad*2.06+fs*3.9,top=Math.max(h*.03,(h-block)/2);cy=top+rad*1.03;
     q.style.cssText=`left:0;right:0;top:${cy+rad*1.03+fs*.75}px;font-size:${fs}px;text-align:center`;}
   cite.style.cssText=`font-size:${Math.max(15,fs*.36)}px;margin-top:${fs*.45}px;opacity:${cite.style.opacity||0}`;
