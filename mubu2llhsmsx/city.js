@@ -47,7 +47,7 @@ const B=[];
 
 /* 3. Cinema: the marquee changes its own letters */
 (()=>{let s='';
- s+=`<path class="ray" d="M118 70L-420 -210V60Z" fill="#fff3c4" opacity=".22"/>`;
+ s+=`<linearGradient id="rg" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient><path class="ray" d="M118 70L-330 -330L-150 -400Z" fill="url(#rg)"/>`;
  s+=r(20,92,330,468,'#6e1f4f')+r(20,92,330,14,'#a83268')+r(92,50,56,42,'#a83268')+c(120,71,13,'#fff3c4');
  for(let j=0;j<2;j++)for(let i=0;i<5;i++) s+=win(42+i*58,132+j*84,38,58,(.3+((i*3+j*2)%7)*.06).toFixed(2));
  s+=r(352,20,70,300,'#e23b36')+r(346,14,82,312,'none','stroke="#ffc245" stroke-width="5"');
@@ -108,7 +108,7 @@ pal.forEach((k,i)=>{let s='';const hs=[170+((i*61)%70),120+((i*43)%50),210-((i*3
 function skyline(w,min,max,bw,glow,clear){let d='',g='',x=-400;while(x<w){const q=bw*(.55+rnd()),h=min+rnd()*(max-min),k=rnd();
  d+=k<.16?`M${x} 1000V${1000-h}L${x+q/2} ${1000-h-q*.6}L${x+q} ${1000-h}V1000Z`:k<.24?`M${x} 1000V${1000-h}A${q/2} ${q/2} 0 0 1 ${x+q} ${1000-h}V1000Z`:`M${x} 1000V${1000-h}H${x+q}V1000Z`;
  if(k>.8)d+=`M${x+q/2-2} ${1000-h}V${1000-h-46}H${x+q/2+2}V${1000-h}Z`;
- for(let n=0;n<glow;n++)if(rnd()<.5&&x>clear)g+=`<rect class="glow" x="${(x+8+rnd()*(q-22)).toFixed(0)}" y="${(1000-h+14+rnd()*(h-170)).toFixed(0)}" width="6" height="9"/>`;
+ for(let n=0;n<glow;n++)if(rnd()<.5&&x>clear&&h<(min+max)/1.75)g+=`<rect class="glow" x="${(x+8+rnd()*(q-22)).toFixed(0)}" y="${(1000-h+14+rnd()*(h-170)).toFixed(0)}" width="6" height="9"/>`;
  x+=q+(rnd()<.3?rnd()*26:0)}
  return `<svg viewBox="0 0 ${w} 1000" width="${w}" height="1000"><path d="${d}"/>${g}</svg>`}
 window.CITY={B,F,far:skyline(6400,250,560,86,3,260),mid:skyline(10800,170,360,120,2,430)};

@@ -19,6 +19,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top a:hover{text-decoration:underline}
 .top.solid{background:var(--cream);color:var(--ink)}
 
+.home{position:absolute;left:clamp(1.25rem,6.5vw,6.5rem);top:.35rem;font-family:Rozha,Georgia,serif;font-size:1.35rem;font-weight:400!important;opacity:0;visibility:hidden;transition:opacity .3s}
+.named .home,.solid .home{opacity:1;visibility:visible}
 /* the street */
 .walk{height:860vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 52%,var(--s3) 90%);color:#fff;isolation:isolate;--nav:#fff}
@@ -62,7 +64,8 @@ svg text{font-family:Anek,system-ui,sans-serif}
 .doors h2,.press h2{font-size:clamp(2.7rem,7.2vw,6.2rem)}
 .room h2{font-size:clamp(2.7rem,6vw,5.1rem)}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4.5vw,4.5rem);margin-top:clamp(2.2rem,5vw,4rem)}
-.doorway{display:block;position:relative;width:100%;aspect-ratio:2/3;max-height:30rem;perspective:1100px;border:12px solid #fff;border-bottom:0;background:var(--in)}
+.doors{padding-top:clamp(4.5rem,7vw,6rem)}
+.doorway{display:block;position:relative;width:100%;aspect-ratio:2/3;max-height:min(30rem,50vh);perspective:1100px;border:12px solid #fff;border-bottom:0;background:var(--in)}
 .inside,.inside svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .leaf{position:absolute;inset:0;background:var(--leaf);transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.9,.25,1);display:grid;grid-template-rows:1fr 1.25fr;gap:7%;padding:11%}
 .leaf i{display:block;border:5px solid var(--leaf2)}
@@ -111,10 +114,15 @@ svg text{font-family:Anek,system-ui,sans-serif}
 .pick button{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:700;border:3px solid #fff;padding:.5rem 1rem;min-height:48px;line-height:1.2;text-align:left}
 .pick button[aria-checked=true]{background:#fff;color:var(--ink)}
 .reply{margin-top:1.6rem;min-height:3rem;font-size:1.2rem;font-weight:600}
+.note{margin-top:1.8rem;max-width:40rem;display:grid;gap:.6rem;justify-items:start}.note[hidden]{display:none}
+.note label{font-weight:700}
+.note textarea{width:100%;font:inherit;font-size:1.2rem;color:var(--ink);background:#fff;border:0;border-radius:0;padding:1rem}.note textarea::placeholder{color:#5b5c78}
+.note button{background:var(--ink);font-weight:700;padding:.85rem 1.4rem;min-height:48px}
 footer{background:var(--ink);color:#fff;padding:1.6rem clamp(1.25rem,5vw,3.5rem);position:relative;z-index:2;font-size:1rem}
 
 @media (max-width:820px){
   .top nav{justify-content:space-between;padding:.3rem .5rem}
+  .home{display:none}
   .top a{font-size:1rem;padding:.65rem .45rem}
   .cap{left:1.25rem;right:1.25rem;width:auto!important;top:62px;font-size:1.09rem;line-height:1.36}
   .cap p{max-width:27em}
@@ -132,7 +140,7 @@ footer{background:var(--ink);color:#fff;padding:1.6rem clamp(1.25rem,5vw,3.5rem)
   .pressgrid,.links{grid-template-columns:1fr}
   .roomgrid{display:block}.roomtext{display:contents}
   .who{position:sticky;top:50px;z-index:3;background:#124a33;padding:1rem 0 .8rem;min-height:0}.who strong{font-size:1.6rem}.roomtext .who{max-width:none}
-  .hello{min-height:92vh}
+  .hello{min-height:0;padding-bottom:5rem}
   .shot{max-width:16rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

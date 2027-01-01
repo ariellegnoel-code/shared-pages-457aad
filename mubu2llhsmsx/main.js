@@ -12,7 +12,7 @@ $('#far').innerHTML=CITY.far;$('#mid').innerHTML=CITY.mid;
 const far=$('#far svg'),mid=$('#mid svg');
 items.forEach(it=>it.ws.forEach(w=>w.t=+w.dataset.t));
 const bodies=$$('.body').map(b=>({el:b,t:+b.dataset.t})),led=$$('#led rect'),beam=$('.beam'),ray=$('.ray'),bus=$('#bus'),sofa=$('#sofa'),rope=$('#rope');
-let st='';for(let i=0;i<(innerWidth<820?34:80);i++){const a=(i*61.80339)%100,b=(i*i*3.7+i*17.3)%46;st+=(i?',':'')+`${a}vw ${b}vh 0 ${i%5?-.5:.6}px #fff`}$('#stars').style.boxShadow=st;
+let st='';for(let i=0;i<(innerWidth<820?34:80);i++){const a=(i*61.80339)%100,b=(i*i*3.7+i*17.3)%46;if(innerWidth<820?b>7&&b<42:(a<46&&b>17))continue;st+=(st?',':'')+`${a}vw ${b}vh 0 ${i%5?-.5:.6}px #fff`}$('#stars').style.boxShadow=st;
 
 /* sky, by stop */
 const SKY=[['#070b2b','#141a5c','#2a2f8c'],['#0a0d36','#1c1e6c','#3b3aa0'],['#150f48','#38208a','#6c3bb0'],['#241055','#5c2590','#a8409a'],['#33156a','#8a3192','#dd5585'],['#4a2478','#c34a80','#ff8a5c'],['#ffb070','#ffcf8f','#ffe9bf'],['#ffd983','#ffe7ad','#fff3dc']];
@@ -22,7 +22,7 @@ const at=(arr,t,k)=>{const i=Math.min(N-2,Math.floor(t)),f=t-i,g=a=>k==null?a:a[
 
 /* marquee */
 const FILMS=[['CATCHING','THE SUN'],['THE','UNCONDEMNED'],['SURVIVORS GUIDE','TO PRISON'],['OG*','THE FILM']];let film=-1,bump=0;
-function setFilm(i){if(i===film)return;film=i;[['#m1',0],['#m2',1]].forEach(([q,k])=>{const e=$(q),t=FILMS[i][k];e.textContent=t;e.setAttribute('font-size',t.length>12?40:44)})}
+function setFilm(i){if(i===film)return;film=i;[['#m1',0],['#m2',1]].forEach(([q,k])=>{const e=$(q),t=FILMS[i][k];e.textContent=t;e.setAttribute('font-size',FILMS[i][1]?(t.length>12?40:44):62);if(!k)e.setAttribute('y',FILMS[i][1]?364:392)})}
 FILMS[3]=['OG*',''];
 
 /* wall screen: bottle, headphones, voice */
@@ -61,7 +61,7 @@ function render(raw,now){
  const L=i=>still?1:clamp((raw-i+.62)/.74);
  beam.style.opacity=smooth(clamp((L(1)-.45)/.25));
  bus.setAttribute('transform',`translate(${lerp(-420,8,smooth(clamp((L(2)-.1)/.5)))} 451)`);
- ray.style.opacity=.16*clamp((L(3)-.2)*4);
+ ray.style.opacity=.5*clamp((L(3)-.2)*4);
  setFilm((Math.floor(clamp((raw-2.66)/.68,0,.999)*4)+bump)%4);
  if(items[4].vis)setLed(L(4),still?900:now);
  if(items[5].vis)bodies.forEach(b=>{const q=smooth(clamp((L(5)-b.t)/.14));if(q!==b.q){b.q=q;b.el.style.opacity=q?1:0;b.el.setAttribute('transform',`translate(0 ${(1-q)*22})`)}});
@@ -70,11 +70,12 @@ function render(raw,now){
  const nx=-smooth(clamp(t/.8))*W*1.12;$('#name').style.transform=`translate3d(${nx}px,${phone?H*.085:H*.115}px,0)`;$('#name').style.visibility=t>.82?'hidden':'visible';
  /* sunrise, then she rises */
  const sr=smooth(clamp((t-4.7)/2.3)),sd=size.sd;$('#sun').style.transform=`translate3d(${fx-sd/2}px,${lerp(base+20,phone?base-size.ph*1.06:base-size.ph*1.02,sr)}px,0)`;
- const pr=smooth(clamp((t-6.25)/.75));$('#rise').style.transform=`translate3d(${fx-size.pw/2}px,${lerp(H,base-size.ph+2,pr)}px,0)`;$('#rise').style.visibility=pr?'visible':'hidden';
+ const pr=smooth(clamp((t-6.62)/.38));$('#rise').style.transform=`translate3d(${fx-size.pw/2}px,${lerp(H,base-size.ph+2,pr)}px,0)`;$('#rise').style.visibility=pr?'visible':'hidden';
  const i=Math.round(raw),near=Math.abs(raw-i)<.33||still;
  caps.forEach((c,k)=>c.classList.toggle('show',k===i&&near));
  $('#hint').classList.toggle('gone',raw>.12);
  if(i!==cur){cur=i;dots.forEach((d,k)=>{d.classList.toggle('lit',k<=i);k===i?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current')})}
+ $('#top').classList.toggle('named',t>.8);
  nav(t)}
 let solid;
 function nav(t){const end=walk.getBoundingClientRect().bottom<=60;if(end!==solid){solid=end;$('#top').classList.toggle('solid',end)}$('#top').style.setProperty('--nav',t>5.55?'#15163a':'#fff')}
@@ -116,5 +117,7 @@ $('#copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText
 
 /* hello */
 const ASK=[['invite you to speak','Speaking'],['talk about my city','Cities'],['work on a film','Film'],['furnish a space','Banyan and Bay'],['just say hello','Hello']];
-ASK.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.textContent=a[0]+'.';b.onclick=()=>{$$('#pick button').forEach(x=>x.setAttribute('aria-checked',x===b));$('#reply').textContent=`On the finished site, this note lands with Aarti already sorted under ${a[1]}.`};$('#pick').append(b)});
+const LINES=['Our event, the date and the audience','My city, and what we are trying to fix','The film, and where it stands','The space, the size and the opening date','Hello, Aarti'];
+$('#note').onsubmit=e=>{e.preventDefault();$('#reply').textContent='This is a concept, so nothing was sent. On the finished site this note reaches Aarti, sorted by reason.'};
+ASK.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.textContent=a[0]+'.';b.onclick=()=>{$$('#pick button').forEach(x=>x.setAttribute('aria-checked',x===b));$('#note').hidden=false;$('#msg').placeholder=LINES[i];$('#reply').textContent=''};$('#pick').append(b)});
 })();
