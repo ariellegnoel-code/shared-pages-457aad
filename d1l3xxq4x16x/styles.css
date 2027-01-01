@@ -238,13 +238,14 @@ a { color: inherit; }
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--gold-bright);
-  margin: 0 0 8px;
+  margin: 0 0 14px;
 }
 
+/* The title sits midway between the label above and the line below (Arielle, 2026-12-31). Move one margin up and the other down together. */
 .hero__title {
   width: clamp(280px, 42vw, 560px);
   height: auto;
-  margin: 0 auto 14px;
+  margin: 0 auto 8px;
 }
 
 .hero__location {
@@ -256,6 +257,8 @@ a { color: inherit; }
   color: var(--gold-bright);
   margin: 0 0 22px;
 }
+
+.hero__when { color: #ffffff; }
 
 .hero__sub {
   font-family: var(--sans);
