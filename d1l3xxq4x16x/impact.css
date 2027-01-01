@@ -44,3 +44,5 @@
   .give__close { padding: 64px 24px 72px; }
 }
 @media (prefers-reduced-motion: reduce) { .charity__logo, .charity__logo img { animation: none; } }
+
+.motion--give { position: static; margin: 22px auto 0; }

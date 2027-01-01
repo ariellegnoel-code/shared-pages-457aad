@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231190048">
+<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231190537">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Giving Back · GodWave Invitational</title>
@@ -13,17 +13,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="styles.css?v=20261231h" />
-<link rel="stylesheet" href="impact.css?v=20261231c" />
+<link rel="stylesheet" href="styles.css?v=20261231k" />
+<link rel="stylesheet" href="impact.css?v=20261231k" />
 </head>
 <body class="impact">
 
 <!-- DRAFT 2026-12-31. Preview only. scripts/deploy-preview.sh does not copy this file, so it cannot go live by accident. -->
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav" id="siteNav">
   <a href="index.html#top" class="nav__mark">
-    <img decoding="async" src="assets/crest-small.webp?v=20261023a" alt="GodWave crest" />
+    <img decoding="async" src="assets/crest-small.webp?v=20261023a" alt="GodWave Invitational home" />
   </a>
-  <nav class="nav__links">
+  <nav class="nav__links" id="navLinks" aria-label="Main">
     <a href="index.html#gathering">The Gathering</a>
     <a href="index.html#tournament">The Tournament</a>
     <a href="index.html#champagne-cup">Champagne Cup</a>
@@ -31,15 +33,17 @@
     <a href="https://app.kismet.golf/event/godwave-invitational" target="_blank" rel="noopener">Sponsorship</a>
     <a href="https://forms.gle/NQnTTzMsNQ9WZR6WA" target="_blank" rel="noopener" class="btn" style="padding:10px 22px;">Request Invitation</a>
   </nav>
-  <button class="nav__toggle" id="navToggle" aria-label="Menu">
+  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
     <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M0 1H18M0 6H18M0 11H18" stroke="currentColor"/></svg>
   </button>
 </header>
 
-<main class="give" id="top">
+<main id="main" tabindex="-1">
+<div class="give" id="top">
   <div class="give__head">
     <h1><img decoding="async" class="section-title" src="assets/title-giving-back.webp?v=20261023a" alt="Giving Back" /></h1>
     <p>Three nonprofits. Tap a logo to visit its site.</p>
+    <button type="button" class="motion motion--give" data-motion aria-label="Pause moving pictures"><svg class="motion__pause" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0h3v14H1zM8 0h3v14H8z" fill="currentColor"/></svg><svg class="motion__play" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0l11 7-11 7z" fill="currentColor"/></svg></button>
   </div>
   <div class="give__grid">
       <article class="charity charity--kidsalive">
@@ -85,12 +89,13 @@
         </ul>
       </article>
   </div>
-</main>
+</div>
 
 <section class="give__close">
   <p>A percentage of proceeds from each GodWave Invitational supports selected 501(c)(3) organizations making a meaningful difference. Within 30 days following the event, we publish the donation amounts and recipient organizations.</p>
   <a href="https://app.kismet.golf/event/godwave-invitational" target="_blank" rel="noopener" class="btn btn--gold">Become a Sponsor</a>
 </section>
+</main>
 
 <footer class="footer">
   <div class="footer__inner">
@@ -100,10 +105,16 @@
       <a href="index.html#philanthropy">Philanthropy</a>
       <a href="https://forms.gle/NQnTTzMsNQ9WZR6WA" target="_blank" rel="noopener">Request Invitation</a>
     </div>
-    <p class="footer__legal">© 2026 GodWave Invitational. By invitation only.</p>
+    <div class="footer__links">
+      <a href="accessibility.html">Accessibility</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <p class="footer__legal">GodWave Invitational is an independent event. It is not affiliated with, sponsored by or endorsed by the National Football League.</p>
+    <p class="footer__legal">© 2027 GodWave Invitational. By invitation only.</p>
   </div>
 </footer>
 
-<script src="script.js?v=20261111a"></script>
+<script src="script.js?v=20261231k"></script>
 </body>
 </html>

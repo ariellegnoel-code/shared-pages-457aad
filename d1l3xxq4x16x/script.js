@@ -6,10 +6,26 @@ onScroll();
 
 // Mobile menu toggle
 const toggle = document.getElementById('navToggle');
-toggle.addEventListener('click', () => document.body.classList.toggle('menu-open'));
+const setMenu = (open) => {
+  document.body.classList.toggle('menu-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+};
+toggle.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
 document.querySelectorAll('.nav__links a').forEach((link) => {
-  link.addEventListener('click', () => document.body.classList.remove('menu-open'));
+  link.addEventListener('click', () => setMenu(false));
 });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !document.body.classList.contains('menu-open')) return;
+  setMenu(false);
+  toggle.focus();
+});
+
+// Pause button: one press stops every moving picture on the page, another starts them again.
+const motionButtons = document.querySelectorAll('[data-motion]');
+motionButtons.forEach((button) => button.addEventListener('click', () => {
+  const paused = document.body.classList.toggle('motion-paused');
+  motionButtons.forEach((b) => b.setAttribute('aria-label', paused ? 'Play moving pictures' : 'Pause moving pictures'));
+}));
 
 // Reveal-on-scroll
 const revealItems = document.querySelectorAll('.reveal');
@@ -95,7 +111,7 @@ if (galleryTrack && galleryPrev && galleryNext) {
     if (!visible) { running = false; last = 0; return; } // off screen: no work at all
     const dt = last ? Math.min(now - last, 100) / 1000 : 0;
     last = now;
-    const paused = hovering || now < holdUntil;
+    const paused = hovering || now < holdUntil || document.body.classList.contains('motion-paused');
     if (paused) {
       pos = galleryTrack.scrollLeft;
     } else {
