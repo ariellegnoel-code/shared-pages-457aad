@@ -33,6 +33,6 @@ f.reset();toast('You are on the list. Thank you, '+(d.name||'friend')+'.');retur
 function sendForm(f,msg){fetch('/',{method:'POST',body:new FormData(f)}).catch(()=>{});f.reset();toast(msg);return false}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3200)}
 
-/* videos below the first screen start when they come near, and rest when they leave */
+/* videos below the first screen start when they come on screen, and rest when they leave */
 (function(){const v=document.querySelectorAll('video[data-near]');if(!v.length)return;const go=e=>{e.preload='auto';e.play().catch(()=>{})};if(!('IntersectionObserver' in window)){v.forEach(go);return}
-const o=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting?go(x.target):x.target.pause()),{rootMargin:'500px 0px'});v.forEach(e=>o.observe(e))})();
+const o=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting?go(x.target):x.target.pause()),{threshold:.01});v.forEach(e=>o.observe(e))})();
