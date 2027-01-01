@@ -2,7 +2,8 @@
 (function(){
 const FAIL='That did not send. Please try again in a few minutes.';
 const wire=(form,kind,done)=>{if(!form)return;const said=form.querySelector('[role=status]'),btn=form.querySelector('.btn'),label=btn.textContent;let sending=false;
- const say=(t,bad)=>{said.textContent=t;said.classList.toggle('bad',!!bad)};
+ const say=(t,bad)=>{said.textContent=t;said.classList.toggle('bad',!!bad)},box=[...form.querySelectorAll('input[required]')];
+ box.forEach(x=>{x.addEventListener('invalid',()=>x.setAttribute('aria-invalid',true));x.addEventListener('input',()=>x.validity.valid&&x.removeAttribute('aria-invalid'))});
  form.addEventListener('input',()=>said.classList.contains('bad')&&say(''));
  form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;const f=new FormData(form),one=k=>String(f.get(k)||'').replace(/\s+/g,' ').trim();
   if(kind==='updates'){const w=f.getAll('topics');if(!w.length){say('Please choose at least one.',true);form.querySelector('[name=topics]').focus();return}f.delete('topics');f.set('wants',w.join(', '));f.set('subject','Website sign-up: '+w.join(', '))}

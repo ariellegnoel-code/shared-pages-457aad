@@ -22,5 +22,5 @@ const z=small?'-tall':'',go=()=>{if(asked)return;asked=true;Promise.all([tex(0,`
 new IntersectionObserver(e=>{for(const x of e){on=x.isIntersecting;if(on)go()}},{rootMargin:'60% 0px'}).observe(el);
 requestAnimationFrame(function f(now){requestAnimationFrame(f);const dt=Math.min(.1,(now-last)/1000);last=now;if(!on||!ready||document.hidden)return;const b=el.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
  const d=Math.min(devicePixelRatio||1,2),w=Math.round(el.clientWidth*d),h=Math.round(el.clientHeight*d);if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;gl.viewport(0,0,w,h)}
- T=window.__dawn??T+dt;const k=w/h,rw=Math.min(1,k/AR),rh=Math.min(1,AR/k);gl.uniform4f(ur,px*(1-rw),py*(1-rh),rw,rh);gl.uniform1f(ut,T);gl.uniform1f(ul,Math.max(0,Math.log2(2593*XW*rw/w)));gl.drawArrays(gl.TRIANGLES,0,3);cv.classList.add('ready')});
+ T=window.__dawn??T+(window.GOSHEN_STILL?0:dt);const k=w/h,rw=Math.min(1,k/AR),rh=Math.min(1,AR/k);gl.uniform4f(ur,px*(1-rw),py*(1-rh),rw,rh);gl.uniform1f(ut,T);gl.uniform1f(ul,Math.max(0,Math.log2(2593*XW*rw/w)));gl.drawArrays(gl.TRIANGLES,0,3);cv.classList.add('ready')});
 return go};
