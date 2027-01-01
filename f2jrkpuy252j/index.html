@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101012718">
+<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101013342">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yarden Iman</title>
@@ -34,11 +34,11 @@ h2{font-size:clamp(2.6rem,5.6vw,5rem)}
 .sky{z-index:-2}
 .front{z-index:1}
 .sky i,.front i{opacity:0;visibility:hidden}
-.morning{--wisp:url(img/drift-morning.webp);--bank:url(img/puff-morning.webp)}
-.noon{--wisp:url(img/drift-noon.webp);--bank:url(img/puff-noon.webp)}
-.golden{--wisp:url(img/drift-golden.webp);--bank:url(img/puff-golden.webp)}
-.orange{--wisp:url(img/drift-orange.webp);--bank:url(img/puff-orange.webp)}
-.rose{--wisp:url(img/drift-pink.webp);--bank:url(img/puff-pink.webp)}
+.morning{--wisp:url(img/cloud-morning.webp);--bank:url(img/mist-morning.webp)}
+.noon{--wisp:url(img/cloud-noon.webp);--bank:url(img/mist-noon.webp)}
+.golden{--wisp:url(img/cloud-golden.webp);--bank:url(img/mist-golden.webp)}
+.orange{--wisp:url(img/cloud-orange.webp);--bank:url(img/mist-orange.webp)}
+.rose{--wisp:url(img/cloud-pink.webp);--bank:url(img/mist-pink.webp)}
 .sky .morning{background:linear-gradient(#68bbe6 0,#b9e3f4 48%,#f7dfe8 82%,#f5c9d8 100%)}
 .sky .noon{background:linear-gradient(#06406d,#0e659b 55%,#3f8cb9)}
 .sky .golden{background:linear-gradient(#8f9fbb 0,#dfb9a3 36%,#eebd86 68%,#e0a274 100%)}
@@ -46,9 +46,9 @@ h2{font-size:clamp(2.6rem,5.6vw,5rem)}
 .sky .rose{background:linear-gradient(#fde6d6 0,#fbcfd0 42%,#f3a2b9 100%)}
 .cloud{position:absolute;left:0;width:calc(100% + var(--t));background-repeat:repeat-x;background-size:var(--t) auto;animation:drift var(--s) linear infinite;will-change:transform}
 @keyframes drift{to{transform:translate3d(calc(-1*var(--t)),0,0)}}
-.wisp{--t:1430px;--s:46s;top:0;height:430px;background-image:var(--wisp)}
-.far{--t:1500px;--s:80s;bottom:0;height:630px;background-image:var(--bank);opacity:.62}
-.near{--t:1180px;--s:38s;bottom:0;height:clamp(84px,15vh,170px);background-image:var(--bank)}
+.wisp{--t:2200px;--s:72s;top:0;height:587px;background-image:var(--wisp)}
+.far{--t:1900px;--s:100s;bottom:0;height:min(70vh,822px);background-image:var(--bank);opacity:.75}
+.near{--t:1250px;--s:42s;bottom:0;height:clamp(130px,24vh,270px);background-image:var(--bank)}
 
 /* Yarden stands in the sky, no frame: clouds pass behind and in front */
 .her{position:absolute;bottom:0;right:0;width:min(56vw,98vh);height:calc(100% + 4vh);overflow:hidden;z-index:0;
@@ -138,7 +138,7 @@ footer a{text-decoration:none;padding:.5rem 0}
   .devoted>.say{margin-top:-3rem}
   .about>.say{margin-top:-1.75rem}
   .watch>.say{margin-top:1rem}
-  .wisp{--t:900px;--s:32s;height:271px}.far{--t:960px;--s:56s;height:403px}.near{--t:720px;--s:26s;height:17vh}
+  .wisp{--t:1300px;--s:46s;height:347px}.far{--t:1200px;--s:66s;height:60vh}.near{--t:800px;--s:30s;height:24vh}
   .music .grid{grid-template-columns:1fr 1fr;margin-top:2rem}
   .pair{grid-template-columns:1fr}
   .pair p{min-height:0}
