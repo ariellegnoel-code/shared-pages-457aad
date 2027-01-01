@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231185542">
+<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231190048">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>GodWave Invitational 2027 · Invitation Only Golf in Los Angeles</title>
-<meta name="description" content="The GodWave Invitational is a private, invitation-only golf experience on Super Bowl Monday, February 15, 2027, at Mulholland Hills Country Club in Los Angeles. Leaders, athletes and culture makers gather for fellowship and philanthropy." />
+<title>GodWave Invitational 2027 · Super Bowl Monday Golf in Los Angeles</title>
+<meta name="description" content="Private, invitation-only golf on Super Bowl Monday, February 15, 2027, in Los Angeles. Leaders, athletes and entertainers gather for fellowship and philanthropy." />
 <link rel="canonical" href="https://godwavegolf.com/" />
 <meta name="theme-color" content="#0a1f14" />
 <meta property="og:type" content="website" />
@@ -23,21 +23,56 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsEvent",
-  "name": "GodWave Invitational 2027",
-  "description": "A private, invitation-only golf experience on Super Bowl Monday uniting leaders, athletes, entertainers and cultural tastemakers through fellowship and philanthropy.",
-  "startDate": "2027-02-15",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "sport": "Golf",
-  "url": "https://godwavegolf.com/",
-  "image": "https://godwavegolf.com/assets/share.jpg",
-  "location": {
-    "@type": "Place",
-    "name": "Mulholland Hills Country Club",
-    "address": { "@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US" }
-  },
-  "organizer": { "@type": "Organization", "name": "GodWave Invitational", "url": "https://godwavegolf.com/" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://godwavegolf.com/#organization",
+      "name": "GodWave Invitational",
+      "url": "https://godwavegolf.com/",
+      "logo": "https://godwavegolf.com/assets/favicon-512.png",
+      "sameAs": [
+        "https://instagram.com/godwavegolf"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://godwavegolf.com/#website",
+      "name": "GodWave Invitational",
+      "url": "https://godwavegolf.com/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://godwavegolf.com/#organization"
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://godwavegolf.com/#event",
+      "name": "GodWave Invitational 2027",
+      "description": "A private, invitation-only golf experience on Super Bowl Monday uniting leaders, athletes, entertainers and cultural tastemakers through fellowship and philanthropy.",
+      "startDate": "2027-02-15",
+      "endDate": "2027-02-15",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Golf",
+      "url": "https://godwavegolf.com/",
+      "image": [
+        "https://godwavegolf.com/assets/share.jpg"
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "Mulholland Hills Country Club",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Los Angeles",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        }
+      },
+      "organizer": {
+        "@id": "https://godwavegolf.com/#organization"
+      }
+    }
+  ]
 }
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261023d" />
@@ -50,7 +85,7 @@
 <link rel="preload" as="image" href="assets/crest-medium.webp?v=20261231d" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-bg-phone.webp?v=20261231d" media="(max-width: 600px) and (max-aspect-ratio: 3/4)" />
 <link rel="preload" as="image" href="assets/hero-bg.webp?v=20261231d" media="not all and (max-width: 600px) and (max-aspect-ratio: 3/4)" />
-<link rel="stylesheet" href="styles.css?v=20261231g" />
+<link rel="stylesheet" href="styles.css?v=20261231h" />
 </head>
 <body>
 
@@ -160,7 +195,7 @@
 <section class="ethos reveal" id="gathering">
   <div class="wrap">
     <p class="eyebrow eyebrow--dark">THE GATHERING</p>
-    <img width="1010" height="412" loading="lazy" decoding="async" class="ethos__quote" src="assets/when-two-or-more.webp?v=20261231d" alt="When two or more gather." />
+    <h2 class="h-img"><img width="1010" height="412" loading="lazy" decoding="async" class="ethos__quote" src="assets/when-two-or-more.webp?v=20261231d" alt="When two or more gather." /></h2>
     <div class="rule"></div>
     <p class="ethos__body">The GodWave Invitational is a highly curated gathering of influential leaders who move with character and purpose across culture and industry.</p>
     <p class="ethos__body">This one-day experience brings together individuals shaping business, culture, sports, and community through deep conviction and a commitment to service.</p>
@@ -190,7 +225,7 @@
   <div class="wrap">
     <div class="tournament__head reveal">
       <p class="eyebrow">THE TOURNAMENT</p>
-      <img width="1300" height="235" loading="lazy" decoding="async" class="section-title" src="assets/title-the-experience.webp?v=20261023a" alt="The Experience" />
+      <h2 class="h-img"><img width="1300" height="235" loading="lazy" decoding="async" class="section-title" src="assets/title-the-experience.webp?v=20261023a" alt="The Experience" /></h2>
       <p class="tournament__lede">Hosted at Mulholland Hills Country Club, the tournament will feature a full day of golf and friendly competition.</p>
     </div>
     <ol class="numbered reveal">
@@ -208,7 +243,7 @@
   <div class="wrap">
     <div class="tournament__head reveal">
       <p class="eyebrow">BY INVITATION ONLY</p>
-      <img width="1300" height="224" loading="lazy" decoding="async" class="section-title" src="assets/title-the-guest-list.webp?v=20261023a" alt="The Guest List" />
+      <h2 class="h-img"><img width="1300" height="224" loading="lazy" decoding="async" class="section-title" src="assets/title-the-guest-list.webp?v=20261023a" alt="The Guest List" /></h2>
       <p class="guests__lede">World-class leaders shaping culture. This is a curated community of people rooted in purpose, conviction, and service.</p>
     </div>
     <ol class="numbered reveal">
@@ -229,7 +264,7 @@
   <div class="cup__inner">
     <p class="eyebrow">Super Bowl Monday</p>
     <img width="340" height="444" loading="lazy" decoding="async" class="cup__trophy" src="assets/champagne-cup-trophy-gold.webp?v=20261106a" alt="" />
-    <img width="1916" height="266" loading="lazy" decoding="async" class="cup__title" src="assets/title-champagne-cup-script-white.webp?v=20261106a" alt="The Champagne Cup" />
+    <h2 class="h-img"><img width="1916" height="266" loading="lazy" decoding="async" class="cup__title" src="assets/title-champagne-cup-script-white.webp?v=20261106a" alt="The Champagne Cup" /></h2>
     <p class="cup__presented">Presented by <strong>Tommy Brown</strong>, ASCAP Award winner, Grammy Award-winning producer and Founder of Champagne Therapy Music Group.</p>
     <div class="rule"></div>
     <p class="cup__lede">A toast to the ones building for a higher purpose.</p>
@@ -241,7 +276,7 @@
   <div class="wrap">
     <div class="philanthropy__head">
       <p class="eyebrow">PHILANTHROPY</p>
-      <img width="1300" height="271" loading="lazy" decoding="async" class="section-title" src="assets/title-giving-back.webp?v=20261023a" alt="Giving Back" />
+      <h2 class="h-img"><img width="1300" height="271" loading="lazy" decoding="async" class="section-title" src="assets/title-giving-back.webp?v=20261023a" alt="Giving Back" /></h2>
     </div>
     <p class="philanthropy__body">A percentage of proceeds from each GodWave Invitational supports selected 501(c)(3) organizations making a meaningful difference. Within 30 days following the event, we publish the donation amounts and recipient organizations.</p>
     <!-- preview-only: impact page. The publish script removes this block until the three nonprofits confirm their amounts. -->
@@ -269,8 +304,8 @@
 <section class="family reveal" data-bg="assets/family.webp?v=20261023a">
   <div class="family__scrim"></div>
   <div class="family__inner">
-    <img width="1212" height="504" loading="lazy" decoding="async" class="section-title" src="assets/title-family-community.webp?v=20261023a" alt="Family & Community" />
-    <h2>An elite, culture-shifting gathering that feels like family.</h2>
+    <h2 class="h-img"><img width="1212" height="504" loading="lazy" decoding="async" class="section-title" src="assets/title-family-community.webp?v=20261023a" alt="Family &amp; Community" /></h2>
+    <h3>An elite, culture-shifting gathering that feels like family.</h3>
     <p>The GodWave Invitational is intentionally family-centered. Guests are encouraged to bring spouses and family members to share in an experience that celebrates leadership and community, creating a space where families belong.</p>
   </div>
 </section>
@@ -278,7 +313,7 @@
 <section class="invite reveal" id="invite">
   <svg class="hero__field" viewBox="0 0 220 90" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;opacity:.35;"><rect width="100%" height="100%" fill="url(#waveField)" /></svg>
   <div class="invite__inner">
-    <img width="1600" height="259" loading="lazy" decoding="async" class="invite__title" src="assets/title-good-golf-giving.webp?v=20261023a" alt="Good. Golf. Giving." />
+    <h2 class="h-img"><img width="1600" height="259" loading="lazy" decoding="async" class="invite__title" src="assets/title-good-golf-giving.webp?v=20261023a" alt="Good. Golf. Giving." /></h2>
     <p>Every request is reviewed personally. If you feel called to gather with us on Super Bowl Monday, tell us a little about yourself below.</p>
     <div class="invite__ctas">
       <a href="https://forms.gle/NQnTTzMsNQ9WZR6WA" target="_blank" rel="noopener" class="btn btn--dark">Request Invitation</a>

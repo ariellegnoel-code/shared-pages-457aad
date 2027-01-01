@@ -306,6 +306,9 @@ a { color: inherit; }
   margin: 0 auto 32px;
 }
 
+/* Holds a picture title so search engines and screen readers get a real heading. Adds no size of its own. */
+.h-img { margin: 0; font-size: 0; line-height: 0; }
+
 .section-title {
   width: clamp(220px, 32vw, 420px);
   height: auto;
@@ -483,7 +486,7 @@ a { color: inherit; }
   margin: 0 auto;
 }
 
-.family__inner h2 {
+.family__inner h3 {
   font-family: var(--sans);
   font-weight: 500;
   font-size: clamp(17px, 2vw, 21px);
