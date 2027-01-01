@@ -20,5 +20,5 @@ const tex=(k,src)=>GoshenPic(src).then(async i=>{await GoshenRest(()=>on);gl.act
 let on=false,ready=false,asked=false;setTimeout(()=>ready||gl.drawArrays(gl.TRIANGLES,0,3),700);const go=()=>{if(asked)return;asked=true;Promise.all([tex(0,`a/above${small||gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096?'-m':''}.webp?v=${v}`),tex(1,`a/above-sea.webp?v=${v}`)]).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))).then(()=>{ready=true}).catch(e=>console.error(e))};
 new IntersectionObserver(e=>{for(const x of e){on=x.isIntersecting;if(on)go()}},{rootMargin:'60% 0px'}).observe(el.parentNode);
 let W=0,H=0,first=true,at0=0,clock=0;requestAnimationFrame(function f(t){requestAnimationFrame(f);if(!(on||first)||!ready||document.hidden)return;first=false;const dt=Math.min(.1,(t-at0)/1000);at0=t;if(!window.GOSHEN_STILL)clock+=dt;const d=Math.min(devicePixelRatio||1,2),w=Math.round(el.offsetWidth*d*1.12),h=Math.round(el.offsetHeight*d*1.12);if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;gl.viewport(0,0,w,h)}
- gl.uniform1f(ua,w/h);gl.uniform1f(ut,(window.__sea||clock)+40);gl.uniform1f(up,small?.80:.74);gl.drawArrays(gl.TRIANGLES,0,3);cv.classList.add('ready')});
+ gl.uniform1f(ua,w/h);gl.uniform1f(ut,(window.__sea?window.__sea+40:clock+56));gl.uniform1f(up,small?.80:.74);gl.drawArrays(gl.TRIANGLES,0,3);cv.classList.add('ready')});
 return go};

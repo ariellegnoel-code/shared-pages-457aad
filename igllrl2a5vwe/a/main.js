@@ -64,7 +64,7 @@ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(e
 // the pause button shows while a moving picture is on screen, and the choice holds for the visit
 const pb=$('#still'),moving=[track,$('#why'),$('#tm')],hold=s=>{window.GOSHEN_STILL=s;pb.classList.toggle('off',s);pb.setAttribute('aria-label',s?'Play moving pictures':'Pause moving pictures')};
 try{hold(sessionStorage.goshenStill==='1')}catch(e){hold(false)}pb.onclick=()=>{hold(!window.GOSHEN_STILL);try{sessionStorage.goshenStill=window.GOSHEN_STILL?'1':'0'}catch(e){}};
-const seen=()=>{pb.hidden=(off&&moving[0].getBoundingClientRect().bottom>0)||!moving.some(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight-60&&r.bottom>innerHeight-10||r.top<innerHeight*.5&&r.bottom>innerHeight*.5})};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen);seen();
+const seen=()=>{const e=moving.find((e,i)=>{if(!i&&off)return false;const r=e.getBoundingClientRect();return Math.min(r.bottom,innerHeight)-Math.max(r.top,65)>90});pb.hidden=!e;if(e)pb.style.transform=`translateY(${Math.min(0,e.getBoundingClientRect().bottom-innerHeight)}px)`};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen);seen();
 addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{settle();if(off)return;size();target()});
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 // The camera has weight: it eases into motion and settles.
