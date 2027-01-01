@@ -10,7 +10,7 @@ const plain=src=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y({pic:i,w
 const turn=()=>line=line.then(()=>new Promise(r=>setTimeout(r,0)));
 const light=self.CSS&&CSS.supports('background-image','image-set(url("a") type("image/avif"))');
 const load=async(src,clear)=>{let a;if(await test())try{const r=await fetch(src);if(!r.ok)throw Error(src);const b=await createImageBitmap(await r.blob(),{imageOrientation:'flipY',premultiplyAlpha:clear?'premultiply':'none'});a={pic:b,w:b.width,h:b.height,done:()=>b.close()}}catch(e){}a??=await plain(src);await turn();return a};
-return(src,clear)=>light&&/a\/(day|gold|pink|blue|above)(-tall|-4k|-m)?\.webp/.test(src)?load(src.replace('.webp','.avif'),clear).catch(()=>load(src,clear)):load(src,clear)})();
+return(src,clear)=>light&&/a\/(day|gold|pink|blue|above|team)(-tall|-4k|-m)?\.webp/.test(src)?load(src.replace('.webp','.avif'),clear).catch(()=>load(src,clear)):load(src,clear)})();
 /* Photographs with depth: a slow camera moves through real-looking pictures, near ground faster than far ridges, and the sky's own clouds drift. */
 window.GoshenPhoto=function(cv,o){
 const at={alpha:false,antialias:false,preserveDrawingBuffer:!!o.keep,powerPreference:'high-performance'},g2=cv.getContext('webgl2',at),gl=g2||cv.getContext('webgl',at);if(!gl)throw Error('no webgl');

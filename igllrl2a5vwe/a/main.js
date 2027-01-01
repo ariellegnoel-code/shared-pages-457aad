@@ -63,7 +63,7 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);las
  if(sc){if(sc.draw(T,now,smx+drift(),smy,glideBy()))cv.classList.add('ready');if(n++>20){slow=slow*.95+dt*.05;if(n>70&&slow>42&&cap>1){cap*=.8;fit();n=0;slow=16}}}ui()}
 size();target();T=want;
 try{sc=GoshenPhoto(cv,{wide,tall,keep:q.has('shot'),v:GOSHEN_V})}catch(e){console.error(e);still();return}
-const boot=()=>{const s=sc.load(W/H<.92);s.first.catch(e=>{console.error(e);still()});return Promise.all([s.all,s.sky,s.full])};const ready=boot();addEventListener('resize',boot);try{const sea=GoshenSea($('#why .ph'),GOSHEN_V);if(sea)ready.then(sea)}catch(e){console.error(e)}
+const boot=()=>{const s=sc.load(W/H<.92);s.first.catch(e=>{console.error(e);still()});return Promise.all([s.all,s.sky,s.full])};const ready=boot();addEventListener('resize',boot);try{const sea=GoshenSea($('#why .ph'),GOSHEN_V);if(sea)ready.then(sea)}catch(e){console.error(e)}try{const dawn=GoshenDawn($('#tm'),GOSHEN_V);if(dawn)ready.then(dawn)}catch(e){console.error(e)}
 ui();opening(0);document.documentElement.classList.remove('op');
 window.__roll=s=>roll(s*1000);window.__shot=async(t,time,ms)=>{await ready;size();T=want=t;now=time||40;await new Promise(r=>requestAnimationFrame(()=>{sc.draw(t,now,drift(),0,glideBy());cv.classList.add('ready');ui();opening(ms||0);requestAnimationFrame(r)}))};
 if(q.has('shot'))document.documentElement.classList.add('shot');else requestAnimationFrame(frame);
