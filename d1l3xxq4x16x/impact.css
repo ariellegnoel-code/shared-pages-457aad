@@ -1,64 +1,46 @@
-/* Impact page (draft, 2026-12-31). Uses the tokens and components in styles.css. */
+/* Impact page (draft, 2026-12-31). Arielle's format: each nonprofit's logo, a quick blurb, then how far the dollar goes. Uses the tokens in styles.css. */
+.impact { background: #123228; }
 .impact .nav { background: rgba(10, 31, 20, 0.92); }
 
-.ten { position: relative; overflow: hidden; background: var(--green-950); color: var(--ivory); min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 110px 32px 72px; }
-.ten__field { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
-.ten__inner { position: relative; }
-.ten__n { display: block; font-size: clamp(150px, 31vw, 470px); font-weight: 600; letter-spacing: -0.055em; line-height: .86; color: var(--gold); font-variant-numeric: lining-nums; animation: ten-in 1.1s cubic-bezier(.2,.7,.2,1) both; }
-.ten__is { display: block; font-size: clamp(27px, 4.4vw, 62px); font-weight: 500; letter-spacing: -0.02em; margin-top: 40px; color: #fff; }
-.ten p { max-width: 560px; text-wrap: balance; margin: 22px auto 0; color: var(--ivory-dim); }
-.ten .ten__proof { margin-top: 14px; }
-.ten__proof strong { color: var(--gold-bright); font-weight: 600; }
-/* Movement only, never a fade: a stalled animation must not hide the $10. */
-@keyframes ten-in { from { transform: translateY(28px) scale(.97); } }
+.give { background: #123228; color: var(--ivory); padding: 138px 32px 104px; }
+.give__head { text-align: center; margin-bottom: 52px; }
+.give__head h1 { margin: 0; }
+.give__head p { margin: 18px 0 0; text-wrap: balance; color: var(--ivory-dim); }
+.give__grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; column-gap: 48px; }
+.charity { display: grid; grid-template-rows: subgrid; grid-row: span 4; text-align: center; }
 
-.ladder { background: #123228; color: var(--ivory); padding: 120px 0 96px; border-top: 1px solid var(--line); }
-.ladder h2, .reach h2 { font-size: clamp(28px, 3.6vw, 46px); letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
-.ladder h2 { margin-bottom: 56px; }
-.ladder__list { list-style: none; margin: 0; padding: 0; }
-.ladder__list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr); gap: 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
-.ladder__list li:last-child { border-bottom: 1px solid var(--line); }
-.ladder__n { font-size: clamp(64px, 9vw, 132px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--gold); }
-.ladder h3 { font-size: clamp(20px, 2vw, 27px); line-height: 1.3; color: #fff; }
-.ladder__list p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ivory-dim); text-align: right; }
-.ladder__note, .reach__note { font-size: 13px; text-align: center; margin: 32px 0 0; }
-.ladder__note { color: rgba(233, 225, 207, .75); }
+/* The logo pulses so people know it opens the nonprofit's site. */
+.charity__link { display: block; text-decoration: none; }
+.charity__logo { display: flex; align-items: center; justify-content: center; height: 232px; background: rgba(8, 28, 17, .55); border: 1px solid var(--gold); animation: logo-pulse 2.4s ease-in-out infinite; }
+.charity__logo img { width: auto; animation: logo-breathe 2.4s ease-in-out infinite; }
+.charity--kidsalive img { width: min(258px, 78%); }
+.charity--risinglight img { height: 168px; }
+.charity--onecollective img { width: min(250px, 76%); }
+.charity__link:hover .charity__logo, .charity__link:hover img { animation-play-state: paused; }
+.charity__link:hover .charity__logo { background: rgba(8, 28, 17, .85); }
+.charity__link:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 8px; }
+.charity__name { display: inline-block; margin-top: 24px; font-size: 20px; font-weight: 600; line-height: 1.3; color: #fff; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@keyframes logo-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(221, 192, 125, .55); } 60% { box-shadow: 0 0 0 16px rgba(221, 192, 125, 0); } 61% { box-shadow: 0 0 0 0 rgba(221, 192, 125, 0); } }
+@keyframes logo-breathe { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.07); } }
 
-.reach { background: #f3f1e9; color: var(--green-900); padding: 120px 32px; text-align: center; }
-.reach__inner { max-width: 940px; margin: 0 auto; }
-.reach__amount { display: block; margin: 30px 0 22px; font-size: clamp(76px, 15vw, 190px); font-weight: 600; letter-spacing: -0.055em; line-height: 1; color: var(--green-800); font-variant-numeric: tabular-nums; }
-.reach__range { -webkit-appearance: none; appearance: none; width: min(620px, 100%); height: 44px; margin: 0; background: linear-gradient(#9a7a2e, #9a7a2e) center / 100% 2px no-repeat; cursor: pointer; }
-.reach__range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: var(--green-800); border: 3px solid var(--gold); }
-.reach__range::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--green-800); border: 3px solid var(--gold); }
-.reach__range:focus-visible { outline: 2px solid var(--green-800); outline-offset: 6px; }
-.reach__lede { margin: 26px 0 30px; color: #4a5245; }
-.reach__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; text-align: left; min-height: 364px; align-content: start; }
-.reach__list li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 18px; align-items: center; min-height: 91px; padding: 14px 0; border-top: 1px solid rgba(154, 122, 46, .4); animation: reach-in .45s ease both; }
-.reach__list li[hidden] { display: none; }
-.reach__list b { font-size: 46px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #86681f; font-variant-numeric: tabular-nums; }
-.reach__list span { font-size: 17px; line-height: 1.35; }
-.reach__note { color: #4a5245; }
-@keyframes reach-in { from { transform: translateY(10px); } }
+.charity__blurb { margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: var(--ivory-dim); text-wrap: pretty; }
+.charity h2 { margin: 40px 0 0; padding: 0 0 18px; font-size: 18px; font-weight: 600; color: var(--gold-bright); }
+.charity__dollars { list-style: none; margin: 0; padding: 0; }
+.charity__dollars li { border-top: 1px solid var(--line); padding: 22px 0 24px; }
+.charity__dollars strong { display: block; font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--gold); }
+.charity__dollars small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ivory-dim); }
+.charity__dollars span { display: block; max-width: 280px; min-height: 50px; margin: 10px auto 0; font-size: 17px; line-height: 1.45; text-wrap: balance; }
 
-.impact .philanthropy { background: var(--green-900); padding: 110px 32px; }
-.impact .philanthropy__body { margin-bottom: 48px; }
-.impact__cta { margin-top: 48px; }
+.give__close { background: var(--green-900); border-top: 1px solid var(--line); color: var(--ivory-dim); padding: 84px 32px 92px; text-align: center; }
+.give__close p { max-width: 620px; margin: 0 auto 36px; }
 
-@media (max-width: 720px) {
-  .ten { padding: 96px 24px 56px; }
-  .ten__n { font-size: 52vw; }
-  .ten__is { font-size: 8.4vw; }
-  .impact .philanthropy { padding: 84px 24px; }
-  .impact .philanthropy .wrap { padding: 0; }
-  .ladder { padding: 84px 0 72px; }
-  .ladder .wrap { padding: 0 24px; }
-  .ladder h2 { margin-bottom: 36px; }
-  .ladder__list li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
-  .ladder__n { font-size: 84px; }
-  .ladder__list p { text-align: left; }
-  .reach { padding: 84px 24px; }
-  .reach__list { grid-template-columns: minmax(0, 1fr); min-height: 532px; }
-  .reach__list li { min-height: 76px; grid-template-columns: 104px minmax(0, 1fr); padding: 10px 0; }
-  .reach__list b { font-size: 38px; }
+@media (max-width: 900px) {
+  .give { padding: 116px 24px 56px; }
+  .give__head { margin-bottom: 40px; }
+  .give__grid { max-width: 460px; grid-template-columns: minmax(0, 1fr); row-gap: 76px; }
+  .charity { display: block; }
+  .charity__logo { height: 210px; }
+  .charity__dollars span { min-height: 0; }
+  .give__close { padding: 64px 24px 72px; }
 }
-@media (prefers-reduced-motion: reduce) { .ten__n, .reach__list li { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .charity__logo, .charity__logo img { animation: none; } }
