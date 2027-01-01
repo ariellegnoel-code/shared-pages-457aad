@@ -68,5 +68,5 @@ ui();opening(0);document.documentElement.classList.remove('op');
 window.__roll=s=>roll(s*1000);window.__shot=async(t,time,ms)=>{await ready;size();T=want=t;now=time||40;await new Promise(r=>requestAnimationFrame(()=>{sc.draw(t,now,drift(),0,glideBy());cv.classList.add('ready');ui();opening(ms||0);requestAnimationFrame(r)}))};
 if(q.has('shot'))document.documentElement.classList.add('shot');else requestAnimationFrame(frame);
 // a link such as /#who opens on that screen
-const to=location.hash&&[...nav.querySelectorAll('[data-b]')].find(a=>a.getAttribute('href')===location.hash);if(to)requestAnimationFrame(()=>to.click());
+const to=location.hash&&[...nav.querySelectorAll('[data-b]')].find(a=>a.getAttribute('href')===location.hash);if(to)requestAnimationFrame(()=>to.click());else if(location.hash==='#view')requestAnimationFrame(()=>go(5.1));
 })();
