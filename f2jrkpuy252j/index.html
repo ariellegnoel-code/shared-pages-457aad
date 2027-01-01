@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101005955">
+<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101010825">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yarden Iman</title>
@@ -17,7 +17,6 @@
 <style>
 :root{
   --ink:#0c2a44; --paper:#fff; --gold:#f5cb52;
-  --d:clamp(17rem,42vw,39rem);
   --pad:clamp(1.25rem,5vw,5rem);
 }
 *{box-sizing:border-box;margin:0}
@@ -29,28 +28,37 @@ h1,h2{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1;letter
 h2{font-size:clamp(3rem,6.4vw,5.75rem)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
 
-/* the sky: four real skies, one day */
-.sky,.sky i{position:fixed;inset:0;height:100lvh}
+/* the sky: one day, four lights. Every cloud is lifted from Yarden's own photos and Devoted art. */
+.sky,.sky i,.front,.front i{position:fixed;inset:0;height:100lvh;overflow:hidden;pointer-events:none}
 .sky{z-index:-2}
-.sky i{opacity:0;will-change:opacity}
-.sky .morning{opacity:1;background:linear-gradient(#7dc8ec 0,#c4e9f6 46%,#f6e3ea 78%,#f3c4d4 100%)}
-.sky .morning::before,.sky .noon::before{content:"";position:absolute;inset:0 0 auto;background-size:cover;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
-.sky .morning::before{height:62%;background-image:url(img/sky-morning.jpg);background-position:30% 0;filter:blur(7px);transform:scale(1.04)}
-.sky .noon{background:linear-gradient(#0a4a78,#0e659b 55%,#3f8cb9)}
-.sky .noon::before{height:58%;background-image:url(img/sky-noon.jpg);background-position:50% 0;opacity:.8}
-.sky .golden{background:linear-gradient(#8fa3bd 0,#e0bfa6 34%,#eebd86 66%,#d99a6c 100%)}
+.front{z-index:1}
+.sky i,.front i{opacity:0;visibility:hidden}
+.morning{--wisp:url(img/wisp-morning.webp);--bank:url(img/bank-morning.webp)}
+.noon{--wisp:url(img/wisp-noon.webp);--bank:url(img/bank-noon.webp)}
+.golden{--wisp:url(img/wisp-golden.webp);--bank:url(img/bank-golden.webp)}
+.night{--wisp:url(img/wisp-night.webp);--bank:url(img/bank-night.webp)}
+.sky .morning{background:linear-gradient(#68bbe6 0,#b9e3f4 48%,#f7dfe8 82%,#f5c9d8 100%)}
+.sky .noon{background:linear-gradient(#06406d,#0e659b 55%,#3f8cb9)}
+.sky .golden{background:linear-gradient(#8f9fbb 0,#dfb9a3 36%,#eebd86 68%,#e0a274 100%)}
 .sky .night{background:linear-gradient(#0a1226 0,#141d3d 60%,#2c2a52 100%)}
+.cloud{position:absolute;left:0;width:calc(100% + var(--t));background-repeat:repeat-x;background-size:var(--t) auto;animation:drift var(--s) linear infinite;will-change:transform}
+@keyframes drift{to{transform:translate3d(calc(-1*var(--t)),0,0)}}
+.wisp{--t:1500px;--s:110s;top:0;height:610px;background-image:var(--wisp)}
+.far{--t:1250px;--s:170s;bottom:0;height:72vh;background-image:var(--bank);opacity:.5}
+.near{--t:1000px;--s:75s;bottom:0;height:clamp(100px,18vh,200px);background-image:var(--bank)}
 
-/* the sun: one circle that carries each photo across the day (wide screens) */
-.sun{display:none}
-.orb{width:var(--d);aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none}
-.orb img{width:100%;height:100%;object-fit:cover}
-.pink img{object-position:50% 24%}
-.blue img{object-position:50% 46%}
-.beach img{object-position:50% 20%}
-.mic img{object-position:60% 30%}
+/* Yarden stands in the sky, no frame: clouds pass behind and in front */
+.her{position:absolute;bottom:0;right:0;width:min(56vw,98vh);height:calc(100% + 4vh);overflow:hidden;z-index:0;
+  --b:linear-gradient(#000 84%,transparent 98%);-webkit-mask:var(--b);mask:var(--b)}
+.her img{position:absolute;right:-3px;top:0;width:calc(100% + 6px);max-width:none}
+.her.left{right:auto;left:0}
+.fade img{-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.12) 8%,rgba(0,0,0,.5) 16%,#000 27%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.12) 8%,rgba(0,0,0,.5) 16%,#000 27%)}
+.pink img{top:-1vh}.blue img{top:-11vh}
+.beach{width:min(54vw,94vh)}.beach img{top:13vh;left:2vw;right:auto}
+.mic{width:min(48vw,80vh)}.mic img{top:10vh}
 
 header{position:absolute;inset:0 0 auto;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.75rem var(--pad)}
+.say,.music>*,.close>*{position:relative;z-index:2}
 header nav{display:flex;gap:1.6rem;font-weight:500}
 header nav:last-child{justify-content:flex-end}
 header a{text-decoration:none}
@@ -58,10 +66,11 @@ header nav a:hover,footer a:hover{text-decoration:underline;text-underline-offse
 .mark{font:400 clamp(1.9rem,3.2vw,2.75rem)/1 "Bodoni Moda",Didot,serif;letter-spacing:-.01em;white-space:nowrap}
 
 section{position:relative;padding:clamp(6rem,17vh,11rem) var(--pad)}
-.split{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(2rem,5vw,5rem)}
-.split>.say{flex:0 1 34rem}
+.split{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.split>.say{width:min(38vw,36rem)}
+.split.right>.say{margin-left:auto}
 .hero h1{font-size:clamp(4rem,9.2vw,8.75rem);line-height:.94}
-.hero .say{text-align:right;flex-basis:39rem}
+.hero>.say{width:min(50vw,46rem)}
 .hero h1 em{display:block}
 .hero p{font-size:1.375rem;font-weight:500;margin-top:2rem}
 .btn{display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.6rem;border-radius:99px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;background:none;color:inherit;font-family:inherit;font-size:1rem;cursor:pointer;transition:background .2s,color .2s}
@@ -71,14 +80,14 @@ section{position:relative;padding:clamp(6rem,17vh,11rem) var(--pad)}
 .light .btn:hover{background:#fff;color:#0c2a44}
 
 /* her own artwork, whole */
-/* keeps the art inside one screen */
-.devoted .say{flex:0 1 clamp(22rem,min(40vw,62vh),38rem);text-align:center}
+.devoted>.say{width:clamp(20rem,min(37vw,60vh),36rem);margin-left:clamp(0rem,5vw,6rem);text-align:center}
+.devoted .btn{background:var(--ink);border-color:var(--ink)}
 .art{width:100%;border-radius:10px;margin-bottom:1.75rem;box-shadow:0 30px 70px -30px rgba(2,28,52,.75)}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 
 .about p{font-size:clamp(1.3rem,1.9vw,1.65rem);line-height:1.5;margin-top:1.75rem;text-wrap:pretty}
 
-.watch .say{flex:0 1 44rem}
+.watch>.say{width:min(46vw,42rem)}
 .screen{position:relative;aspect-ratio:16/9;margin-top:2rem;border-radius:14px;overflow:hidden;background:#060b18;width:100%;border:0;padding:0;display:block;cursor:pointer;color:#fff}
 .screen img,.screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .screen .go{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
@@ -102,7 +111,8 @@ section{position:relative;padding:clamp(6rem,17vh,11rem) var(--pad)}
 .rec a:hover{text-decoration:underline;text-underline-offset:.3em}
 .rec span{opacity:.75}
 
-.close{padding-bottom:3rem;background:linear-gradient(transparent 0,#3b3a72 38%,#8a5788 70%,#df8f97 88%,#f6bf9f 100%)}
+.close{padding-bottom:3rem;overflow:hidden;background:linear-gradient(transparent 0,#3b3a72 38%,#8a5788 70%,#df8f97 88%,#f6bf9f 100%)}
+.close>.cloud{position:absolute;z-index:0;height:170px}
 .pair{max-width:78rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.5rem,5vw,5rem)}
 .pair h2{font-size:clamp(2.25rem,3.4vw,3rem)}
 .pair p{margin:1rem 0 1.5rem;opacity:.86;min-height:3.4em}
@@ -114,38 +124,43 @@ form button{border:0;background:#fff;color:var(--ink);font:600 1rem Figtree,sans
 footer{color:var(--ink);max-width:78rem;margin:clamp(7rem,20vh,12rem) auto 0;display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;justify-content:center;font-weight:500}
 footer a{text-decoration:none;padding:.5rem 0}
 
-@media(min-width:900px){
-  .js .orb{visibility:hidden}
-  .js .sun{display:block;position:fixed;left:0;top:0;z-index:-1;width:100px;height:100px;border-radius:50%;overflow:hidden;will-change:transform,width,height;background:var(--gold)}
-  .sun img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-}
 @media(max-width:899px){
-  :root{--d:min(82vw,30rem)}
   header{grid-template-columns:1fr;justify-items:center;padding-top:1.5rem}
   header nav{display:none}
   .mark{font-size:2.25rem}
-  .split{flex-direction:column;min-height:0;gap:2.5rem}
-  .split>.say{flex:none;width:100%;max-width:34rem}
-  .hero{flex-direction:column-reverse;padding-top:6.5rem}
-  .about{flex-direction:column-reverse}
-  .hero .say{text-align:center;flex-basis:auto}
+  .split{display:block;min-height:0;padding-top:0}
+  .split>.say,.hero>.say,.devoted>.say,.watch>.say{width:100%;max-width:34rem;margin:-4.5rem auto 0}
+  .her,.beach,.mic{position:relative;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));height:min(124vw,72svh);--b:linear-gradient(#000 78%,transparent 98%)}
+  .her.left{left:auto}
+  .pink img{top:3%}
+  .blue img{top:-9%}.beach img{top:9%;left:0}.mic img{top:4%;width:92%}
+  .fade img{-webkit-mask:none;mask:none}
+  .hero{min-height:100svh}
+  .hero>.say{text-align:center;margin-top:-3.25rem}
   .hero h1{font-size:clamp(3.6rem,18vw,6rem)}
-  .hero p{margin-top:1.4rem}
+  .hero p{margin-top:1.1rem}
+  .devoted>.say{margin-top:-3rem}
+  .about>.say{margin-top:-1.75rem}
+  .wisp{--t:900px;height:366px}.far{--t:800px;height:60vh}.near{--t:640px;height:17vh}
   .music .grid{grid-template-columns:1fr 1fr;margin-top:2rem}
   .pair{grid-template-columns:1fr}
   .pair p{min-height:0}
 }
+@media(min-width:600px) and (max-width:899px){
+  .her,.beach,.mic{width:min(100vw,60svh);margin-left:auto}
+  .beach{margin-right:auto}
+  .fade img{-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.12) 8%,rgba(0,0,0,.5) 16%,#000 27%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.12) 8%,rgba(0,0,0,.5) 16%,#000 27%)}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .orb{visibility:visible}.js .sun{display:none}
+  .cloud{animation:none}
   *{transition:none!important}
 }
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="golden"></i><i class="night"></i></div>
-<div class="sun" aria-hidden="true"><img src="img/pink.jpg" alt="" style="object-position:50% 24%"><img src="img/blue.jpg" alt="" style="object-position:50% 46%"><img src="img/beach.jpg" alt="" style="object-position:50% 20%"><img src="img/mic.jpg" alt="" style="object-position:60% 30%"></div>
+<div class="sky" aria-hidden="true"><i class="morning"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="noon"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="golden"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="night"><b class="cloud wisp"></b><b class="cloud far"></b></i></div>
+<div class="front" aria-hidden="true"><i class="morning"><b class="cloud near"></b></i><i class="noon"><b class="cloud near"></b></i><i class="golden"><b class="cloud near"></b></i><i class="night"><b class="cloud near"></b></i></div>
 
 <header>
   <nav aria-label="Sections"><a href="#devoted">Devoted</a><a href="#about">About</a><a href="#watch">Watch</a><a href="#music">Music</a></nav>
@@ -155,12 +170,12 @@ footer a{text-decoration:none;padding:.5rem 0}
 
 <main id="top">
 <section class="split hero" data-sky="0">
+  <div class="her pink fade"><img src="img/yarden-pink.webp" width="1150" height="1723" alt="Yarden Iman in a rose pink scarf, one hand raised, standing in a morning sky"></div>
   <div class="say"><h1>My life, <em>His glory</em></h1><p>Devoted, out 1/1/27</p><a class="btn" href="#devoted">See the songs</a></div>
-  <div class="orb pink"><img src="img/pink.jpg" alt="Yarden Iman in a rose pink scarf against a bright morning sky"></div>
 </section>
 
 <section class="split devoted light" id="devoted" data-sky="1">
-  <div class="orb blue"><img src="img/blue.jpg" alt="Yarden Iman looking up, a blue scarf in hand, under a deep blue sky"></div>
+  <div class="her blue fade"><img src="img/yarden-blue.webp" width="1250" height="1873" alt="Yarden Iman looking up, a blue scarf in hand, under a deep blue sky"></div>
   <div class="say">
     <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Devoted</h2>
     <img class="art" src="img/devoted-tracklist.jpg" width="1320" height="1482" alt="Yarden Iman, Devoted. 1. I'm Ready. 2. My Way. 3. I can do anything. 4. Days I prayed for.">
@@ -168,14 +183,14 @@ footer a{text-decoration:none;padding:.5rem 0}
   </div>
 </section>
 
-<section class="split about" id="about" data-sky="2">
+<section class="split right about" id="about" data-sky="2">
+  <div class="her beach left"><img src="img/yarden-beach.webp" width="942" height="1078" alt="Yarden Iman at golden hour, eyes closed, in a yellow dress and blue head wrap"></div>
   <div class="say"><h2>About Yarden</h2>
     <p>Yarden Iman is a faith-based artist who uses her music to glorify The Heavenly Father and encourage others to choose a life rooted in Christ. Her message centers on surrender &amp; change and the understanding that our past doesn’t have to define our future.</p></div>
-  <div class="orb beach"><img src="img/beach.jpg" alt="Yarden Iman at the shore at golden hour, eyes closed, in a yellow dress and blue head wrap"></div>
 </section>
 
 <section class="split watch light" id="watch" data-sky="3">
-  <div class="orb mic"><img src="img/mic.jpg" alt="Yarden Iman singing into a studio microphone in a patterned head wrap"></div>
+  <div class="her mic"><img src="img/yarden-mic.webp" width="922" height="1366" alt="Yarden Iman singing into a studio microphone in a patterned head wrap"></div>
   <div class="say"><h2>Watch</h2>
     <div id="stage"></div><ol class="reel" id="reel"></ol></div>
 </section>
@@ -183,6 +198,7 @@ footer a{text-decoration:none;padding:.5rem 0}
 <section class="music light" id="music" data-sky="3"><h2>Music</h2><div class="grid" id="grid"></div></section>
 
 <section class="close light" data-sky="3">
+  <b class="cloud near morning" aria-hidden="true"></b>
   <div class="pair">
     <div><h2>Devoted Co</h2><p>Modest fits from Yarden’s own line.</p><a class="btn" href="https://www.instagram.com/devotedco__/">See the fits</a></div>
     <div><h2>Bookings</h2><p>Invite Yarden to sing at your event.</p><a class="btn" href="https://www.instagram.com/yardeniman/">Message Yarden</a></div>
@@ -226,26 +242,18 @@ show(0,false);
 
 $('#join').onsubmit=e=>{e.preventDefault();$('#note').textContent='Sign up opens when the site goes live.'};
 
-/* one sky, one sun: everything below is a function of scroll position */
-const skies=$$('.sky i'),secs=$$('[data-sky]'),orbs=$$('.orb'),sun=$('.sun'),pics=$$('.sun img');
-const wide=matchMedia('(min-width:900px) and (prefers-reduced-motion:no-preference)');
-const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
-const disc=['#ffe9b0','#ffd35c','#f6a04d','#eef1f8'];
+/* the light follows the page: morning, noon, sunset, night, and dawn at the end */
+const secs=$$('[data-sky]'),sky=$$('.sky i'),front=$$('.front i'),last=$('.close');
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)};
+const set=(e,o)=>{e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
 function draw(){
-  const H=innerHeight,tops=secs.map(s=>s.getBoundingClientRect().top);
-  for(let k=1;k<4;k++){const i=secs.findIndex(s=>+s.dataset.sky===k);skies[k].style.opacity=ease((H*.78-tops[i])/(H*.42))}
-  if(!wide.matches)return;
-  const r=orbs.map(o=>{const b=o.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,d:b.width}});
-  let i=0;while(i<r.length-2&&r[i+1].y<H/2)i++;
-  const a=r[i],b=r[i+1],t=cl((H/2-a.y)/(b.y-a.y)),s=ease((t-.14)/.72),lift=Math.sin(Math.PI*s);
-  const d=mix(a.d,b.d,s)*(1-.62*lift),x=mix(a.x,b.x,s),y=mix(a.y,b.y,s)-lift*H*.1;
-  sun.style.width=sun.style.height=d+'px';sun.style.transform=`translate(${x-d/2}px,${y-d/2}px)`;
-  sun.style.backgroundColor=disc[s<.5?i:i+1];
-  sun.style.boxShadow=`0 0 ${90*lift}px ${30*lift}px rgba(255,226,150,${.55*lift})`;
-  pics.forEach((p,n)=>p.style.opacity=n===i?1-ease(s/.42):n===i+1?ease((s-.58)/.42):0);
+  const H=innerHeight,top=secs.map(s=>s.getBoundingClientRect().top);
+  const o=[0,1,2,3].map(k=>k?ease((H*.78-top[secs.findIndex(s=>+s.dataset.sky===k)])/(H*.42)):1);
+  const dawn=1-ease((H*.9-last.getBoundingClientRect().top)/(H*.5));
+  for(let k=0;k<4;k++){const over=k<3?o[k+1]:0;set(sky[k],over>.996?0:o[k]);set(front[k],o[k]*(1-over)*(k===3?dawn:1))}
 }
 let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);wide.addEventListener('change',ask);draw();
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);draw();
 </script>
 </body>
 </html>
