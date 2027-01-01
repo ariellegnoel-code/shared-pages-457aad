@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101010825">
+<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101012718">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yarden Iman</title>
-<meta name="description" content="Faith-based artist Yarden Iman. Devoted, 1/1/27.">
+<meta name="description" content="Faith-based artist Yarden Iman. Devoted album, releasing 1/1/27.">
 <meta property="og:title" content="Yarden Iman">
-<meta property="og:description" content="My life, His glory. Devoted, 1/1/27.">
+<meta property="og:description" content="Devoted album, releasing 1/1/27">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ariellegnoel-code.github.io/shared-pages-457aad/f2jrkpuy252j/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a9dcf1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0c2a44; --paper:#fff; --gold:#f5cb52;
@@ -21,31 +21,34 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:#0b5c8f;overflow-x:hidden}
+body{font:300 1.125rem/1.65 Jost,"Century Gothic",system-ui,sans-serif;color:var(--ink);background:#0b5c8f;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:clamp(3rem,6.4vw,5.75rem)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+h1,h2{font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-family:Italiana,Didot,serif;text-transform:uppercase;letter-spacing:.02em}
+h2{font-size:clamp(2.6rem,5.6vw,5rem)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
 
-/* the sky: one day, four lights. Every cloud is lifted from Yarden's own photos and Devoted art. */
+/* the sky: one day, five lights, with clouds that float by */
 .sky,.sky i,.front,.front i{position:fixed;inset:0;height:100lvh;overflow:hidden;pointer-events:none}
 .sky{z-index:-2}
 .front{z-index:1}
 .sky i,.front i{opacity:0;visibility:hidden}
-.morning{--wisp:url(img/wisp-morning.webp);--bank:url(img/bank-morning.webp)}
-.noon{--wisp:url(img/wisp-noon.webp);--bank:url(img/bank-noon.webp)}
-.golden{--wisp:url(img/wisp-golden.webp);--bank:url(img/bank-golden.webp)}
-.night{--wisp:url(img/wisp-night.webp);--bank:url(img/bank-night.webp)}
+.morning{--wisp:url(img/drift-morning.webp);--bank:url(img/puff-morning.webp)}
+.noon{--wisp:url(img/drift-noon.webp);--bank:url(img/puff-noon.webp)}
+.golden{--wisp:url(img/drift-golden.webp);--bank:url(img/puff-golden.webp)}
+.orange{--wisp:url(img/drift-orange.webp);--bank:url(img/puff-orange.webp)}
+.rose{--wisp:url(img/drift-pink.webp);--bank:url(img/puff-pink.webp)}
 .sky .morning{background:linear-gradient(#68bbe6 0,#b9e3f4 48%,#f7dfe8 82%,#f5c9d8 100%)}
 .sky .noon{background:linear-gradient(#06406d,#0e659b 55%,#3f8cb9)}
 .sky .golden{background:linear-gradient(#8f9fbb 0,#dfb9a3 36%,#eebd86 68%,#e0a274 100%)}
-.sky .night{background:linear-gradient(#0a1226 0,#141d3d 60%,#2c2a52 100%)}
+.sky .orange{background:linear-gradient(#f58d42 0,#f9b47c 38%,#fdddc0 72%,#fff3e8 100%)}
+.sky .rose{background:linear-gradient(#fde6d6 0,#fbcfd0 42%,#f3a2b9 100%)}
 .cloud{position:absolute;left:0;width:calc(100% + var(--t));background-repeat:repeat-x;background-size:var(--t) auto;animation:drift var(--s) linear infinite;will-change:transform}
 @keyframes drift{to{transform:translate3d(calc(-1*var(--t)),0,0)}}
-.wisp{--t:1500px;--s:110s;top:0;height:610px;background-image:var(--wisp)}
-.far{--t:1250px;--s:170s;bottom:0;height:72vh;background-image:var(--bank);opacity:.5}
-.near{--t:1000px;--s:75s;bottom:0;height:clamp(100px,18vh,200px);background-image:var(--bank)}
+.wisp{--t:1430px;--s:46s;top:0;height:430px;background-image:var(--wisp)}
+.far{--t:1500px;--s:80s;bottom:0;height:630px;background-image:var(--bank);opacity:.62}
+.near{--t:1180px;--s:38s;bottom:0;height:clamp(84px,15vh,170px);background-image:var(--bank)}
 
 /* Yarden stands in the sky, no frame: clouds pass behind and in front */
 .her{position:absolute;bottom:0;right:0;width:min(56vw,98vh);height:calc(100% + 4vh);overflow:hidden;z-index:0;
@@ -53,30 +56,26 @@ h2{font-size:clamp(3rem,6.4vw,5.75rem)}
 .her img{position:absolute;right:-3px;top:0;width:calc(100% + 6px);max-width:none}
 .her.left{right:auto;left:0}
 .fade img{-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.12) 8%,rgba(0,0,0,.5) 16%,#000 27%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.12) 8%,rgba(0,0,0,.5) 16%,#000 27%)}
-.pink img{top:-1vh}.blue img{top:-11vh}
+.pink{width:min(66vw,104vh);--b:linear-gradient(#000 89%,transparent 99%)}.pink img{top:-7vh}.blue img{top:-11vh}
 .beach{width:min(54vw,94vh)}.beach img{top:13vh;left:2vw;right:auto}
-.mic{width:min(48vw,80vh)}.mic img{top:10vh}
+.mic{width:min(52vw,84vh)}.mic img{top:9vh}
 
-header{position:absolute;inset:0 0 auto;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.75rem var(--pad)}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1.75rem var(--pad)}
 .say,.music>*,.close>*{position:relative;z-index:2}
-header nav{display:flex;gap:1.6rem;font-weight:500}
-header nav:last-child{justify-content:flex-end}
+header nav{display:flex;gap:2rem;font-weight:400;font-size:.9375rem;letter-spacing:.12em;text-transform:uppercase}
 header a{text-decoration:none}
 header nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.35em}
-.mark{font:400 clamp(1.9rem,3.2vw,2.75rem)/1 "Bodoni Moda",Didot,serif;letter-spacing:-.01em;white-space:nowrap}
 
 section{position:relative;padding:clamp(6rem,17vh,11rem) var(--pad)}
 .split{min-height:100vh;min-height:100svh;display:flex;align-items:center}
 .split>.say{width:min(38vw,36rem)}
 .split.right>.say{margin-left:auto}
-.hero h1{font-size:clamp(4rem,9.2vw,8.75rem);line-height:.94}
-.hero>.say{width:min(50vw,46rem)}
-.hero h1 em{display:block}
-.hero p{font-size:1.375rem;font-weight:500;margin-top:2rem}
-.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.6rem;border-radius:99px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;background:none;color:inherit;font-family:inherit;font-size:1rem;cursor:pointer;transition:background .2s,color .2s}
-.hero .btn{margin-top:1.1rem;background:var(--ink);border-color:var(--ink);color:#fff}
-.hero .btn:hover{background:#0b5c8f}
+.hero>.say{width:min(45vw,86vh)}
+.hero svg{display:block;width:100%;fill:currentColor}
+.hero p{font-size:clamp(1.25rem,1.9vw,1.75rem);letter-spacing:.03em;margin-top:2.25rem}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.6rem;border-radius:99px;border:1px solid currentColor;text-decoration:none;font-weight:400;letter-spacing:.06em;background:none;color:inherit;font-family:inherit;font-size:1rem;cursor:pointer;transition:background .2s,color .2s}
 .light{color:#fff}
+.btn:hover{background:var(--ink);color:#fff}
 .light .btn:hover{background:#fff;color:#0c2a44}
 
 /* her own artwork, whole */
@@ -94,40 +93,38 @@ section{position:relative;padding:clamp(6rem,17vh,11rem) var(--pad)}
 .screen:hover .go{transform:scale(1.08)}
 .go svg{width:1.7rem;fill:var(--ink);margin-left:.3rem}
 .reel{list-style:none;padding:0;margin-top:1rem}
-.reel button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:.7rem 0;border-bottom:1px solid #ffffff2e;font-size:1.125rem;opacity:.78}
-.reel button:hover,.reel [aria-current=true]{opacity:1}
-.reel [aria-current=true]{color:var(--gold)}
-.reel button:focus-visible{outline:3px solid var(--gold)}
+.reel button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:.7rem 0;border-bottom:1px solid #0c2a4433;font-size:1.1875rem}
+.reel button:hover{border-color:var(--ink)}
+.reel [aria-current=true]{font-weight:500;border-color:var(--ink)}
+.reel button:focus-visible{outline:3px solid var(--ink)}
 
 .music .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,2.4vw,2.25rem);margin-top:3rem;max-width:78rem;margin-inline:auto}
 .music h2,.close h2{max-width:78rem;margin-inline:auto}
-.cover{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#1d274b}
+.cover{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f9d5c6}
 .cover img{width:100%;height:100%;object-fit:cover}
 .cover button{position:absolute;right:.7rem;bottom:.7rem;width:3rem;height:3rem;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer}
 .cover button svg{width:1.05rem;fill:var(--ink)}
 .cover button .ps{display:none}.cover.on .ps{display:block!important}.cover.on .pl{display:none}
 .cover.on button{background:var(--gold)}
-.rec a{display:block;text-decoration:none;font-weight:600;margin-top:.85rem;line-height:1.35}
+.rec a{display:block;text-decoration:none;font-weight:500;margin-top:.85rem;line-height:1.35}
 .rec a:hover{text-decoration:underline;text-underline-offset:.3em}
-.rec span{opacity:.75}
 
-.close{padding-bottom:3rem;overflow:hidden;background:linear-gradient(transparent 0,#3b3a72 38%,#8a5788 70%,#df8f97 88%,#f6bf9f 100%)}
-.close>.cloud{position:absolute;z-index:0;height:170px}
+.close{padding-bottom:3rem}
 .pair{max-width:78rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.5rem,5vw,5rem)}
 .pair h2{font-size:clamp(2.25rem,3.4vw,3rem)}
-.pair p{margin:1rem 0 1.5rem;opacity:.86;min-height:3.4em}
-form{display:flex;border:1.5px solid #fff;border-radius:99px;overflow:hidden}
-form:focus-within{outline:3px solid var(--gold);outline-offset:3px}
-input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;padding:.7rem 0 .7rem 1.4rem;outline:0}
-input::placeholder{color:#ffffffb8}
-form button{border:0;background:#fff;color:var(--ink);font:600 1rem Figtree,sans-serif;padding:0 1.4rem;min-height:3rem;cursor:pointer}
-footer{color:var(--ink);max-width:78rem;margin:clamp(7rem,20vh,12rem) auto 0;display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;justify-content:center;font-weight:500}
+.pair p{margin:1rem 0 1.5rem;min-height:3.4em}
+form{display:flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+form:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+input{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;padding:.7rem 0 .7rem 1.4rem;outline:0}
+input::placeholder{color:#0c2a44c4}
+form button{border:0;background:var(--ink);color:#fff;font:400 1rem Jost,sans-serif;letter-spacing:.06em;padding:0 1.4rem;min-height:3rem;cursor:pointer}
+footer{color:var(--ink);max-width:78rem;margin:clamp(7rem,20vh,12rem) auto 0;display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;justify-content:center;font-weight:400}
 footer a{text-decoration:none;padding:.5rem 0}
 
 @media(max-width:899px){
-  header{grid-template-columns:1fr;justify-items:center;padding-top:1.5rem}
-  header nav{display:none}
-  .mark{font-size:2.25rem}
+  header{justify-content:center;padding-top:1.4rem}
+  header nav{gap:clamp(1rem,5vw,2rem);font-size:.875rem;letter-spacing:.08em}
+  header nav:last-child{display:none}
   .split{display:block;min-height:0;padding-top:0}
   .split>.say,.hero>.say,.devoted>.say,.watch>.say{width:100%;max-width:34rem;margin:-4.5rem auto 0}
   .her,.beach,.mic{position:relative;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));height:min(124vw,72svh);--b:linear-gradient(#000 78%,transparent 98%)}
@@ -136,12 +133,12 @@ footer a{text-decoration:none;padding:.5rem 0}
   .blue img{top:-9%}.beach img{top:9%;left:0}.mic img{top:4%;width:92%}
   .fade img{-webkit-mask:none;mask:none}
   .hero{min-height:100svh}
-  .hero>.say{text-align:center;margin-top:-3.25rem}
-  .hero h1{font-size:clamp(3.6rem,18vw,6rem)}
-  .hero p{margin-top:1.1rem}
+  .hero>.say{width:min(80vw,46svh);margin-top:-3.25rem}
+  .hero p{margin-top:1.1rem;font-size:clamp(1.05rem,4.9vw,1.5rem);white-space:nowrap}
   .devoted>.say{margin-top:-3rem}
   .about>.say{margin-top:-1.75rem}
-  .wisp{--t:900px;height:366px}.far{--t:800px;height:60vh}.near{--t:640px;height:17vh}
+  .watch>.say{margin-top:1rem}
+  .wisp{--t:900px;--s:32s;height:271px}.far{--t:960px;--s:56s;height:403px}.near{--t:720px;--s:26s;height:17vh}
   .music .grid{grid-template-columns:1fr 1fr;margin-top:2rem}
   .pair{grid-template-columns:1fr}
   .pair p{min-height:0}
@@ -159,19 +156,18 @@ footer a{text-decoration:none;padding:.5rem 0}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i class="morning"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="noon"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="golden"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="night"><b class="cloud wisp"></b><b class="cloud far"></b></i></div>
-<div class="front" aria-hidden="true"><i class="morning"><b class="cloud near"></b></i><i class="noon"><b class="cloud near"></b></i><i class="golden"><b class="cloud near"></b></i><i class="night"><b class="cloud near"></b></i></div>
+<div class="sky" aria-hidden="true"><i class="morning"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="noon"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="golden"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="orange"><b class="cloud wisp"></b><b class="cloud far"></b></i><i class="rose"><b class="cloud wisp"></b><b class="cloud far"></b></i></div>
+<div class="front" aria-hidden="true"><i class="morning"><b class="cloud near"></b></i><i class="noon"><b class="cloud near"></b></i><i class="golden"><b class="cloud near"></b></i><i class="orange"><b class="cloud near"></b></i><i class="rose"><b class="cloud near"></b></i></div>
 
 <header>
   <nav aria-label="Sections"><a href="#devoted">Devoted</a><a href="#about">About</a><a href="#watch">Watch</a><a href="#music">Music</a></nav>
-  <a class="mark" href="#top">Yarden Iman</a>
   <nav aria-label="Listen"><a href="https://open.spotify.com/artist/7qLLFUVCCsLZGxb8VgQR90">Spotify</a><a href="https://music.apple.com/us/artist/yarden-iman/1551273552">Apple Music</a><a href="https://www.youtube.com/@yardeniman376">YouTube</a></nav>
 </header>
 
 <main id="top">
 <section class="split hero" data-sky="0">
   <div class="her pink fade"><img src="img/yarden-pink.webp" width="1150" height="1723" alt="Yarden Iman in a rose pink scarf, one hand raised, standing in a morning sky"></div>
-  <div class="say"><h1>My life, <em>His glory</em></h1><p>Devoted, out 1/1/27</p><a class="btn" href="#devoted">See the songs</a></div>
+  <div class="say"><h1><svg viewBox="0 0 1725 866" role="img" aria-label="Yarden Iman"><path d="M2.0 2.0L36.0 2.0L154.0 216.0L154.0 392.0L123.0 392.0L123.0 223.0ZM135.4 221.7L139.9 216.5L144.3 211.1L148.6 205.3L152.9 199.3L157.1 193.0L161.2 186.5L165.2 179.8L169.2 173.0L173.1 166.0L176.9 158.9L180.7 151.7L184.4 144.4L188.0 137.0L191.5 129.7L195.0 122.3L198.4 115.0L201.7 107.7L205.0 100.5L208.2 93.4L211.4 86.4L214.5 79.6L217.5 72.9L220.5 66.5L223.4 60.3L226.3 54.3L229.1 48.6L231.0 44.7L233.0 40.8L235.0 37.1L237.1 33.6L239.3 30.2L241.6 26.9L243.9 23.9L246.3 20.9L248.8 18.2L251.3 15.6L253.9 13.2L256.7 11.0L259.5 9.0L262.4 7.3L265.4 5.8L268.5 4.5L271.8 3.6L275.1 2.9L278.4 2.6L281.9 2.6L285.3 3.0L288.8 3.7L292.2 4.8L295.6 6.3L299.0 8.2L302.0 10.2L294.0 21.8L291.5 20.0L289.2 18.6L287.0 17.5L284.9 16.6L282.7 16.0L280.6 15.5L278.4 15.2L276.2 15.2L274.0 15.3L271.7 15.6L269.3 16.2L266.9 16.9L264.5 18.0L262.1 19.2L259.6 20.7L257.1 22.4L254.7 24.4L252.2 26.6L249.8 29.0L247.5 31.6L245.2 34.4L243.0 37.4L240.8 40.7L238.8 44.1L236.8 47.6L234.9 51.4L232.1 57.1L229.3 63.0L226.4 69.2L223.5 75.7L220.4 82.3L217.4 89.1L214.2 96.1L211.0 103.2L207.8 110.5L204.4 117.8L201.0 125.1L197.6 132.6L194.0 140.0L190.4 147.4L186.7 154.7L183.0 162.1L179.1 169.3L175.2 176.4L171.2 183.4L167.1 190.2L162.9 196.8L158.6 203.2L154.3 209.4L149.8 215.4L145.3 221.0L140.6 226.3ZM369.0 2.0L378.0 2.0L529.0 392.0L495.0 392.0L360.0 42.0ZM375.6 2.0L363.6 29.2L349.5 61.2L335.4 93.2L321.4 125.3L307.3 157.3L293.2 189.3L279.1 221.3L265.0 253.3L261.4 261.8L258.4 270.1L255.9 278.3L254.0 286.3L252.5 294.1L251.6 301.7L251.1 309.1L251.2 316.2L251.6 323.1L252.5 329.7L253.8 336.0L255.5 341.9L257.6 347.6L260.0 352.8L262.8 357.8L265.9 362.3L269.3 366.4L273.0 370.2L277.0 373.5L281.3 376.4L285.8 378.9L290.5 381.0L295.5 382.6L300.7 383.7L306.2 384.4L311.9 384.5L318.8 384.0L325.4 382.7L331.7 380.7L337.7 377.9L343.5 374.5L349.0 370.5L354.4 365.9L359.5 360.7L364.4 355.1L369.1 349.0L373.6 342.5L377.9 335.7L382.0 328.6L385.9 321.3L389.6 313.8L393.1 306.2L396.5 298.6L399.8 291.0L402.8 283.4L405.8 276.0L408.6 268.7L411.3 261.7L413.9 254.9L416.4 248.5L418.9 242.4L421.3 236.8L423.0 233.2L424.7 229.9L426.4 226.6L428.2 223.4L430.0 220.2L431.9 217.2L433.8 214.2L435.8 211.3L437.8 208.5L439.9 205.7L442.0 203.0L444.1 200.4L446.3 197.8L448.5 195.3L450.8 192.8L453.0 190.3L455.3 187.9L457.7 185.6L460.1 183.3L462.5 181.0L464.9 178.8L467.3 176.6L469.8 174.5L472.3 172.4L474.7 170.3L477.3 168.2L486.7 179.8L484.2 181.9L481.6 183.9L479.0 185.9L476.4 187.8L473.8 189.7L471.3 191.6L468.7 193.5L466.2 195.4L463.6 197.3L461.1 199.3L458.6 201.2L456.1 203.2L453.7 205.2L451.3 207.3L448.9 209.4L446.6 211.6L444.3 213.9L442.1 216.3L439.9 218.8L437.8 221.4L435.8 224.0L433.8 226.8L431.9 229.7L430.1 232.8L428.3 236.0L426.7 239.2L424.4 244.7L422.1 250.7L419.6 257.1L417.1 263.9L414.5 270.9L411.8 278.3L408.9 285.8L405.9 293.5L402.8 301.3L399.5 309.1L396.1 316.9L392.4 324.6L388.5 332.2L384.5 339.6L380.2 346.7L375.6 353.6L370.8 360.2L365.6 366.3L360.2 372.0L354.4 377.2L348.3 381.8L341.8 385.7L334.9 388.9L327.7 391.3L320.0 392.9L312.1 393.5L305.5 393.3L299.2 392.5L293.2 391.2L287.3 389.2L281.8 386.8L276.6 383.8L271.8 380.3L267.2 376.3L263.1 371.9L259.3 367.1L255.9 361.9L253.0 356.4L250.4 350.4L248.3 344.2L246.5 337.7L245.3 330.8L244.5 323.7L244.1 316.4L244.2 308.8L244.8 301.0L245.9 293.0L247.5 284.9L249.5 276.5L252.2 268.0L255.3 259.4L259.0 250.7L273.2 218.7L287.3 186.7L301.5 154.7L315.6 122.7L329.8 90.8L344.0 58.8L358.1 26.8L369.1 2.0ZM550.0 2.0L581.0 2.0L581.0 392.0L550.0 392.0ZM577.0 2.0L587.6 2.0L598.2 2.0L608.9 2.0L619.5 2.0L630.1 2.0L640.8 2.0L651.4 2.0L662.0 2.0L675.0 2.1L687.4 2.6L699.3 3.3L710.7 4.4L721.5 5.7L731.9 7.4L741.9 9.3L751.3 11.6L760.3 14.2L768.9 17.2L777.0 20.5L784.8 24.2L792.1 28.2L798.9 32.7L805.4 37.5L811.3 42.7L816.8 48.4L821.8 54.4L826.2 60.9L830.1 67.6L833.4 74.8L836.1 82.2L838.3 89.8L839.8 97.7L840.7 105.8L841.0 114.2L840.5 124.7L839.0 134.8L836.7 144.3L833.4 153.3L829.4 161.6L824.7 169.3L819.3 176.3L813.5 182.6L807.2 188.4L800.5 193.6L793.6 198.2L786.4 202.4L779.0 206.2L771.5 209.6L763.9 212.7L756.2 215.6L748.4 218.2L740.7 220.6L733.0 222.9L725.4 225.1L717.9 227.2L710.5 229.3L703.3 231.3L696.4 233.4L689.7 235.5L683.4 237.8L678.8 239.5L674.3 241.3L669.7 243.1L665.2 245.0L660.6 246.9L656.1 248.9L651.7 251.0L647.3 253.1L642.9 255.2L638.6 257.5L634.3 259.8L630.1 262.2L626.0 264.6L621.9 267.1L618.0 269.7L614.1 272.4L610.3 275.1L606.6 278.0L603.0 280.9L599.5 283.9L596.2 286.9L593.0 290.1L589.9 293.4L586.9 296.7L584.1 300.2L581.4 303.8L576.6 300.2L579.4 296.5L582.3 292.9L585.4 289.3L588.6 285.9L591.9 282.5L595.3 279.2L598.9 276.0L602.5 272.9L606.3 269.9L610.2 267.0L614.1 264.1L618.2 261.3L622.3 258.7L626.5 256.0L630.7 253.5L635.1 251.0L639.4 248.6L643.9 246.3L648.4 244.1L652.9 241.9L657.5 239.8L662.0 237.7L666.7 235.8L671.3 233.9L675.9 232.0L680.6 230.2L687.0 227.9L693.7 225.5L700.6 222.9L707.5 220.3L714.6 217.6L721.8 214.7L729.0 211.7L736.1 208.5L743.1 205.2L750.1 201.6L756.8 197.9L763.3 193.9L769.5 189.8L775.3 185.4L780.8 180.9L785.9 176.1L790.6 171.2L794.7 166.0L798.4 160.7L801.7 155.1L804.4 149.3L806.7 143.1L808.5 136.6L809.9 129.6L810.7 122.1L811.0 113.8L810.9 107.6L810.4 101.5L809.7 95.5L808.7 89.7L807.3 84.0L805.6 78.5L803.5 73.1L801.0 67.8L798.1 62.6L794.7 57.6L790.8 52.6L786.4 47.7L781.4 43.0L775.9 38.5L769.7 34.2L763.0 30.1L755.6 26.3L747.6 22.8L739.0 19.6L729.8 16.8L720.0 14.4L709.6 12.3L698.6 10.7L687.0 9.5L674.8 8.7L662.0 8.5L651.4 8.5L640.8 8.5L630.1 8.5L619.5 8.5L608.9 8.5L598.2 8.5L587.6 8.5L577.0 8.5ZM657.6 200.5L662.6 200.1L667.6 199.8L672.6 199.9L677.6 200.2L682.6 200.9L687.5 201.8L692.4 203.1L697.4 204.6L702.3 206.6L707.2 208.8L712.2 211.4L717.1 214.3L721.9 217.6L726.8 221.2L731.6 225.2L736.4 229.5L741.2 234.2L746.0 239.2L750.7 244.5L755.4 250.2L760.1 256.3L764.7 262.7L769.3 269.5L773.9 276.6L778.4 284.1L782.9 292.0L787.6 300.7L792.3 309.1L797.2 317.5L802.2 325.7L807.3 333.8L812.7 341.7L818.2 349.4L823.9 356.9L829.8 364.2L836.0 371.3L842.4 378.1L849.0 384.7L855.9 390.9L863.0 396.8L870.5 402.4L878.2 407.7L886.2 412.5L894.6 417.0L903.3 421.0L912.3 424.5L921.7 427.6L931.4 430.2L941.5 432.3L951.9 433.8L962.8 434.7L974.1 435.0L982.5 434.9L990.8 434.7L998.9 434.3L1006.8 433.8L1014.5 433.1L1021.9 432.3L1029.3 431.3L1036.4 430.2L1043.3 428.9L1050.1 427.5L1056.7 425.9L1063.1 424.2L1069.4 422.3L1075.5 420.2L1081.4 418.1L1087.2 415.7L1092.8 413.2L1098.3 410.6L1103.6 407.8L1108.8 404.9L1113.7 401.8L1118.6 398.6L1123.2 395.2L1127.8 391.6L1132.1 388.0L1136.3 384.2L1139.7 387.8L1135.4 391.8L1131.1 395.6L1126.5 399.4L1121.9 403.1L1117.1 406.6L1112.1 410.1L1107.0 413.5L1101.7 416.8L1096.2 419.9L1090.6 422.9L1084.8 425.8L1078.8 428.6L1072.6 431.2L1066.2 433.7L1059.7 436.0L1052.9 438.1L1045.9 440.1L1038.8 441.9L1031.4 443.5L1023.8 444.9L1016.0 446.1L1008.0 447.2L999.8 448.0L991.4 448.5L982.8 448.9L973.9 449.0L962.1 448.7L950.5 447.9L939.2 446.5L928.3 444.6L917.7 442.1L907.4 439.2L897.4 435.8L887.7 431.9L878.3 427.6L869.2 422.8L860.4 417.6L851.9 412.0L843.6 406.1L835.7 399.8L828.0 393.1L820.6 386.1L813.5 378.9L806.6 371.3L800.0 363.5L793.7 355.5L787.6 347.3L781.8 338.9L776.2 330.3L770.9 321.6L765.8 312.8L761.1 304.0L756.8 296.6L752.7 289.4L748.7 282.5L744.7 275.9L740.8 269.6L736.9 263.7L733.2 258.0L729.4 252.7L725.7 247.7L722.0 243.0L718.4 238.6L714.7 234.5L711.1 230.7L707.4 227.2L703.7 224.0L699.9 221.1L696.2 218.5L692.3 216.2L688.4 214.2L684.4 212.5L680.3 211.2L676.1 210.1L671.9 209.5L667.5 209.1L663.1 209.1L658.4 209.5ZM860.0 2.0L891.0 2.0L891.0 332.0L860.0 332.0ZM887.0 2.0L895.2 2.0L903.5 2.0L911.8 2.0L920.0 2.0L928.2 2.0L936.5 2.0L944.8 2.0L953.0 2.0L967.6 2.3L981.6 3.2L995.0 4.6L1007.9 6.7L1020.1 9.2L1031.9 12.3L1043.1 16.0L1053.8 20.1L1064.0 24.8L1073.7 30.0L1082.8 35.7L1091.5 41.9L1099.6 48.6L1107.2 55.7L1114.3 63.3L1120.8 71.3L1126.7 79.6L1132.1 88.4L1136.8 97.4L1140.9 106.8L1144.4 116.4L1147.3 126.3L1149.6 136.3L1151.2 146.4L1152.2 156.7L1152.5 167.0L1152.2 177.3L1151.2 187.6L1149.6 197.7L1147.3 207.7L1144.4 217.6L1140.9 227.2L1136.8 236.6L1132.1 245.6L1126.7 254.4L1120.8 262.7L1114.3 270.7L1107.2 278.3L1099.6 285.4L1091.5 292.1L1082.8 298.3L1073.7 304.0L1064.0 309.2L1053.8 313.9L1043.1 318.0L1031.9 321.7L1020.1 324.8L1007.9 327.3L995.0 329.4L981.6 330.8L967.6 331.7L953.0 332.0L944.8 332.0L936.5 332.0L928.2 332.0L920.0 332.0L911.8 332.0L903.5 332.0L895.2 332.0L887.0 332.0L887.0 325.5L895.2 325.5L903.5 325.5L911.8 325.5L920.0 325.5L928.2 325.5L936.5 325.5L944.8 325.5L953.0 325.5L967.3 325.1L980.9 323.9L993.9 322.0L1006.2 319.5L1017.8 316.2L1028.7 312.4L1039.0 308.0L1048.5 303.0L1057.4 297.7L1065.6 291.8L1073.2 285.6L1080.1 279.1L1086.4 272.2L1092.0 265.1L1097.1 257.7L1101.7 250.1L1105.7 242.3L1109.2 234.4L1112.2 226.3L1114.8 218.1L1116.9 209.8L1118.6 201.4L1119.9 192.9L1120.8 184.3L1121.3 175.7L1121.5 167.0L1121.3 158.3L1120.8 149.7L1119.9 141.1L1118.6 132.6L1116.9 124.2L1114.8 115.9L1112.2 107.7L1109.2 99.6L1105.7 91.7L1101.7 83.9L1097.1 76.3L1092.0 68.9L1086.4 61.8L1080.1 54.9L1073.2 48.4L1065.6 42.2L1057.4 36.3L1048.5 31.0L1039.0 26.0L1028.7 21.6L1017.8 17.8L1006.2 14.5L993.9 12.0L980.9 10.1L967.3 8.9L953.0 8.5L944.8 8.5L936.5 8.5L928.2 8.5L920.0 8.5L911.8 8.5L903.5 8.5L895.2 8.5L887.0 8.5ZM1191.0 2.0L1222.0 2.0L1222.0 332.0L1191.0 332.0ZM1220.0 2.0L1405.0 2.0L1405.0 9.0L1220.0 9.0ZM1220.0 325.0L1405.0 325.0L1405.0 332.0L1220.0 332.0ZM1216.4 175.4L1220.5 168.3L1224.7 161.4L1229.2 154.9L1233.9 148.6L1238.8 142.7L1243.9 137.1L1249.2 131.7L1254.7 126.7L1260.4 121.9L1266.2 117.5L1272.3 113.3L1278.5 109.4L1284.9 105.8L1291.5 102.4L1298.3 99.4L1305.2 96.6L1312.2 94.1L1319.4 91.9L1326.7 89.9L1334.2 88.2L1341.8 86.8L1349.4 85.6L1357.2 84.7L1365.1 84.1L1373.0 83.7L1380.9 83.6L1381.1 98.6L1373.4 98.7L1365.9 98.9L1358.4 99.4L1351.1 100.0L1343.8 100.8L1336.7 101.8L1329.6 103.0L1322.6 104.4L1315.8 106.1L1309.1 108.0L1302.4 110.1L1295.9 112.5L1289.6 115.2L1283.3 118.1L1277.2 121.4L1271.3 124.9L1265.4 128.7L1259.8 132.9L1254.3 137.4L1249.0 142.2L1243.9 147.3L1239.0 152.8L1234.3 158.6L1229.9 164.8L1225.6 171.4L1221.6 178.4ZM1452.0 2.0L1452.0 44.5L1452.0 87.0L1452.0 129.5L1452.0 172.0L1452.0 214.5L1452.0 257.0L1452.0 299.5L1452.0 342.0L1452.0 345.1L1452.2 348.0L1452.4 350.8L1452.8 353.5L1453.2 356.1L1453.7 358.5L1454.3 360.7L1455.0 362.9L1455.8 364.8L1456.6 366.7L1457.5 368.4L1458.5 369.9L1459.5 371.4L1460.6 372.7L1461.7 373.9L1462.9 374.9L1464.1 375.9L1465.3 376.8L1466.7 377.6L1468.1 378.3L1469.5 379.0L1471.1 379.6L1472.7 380.2L1474.5 380.7L1476.3 381.2L1478.4 381.7L1475.6 394.3L1473.2 393.8L1470.7 393.1L1468.3 392.2L1466.1 391.2L1463.9 390.1L1461.8 388.8L1459.9 387.4L1458.1 385.9L1456.4 384.3L1454.8 382.5L1453.4 380.6L1452.1 378.7L1451.0 376.6L1450.0 374.5L1449.1 372.3L1448.3 370.0L1447.6 367.6L1447.0 365.1L1446.5 362.6L1446.1 359.9L1445.7 357.2L1445.4 354.4L1445.2 351.4L1445.1 348.4L1445.0 345.3L1445.0 342.0L1445.0 299.5L1445.0 257.0L1445.0 214.5L1445.0 172.0L1445.0 129.5L1445.0 87.0L1445.0 44.5L1445.0 2.0ZM1448.0 2.0L1459.1 2.0L1462.9 3.9L1475.7 11.1L1488.4 18.9L1501.0 27.5L1513.6 36.8L1526.0 46.8L1538.3 57.5L1550.5 68.9L1562.6 81.1L1574.4 94.0L1586.1 107.6L1597.6 122.0L1608.8 137.1L1619.7 152.9L1630.4 169.4L1640.7 186.7L1650.7 204.7L1660.3 223.5L1669.5 242.9L1678.4 263.1L1686.7 284.0L1694.6 305.5L1702.1 327.8L1709.0 350.7L1715.3 374.3L1719.5 392.0L1687.7 392.0L1685.3 381.8L1679.4 358.9L1673.2 336.6L1666.5 314.9L1659.5 293.9L1652.2 273.5L1644.5 253.7L1636.5 234.5L1628.1 216.0L1619.5 198.1L1610.5 180.9L1601.3 164.4L1591.7 148.4L1581.9 133.2L1571.8 118.7L1561.4 104.8L1550.8 91.6L1539.9 79.1L1528.8 67.4L1517.5 56.4L1506.0 46.1L1494.3 36.6L1482.4 27.9L1470.3 19.9L1458.1 12.8L1445.7 6.5ZM1693.2 3.4L1695.7 4.2L1698.3 5.4L1700.8 6.7L1703.1 8.2L1705.3 9.9L1707.3 11.7L1709.2 13.7L1710.9 15.8L1712.4 18.0L1713.9 20.3L1715.2 22.7L1716.3 25.2L1717.3 27.8L1718.3 30.5L1719.1 33.2L1719.8 36.0L1720.4 38.9L1721.0 41.9L1721.4 44.9L1721.8 48.0L1722.2 51.1L1722.4 54.4L1722.6 57.7L1722.8 61.0L1722.9 64.4L1723.0 68.0L1723.0 108.5L1723.0 149.0L1723.0 189.5L1723.0 230.0L1723.0 270.5L1723.0 311.0L1723.0 351.5L1723.0 392.0L1716.0 392.0L1716.0 351.5L1716.0 311.0L1716.0 270.5L1716.0 230.0L1716.0 189.5L1716.0 149.0L1716.0 108.5L1716.0 68.0L1715.9 64.7L1715.7 61.4L1715.4 58.2L1715.0 55.1L1714.5 52.1L1714.0 49.2L1713.3 46.4L1712.6 43.8L1711.8 41.2L1710.9 38.8L1709.9 36.4L1708.9 34.2L1707.8 32.2L1706.6 30.3L1705.4 28.5L1704.1 26.8L1702.8 25.3L1701.5 23.9L1700.1 22.7L1698.7 21.5L1697.2 20.5L1695.7 19.5L1694.1 18.7L1692.5 18.0L1690.8 17.3L1688.8 16.6ZM2.0 472.0L33.0 472.0L33.0 862.0L2.0 862.0ZM102.0 472.0L102.0 514.5L102.0 557.0L102.0 599.5L102.0 642.0L102.0 684.5L102.0 727.0L102.0 769.5L102.0 812.0L102.0 815.3L101.9 818.4L101.7 821.5L101.5 824.4L101.2 827.2L100.8 830.0L100.3 832.6L99.8 835.2L99.1 837.7L98.4 840.1L97.5 842.4L96.5 844.6L95.4 846.7L94.2 848.8L92.9 850.7L91.4 852.6L89.8 854.3L88.1 856.0L86.2 857.5L84.2 858.9L82.2 860.1L80.0 861.2L77.7 862.2L75.3 863.1L72.8 863.8L70.4 864.3L67.6 851.7L69.7 851.2L71.6 850.7L73.3 850.2L75.0 849.6L76.6 849.0L78.1 848.3L79.6 847.6L80.9 846.7L82.3 845.8L83.5 844.9L84.8 843.8L85.9 842.6L87.1 841.3L88.1 839.8L89.1 838.3L90.1 836.6L91.0 834.8L91.8 832.8L92.5 830.7L93.1 828.4L93.7 826.0L94.2 823.5L94.5 820.8L94.8 818.0L94.9 815.1L95.0 812.0L95.0 769.5L95.0 727.0L95.0 684.5L95.0 642.0L95.0 599.5L95.0 557.0L95.0 514.5L95.0 472.0ZM98.0 472.0L106.4 472.0L109.9 474.6L118.8 481.8L127.6 489.6L136.2 498.0L144.7 506.9L153.1 516.4L161.3 526.3L169.4 536.8L177.3 547.8L185.1 559.3L192.7 571.3L200.1 583.8L207.4 596.7L214.4 610.0L221.3 623.8L227.9 637.9L234.3 652.5L240.5 667.5L246.5 682.8L252.2 698.5L257.7 714.4L263.0 730.8L267.9 747.4L272.6 764.3L277.0 781.4L280.0 794.0L250.3 794.0L248.9 788.2L244.8 771.4L240.6 754.9L236.3 738.5L231.8 722.5L227.1 706.7L222.3 691.2L217.4 676.0L212.2 661.2L206.9 646.7L201.4 632.5L195.8 618.7L189.9 605.3L183.8 592.4L177.6 579.8L171.2 567.7L164.5 556.1L157.7 545.0L150.6 534.3L143.3 524.2L135.8 514.7L128.1 505.7L120.2 497.3L112.0 489.6L103.7 482.5L95.0 476.0ZM260.4 794.0L274.5 758.7L291.2 716.7L308.0 674.7L324.7 632.7L341.5 590.7L358.2 548.7L375.0 506.7L388.8 472.0L396.4 472.0L381.5 509.3L364.8 551.3L348.0 593.3L331.3 635.3L314.5 677.3L297.8 719.3L281.0 761.3L268.0 794.0ZM387.0 472.0L418.0 472.0L418.0 862.0L387.0 862.0ZM563.0 472.0L572.0 472.0L723.0 862.0L689.0 862.0L554.0 512.0ZM569.6 472.0L557.6 499.2L543.5 531.2L529.4 563.2L515.4 595.3L501.3 627.3L487.2 659.3L473.1 691.3L459.0 723.3L455.4 731.8L452.4 740.1L449.9 748.3L448.0 756.3L446.5 764.1L445.6 771.7L445.1 779.1L445.2 786.2L445.6 793.1L446.5 799.7L447.8 806.0L449.5 811.9L451.6 817.6L454.0 822.8L456.8 827.8L459.9 832.3L463.3 836.4L467.0 840.2L471.0 843.5L475.3 846.4L479.8 848.9L484.5 851.0L489.5 852.6L494.7 853.7L500.2 854.4L505.9 854.5L512.8 854.0L519.4 852.7L525.7 850.7L531.7 847.9L537.5 844.5L543.0 840.5L548.4 835.9L553.5 830.7L558.4 825.1L563.1 819.0L567.6 812.5L571.9 805.7L576.0 798.6L579.9 791.3L583.6 783.8L587.1 776.2L590.5 768.6L593.8 761.0L596.8 753.4L599.8 746.0L602.6 738.7L605.3 731.7L607.9 724.9L610.4 718.5L612.9 712.4L615.3 706.8L617.0 703.2L618.7 699.9L620.4 696.6L622.2 693.4L624.0 690.2L625.9 687.2L627.8 684.2L629.8 681.3L631.8 678.5L633.9 675.7L636.0 673.0L638.1 670.4L640.3 667.8L642.5 665.3L644.8 662.8L647.0 660.3L649.3 657.9L651.7 655.6L654.1 653.3L656.5 651.0L658.9 648.8L661.3 646.6L663.8 644.5L666.3 642.4L668.7 640.3L671.3 638.2L680.7 649.8L678.2 651.9L675.6 653.9L673.0 655.9L670.4 657.8L667.8 659.7L665.3 661.6L662.7 663.5L660.2 665.4L657.6 667.3L655.1 669.3L652.6 671.2L650.1 673.2L647.7 675.2L645.3 677.3L642.9 679.4L640.6 681.6L638.3 683.9L636.1 686.3L633.9 688.8L631.8 691.4L629.8 694.0L627.8 696.8L625.9 699.7L624.1 702.8L622.3 706.0L620.7 709.2L618.4 714.7L616.1 720.7L613.6 727.1L611.1 733.9L608.5 740.9L605.8 748.3L602.9 755.8L599.9 763.5L596.8 771.3L593.5 779.1L590.1 786.9L586.4 794.6L582.5 802.2L578.5 809.6L574.2 816.7L569.6 823.6L564.8 830.2L559.6 836.3L554.2 842.0L548.4 847.2L542.3 851.8L535.8 855.7L528.9 858.9L521.7 861.3L514.0 862.9L506.1 863.5L499.5 863.3L493.2 862.5L487.2 861.2L481.3 859.2L475.8 856.8L470.6 853.8L465.8 850.3L461.2 846.3L457.1 841.9L453.3 837.1L449.9 831.9L447.0 826.4L444.4 820.4L442.3 814.2L440.5 807.7L439.3 800.8L438.5 793.7L438.1 786.4L438.2 778.8L438.8 771.0L439.9 763.0L441.5 754.9L443.5 746.5L446.2 738.0L449.3 729.4L453.0 720.7L467.2 688.7L481.3 656.7L495.5 624.7L509.6 592.7L523.8 560.8L538.0 528.8L552.1 496.8L563.1 472.0ZM751.0 472.0L751.0 514.5L751.0 557.0L751.0 599.5L751.0 642.0L751.0 684.5L751.0 727.0L751.0 769.5L751.0 812.0L751.0 815.1L751.2 818.0L751.4 820.8L751.8 823.5L752.2 826.1L752.7 828.5L753.3 830.7L754.0 832.9L754.8 834.8L755.6 836.7L756.5 838.4L757.5 839.9L758.5 841.4L759.6 842.7L760.7 843.9L761.9 844.9L763.1 845.9L764.3 846.8L765.7 847.6L767.1 848.3L768.5 849.0L770.1 849.6L771.7 850.2L773.5 850.7L775.3 851.2L777.4 851.7L774.6 864.3L772.2 863.8L769.7 863.1L767.3 862.2L765.1 861.2L762.9 860.1L760.8 858.8L758.9 857.4L757.1 855.9L755.4 854.3L753.8 852.5L752.4 850.6L751.1 848.7L750.0 846.6L749.0 844.5L748.1 842.3L747.3 840.0L746.6 837.6L746.0 835.1L745.5 832.6L745.1 829.9L744.7 827.2L744.4 824.4L744.2 821.4L744.1 818.4L744.0 815.3L744.0 812.0L744.0 769.5L744.0 727.0L744.0 684.5L744.0 642.0L744.0 599.5L744.0 557.0L744.0 514.5L744.0 472.0ZM747.0 472.0L758.1 472.0L761.9 473.9L774.7 481.1L787.4 488.9L800.0 497.5L812.6 506.8L825.0 516.8L837.3 527.5L849.5 538.9L861.6 551.1L873.4 564.0L885.1 577.6L896.6 592.0L907.8 607.1L918.7 622.9L929.4 639.4L939.7 656.7L949.7 674.7L959.3 693.5L968.5 712.9L977.4 733.1L985.7 754.0L993.6 775.5L1001.1 797.8L1008.0 820.7L1014.3 844.3L1018.5 862.0L986.7 862.0L984.3 851.8L978.4 828.9L972.2 806.6L965.5 784.9L958.5 763.9L951.2 743.5L943.5 723.7L935.5 704.5L927.1 686.0L918.5 668.1L909.5 650.9L900.3 634.4L890.7 618.4L880.9 603.2L870.8 588.7L860.4 574.8L849.8 561.6L838.9 549.1L827.8 537.4L816.5 526.4L805.0 516.1L793.3 506.6L781.4 497.9L769.3 489.9L757.1 482.8L744.7 476.5ZM992.2 473.4L994.7 474.2L997.3 475.4L999.8 476.7L1002.1 478.2L1004.3 479.9L1006.3 481.7L1008.2 483.7L1009.9 485.8L1011.4 488.0L1012.9 490.3L1014.2 492.7L1015.3 495.2L1016.3 497.8L1017.3 500.5L1018.1 503.2L1018.8 506.0L1019.4 508.9L1020.0 511.9L1020.4 514.9L1020.8 518.0L1021.2 521.1L1021.4 524.4L1021.6 527.7L1021.8 531.0L1021.9 534.4L1022.0 538.0L1022.0 578.5L1022.0 619.0L1022.0 659.5L1022.0 700.0L1022.0 740.5L1022.0 781.0L1022.0 821.5L1022.0 862.0L1015.0 862.0L1015.0 821.5L1015.0 781.0L1015.0 740.5L1015.0 700.0L1015.0 659.5L1015.0 619.0L1015.0 578.5L1015.0 538.0L1014.9 534.7L1014.7 531.4L1014.4 528.2L1014.0 525.1L1013.5 522.1L1013.0 519.2L1012.3 516.4L1011.6 513.8L1010.8 511.2L1009.9 508.8L1008.9 506.4L1007.9 504.2L1006.8 502.2L1005.6 500.3L1004.4 498.5L1003.1 496.8L1001.8 495.3L1000.5 493.9L999.1 492.7L997.7 491.5L996.2 490.5L994.7 489.5L993.1 488.7L991.5 488.0L989.8 487.3L987.8 486.6Z"/></svg></h1><p>Devoted album, releasing 1/1/27</p></div>
 </section>
 
 <section class="split devoted light" id="devoted" data-sky="1">
@@ -189,16 +185,15 @@ footer a{text-decoration:none;padding:.5rem 0}
     <p>Yarden Iman is a faith-based artist who uses her music to glorify The Heavenly Father and encourage others to choose a life rooted in Christ. Her message centers on surrender &amp; change and the understanding that our past doesn’t have to define our future.</p></div>
 </section>
 
-<section class="split watch light" id="watch" data-sky="3">
-  <div class="her mic"><img src="img/yarden-mic.webp" width="922" height="1366" alt="Yarden Iman singing into a studio microphone in a patterned head wrap"></div>
+<section class="split watch" id="watch" data-sky="3">
+  <div class="her mic"><img src="img/yarden-singing.webp" width="1300" height="1973" alt="Yarden Iman singing into a studio microphone in a patterned head wrap"></div>
   <div class="say"><h2>Watch</h2>
     <div id="stage"></div><ol class="reel" id="reel"></ol></div>
 </section>
 
-<section class="music light" id="music" data-sky="3"><h2>Music</h2><div class="grid" id="grid"></div></section>
+<section class="music" id="music" data-sky="4"><h2>Music</h2><div class="grid" id="grid"></div></section>
 
-<section class="close light" data-sky="3">
-  <b class="cloud near morning" aria-hidden="true"></b>
+<section class="close" data-sky="4">
   <div class="pair">
     <div><h2>Devoted Co</h2><p>Modest fits from Yarden’s own line.</p><a class="btn" href="https://www.instagram.com/devotedco__/">See the fits</a></div>
     <div><h2>Bookings</h2><p>Invite Yarden to sing at your event.</p><a class="btn" href="https://www.instagram.com/yardeniman/">Message Yarden</a></div>
@@ -242,15 +237,14 @@ show(0,false);
 
 $('#join').onsubmit=e=>{e.preventDefault();$('#note').textContent='Sign up opens when the site goes live.'};
 
-/* the light follows the page: morning, noon, sunset, night, and dawn at the end */
-const secs=$$('[data-sky]'),sky=$$('.sky i'),front=$$('.front i'),last=$('.close');
+/* the light follows the page: morning, noon, golden hour, then orange and white into pink */
+const secs=$$('[data-sky]'),sky=$$('.sky i'),front=$$('.front i');
 const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)};
 const set=(e,o)=>{e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
 function draw(){
   const H=innerHeight,top=secs.map(s=>s.getBoundingClientRect().top);
-  const o=[0,1,2,3].map(k=>k?ease((H*.78-top[secs.findIndex(s=>+s.dataset.sky===k)])/(H*.42)):1);
-  const dawn=1-ease((H*.9-last.getBoundingClientRect().top)/(H*.5));
-  for(let k=0;k<4;k++){const over=k<3?o[k+1]:0;set(sky[k],over>.996?0:o[k]);set(front[k],o[k]*(1-over)*(k===3?dawn:1))}
+  const o=[0,1,2,3,4].map(k=>k?ease((H*.78-top[secs.findIndex(s=>+s.dataset.sky===k)])/(H*.42)):1);
+  for(let k=0;k<5;k++){const over=k<4?o[k+1]:0;set(sky[k],over>.996?0:o[k]);set(front[k],o[k]*(1-over))}
 }
 let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);draw();
