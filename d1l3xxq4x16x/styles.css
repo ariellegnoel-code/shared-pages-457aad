@@ -188,11 +188,14 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('assets/hero-bg.webp?v=20261023a');
+  background-image: url('assets/hero-bg.webp?v=20261231d');
   background-size: cover;
   background-position: center 30%;
   animation: heroZoom 26s ease-in-out infinite alternate;
 }
+
+/* Phones show only the middle of the photo, so they get that strip at the same sharpness. */
+@media (max-width: 600px) and (max-aspect-ratio: 3/4) { .hero__bg { background-image: url('assets/hero-bg-phone.webp?v=20261231d'); } }
 
 @keyframes heroZoom {
   from { transform: scale(1); }
