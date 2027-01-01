@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231181631"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner · microdot.</title>
+<link rel="preload" href="fonts/anton-latin-2e308a05.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-3b51f6f1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<section class="about" style="min-height:62vh">
+  <img fetchpriority="high" src="assets/dj-fire.webp" alt="">
+  <div class="in reveal" style="padding-top:150px"><div class="eyebrow">Contact</div><h2 class="display">Partner with us</h2><p>Venues, brands, churches, festivals and cultural institutions: tell us what you want people to feel, and we will build the world around it.</p></div>
+</section>
+
+<section>
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="eyebrow c">Michael Noel</div>
+      <h3 style="margin:10px 0 14px">Founder, <span class="brand">microdot.</span> · Compass XR Studios</h3>
+      <p style="color:#cfcfcf;font-size:14px" id="mail"></p>
+      <p style="color:#cfcfcf;font-size:14px;margin-top:18px">Washington, DC · Los Angeles</p>
+      <div style="margin-top:26px"><a class="btn rd" href="sphere.html#mockup">Corporate event? Get a free sphere mockup</a></div>
+    </div>
+    <form class="form reveal" name="partner" method="POST" data-netlify="true" onsubmit="return sendForm(this,'Thank you. We will be in touch within one business day.')"><input type="hidden" name="form-name" value="partner">
+      <input name="first_name" placeholder="First name" required><input name="last_name" placeholder="Last name" required>
+      <input class="full" name="email" placeholder="Email" type="email" required>
+      <select class="full" name="interest"><option>I'm interested in…</option><option>microdot. Sphere for a corporate event</option><option>Frequenseers</option><option>Sacred Drum Circle</option><option>The Word (churches)</option><option>Descent Protocol</option><option>A custom world or installation</option></select>
+      <textarea class="full" name="message" placeholder="Message"></textarea>
+      <button class="btn cy full" style="padding:17px">Send</button>
+    </form>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>document.getElementById('mail').innerHTML='<a href="mailto:'+SITE.email+'">'+SITE.email+'</a>'</script>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231181631"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reels · microdot.</title>
+<link rel="preload" href="fonts/anton-latin-2e308a05.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-3b51f6f1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<section style="padding-top:150px">
+  <div class="head reveal"><div class="eyebrow">Experiences · Immersive · Sound · Vision</div><h2 class="display">Reels</h2><p>Hover to play. Click to watch with sound.</p></div>
+  <div class="wrap reels" id="reels"></div>
+</section>
+
+<script src="site.js"></script>
+<script>
+const REELS=[
+ {src:"assets/sphere-video-2.mp4",poster:"assets/sphere-live-performer-bioluminescence.webp",label:"microdot. Sphere · Live",big:true},
+ {src:"assets/hero-afrosphere.mp4",poster:"assets/afrosphere-goddess.webp",label:"Frequenseers"},
+ {src:"assets/cockpit.mp4",poster:"assets/cockpit-dj.webp",label:"Descent Protocol"},
+ {src:"assets/harbor.mp4",poster:"assets/harbor-liquid.webp",label:"National Harbor Sphere"},
+ {src:"",poster:"assets/drum-circle-drum.webp",label:"Sacred Drum Circle"},
+ {src:"",poster:"assets/the-word-sea-wide.webp",label:"The Word"}
+];
+REELS.forEach(r=>{const d=document.createElement('div');d.className='reel reveal in-view'+(r.big?' big':'');
+ d.innerHTML=(r.src?`<video src="${r.src}" poster="${r.poster}" muted loop playsinline preload="none"></video>`:`<img loading="lazy" decoding="async" src="${r.poster}" style="width:100%;height:100%;object-fit:cover">`)+`<div class="lab">${r.label}</div>`;
+ const v=d.querySelector('video');if(v){d.onmouseenter=()=>v.play();d.onmouseleave=()=>v.pause();d.onclick=()=>{v.muted=!v.muted;v.play()};if(r.big)v.autoplay=true,v.play()}
+ document.getElementById('reels').append(d)});
+</script>
+</body></html>

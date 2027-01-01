@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20261231181631"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>microdot. Sphere · Every angle is the front row</title>
+<link rel="preload" as="image" href="assets/sphere-bioluminescence-reef-atrium.webp" fetchpriority="high">
+<link rel="preload" href="fonts/anton-latin-2e308a05.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-3b51f6f1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<section class="hero">
+  <video class="bg" src="assets/sphere-video-2.mp4" poster="assets/sphere-bioluminescence-reef-atrium.webp" autoplay muted loop playsinline></video>
+  <div class="in">
+    <div class="eyebrow c">LED sphere experiences · Washington, DC · Los Angeles</div>
+    <h1 class="display" style="font-size:clamp(56px,7.4vw,110px)">Every angle is the front row.</h1>
+    <h2>Your brand in 360°, played live.</h2>
+    <p>A glowing LED sphere and an original microdot. world built around your logo, for galas, launches, kickoffs and trade show booths. It arrives, it runs all day, it leaves. You do nothing technical.</p>
+    <div class="cta"><a class="btn rd" href="#try">See your logo on the sphere</a><a class="btn" href="#packages">Packages</a></div>
+  </div>
+</section>
+
+<section id="try" style="background:#020506">
+  <div class="head reveal"><div class="eyebrow">Try it</div><h2 class="display">See your logo on the sphere. Right now.</h2><p>Drop in your logo, pick a world and spin it. This is a quick preview; we send a full rendered mockup within 48 hours, free.</p></div>
+  <div class="wrap try">
+    <div class="stage stage3d" id="stage3d"><div class="wname" id="wname"></div><div class="hint">Drag to spin the sphere</div></div>
+    <div class="stage" id="stageFlat" hidden><img loading="lazy" decoding="async" id="stageImg" alt=""><div class="logoLayer" id="logoLayer"><div class="demo">YOUR<br>LOGO</div></div></div>
+    <div class="panel">
+      <h3>Your preview</h3>
+      <div class="s">PNG or SVG works best. Nothing is uploaded until you ask for the full mockup.</div>
+      <label class="drop" id="drop">⬆&nbsp; Drop your logo here, or click to choose<input id="file" type="file" accept="image/*" hidden></label>
+      <div class="eyebrow c">Choose a world</div>
+      <div class="pick" id="pick"></div>
+      <a class="btn rd" href="#mockup" style="width:100%;text-align:center">Send me the full mockup</a>
+    </div>
+  </div>
+</section>
+
+<section id="worlds">
+  <div class="head reveal"><div class="eyebrow">Sphere worlds</div><h2 class="display">Worlds made for your event</h2><p>Original scenes by microdot., each with your brand built in. Or we design one from scratch around your theme.</p></div>
+  <div class="wrap wgrid" id="wgrid"></div>
+</section>
+
+<section id="packages" style="background:#020506">
+  <div class="head reveal"><div class="eyebrow">Packages</div><h2 class="display">Three ways to bring the sphere</h2><p>Delivery, setup, an on site technician and teardown are included in every package.</p></div>
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="pk"><img loading="lazy" decoding="async" id="pkImg" src="" alt=""><div><div class="eyebrow c" id="pkFor"></div><div class="price" id="pkPrice"></div><ul id="pkList"></ul><a class="btn rd" href="#mockup">Hold a date</a></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="head reveal"><div class="eyebrow">How it works</div><h2 class="display">From hello to showtime</h2></div>
+  <div class="wrap steps">
+    <div class="step reveal"><div class="n">01</div><h3>Send your logo</h3><p>Get a free mockup of your brand on the sphere within 48 hours.</p></div>
+    <div class="step reveal"><div class="n">02</div><h3>Pick your world</h3><p>Choose a microdot. world or have one built around your theme.</p></div>
+    <div class="step reveal"><div class="n">03</div><h3>We bring the show</h3><p>Delivery, setup, an on site technician, and live visuals if you want them.</p></div>
+    <div class="step reveal"><div class="n">04</div><h3>Guests film it</h3><p>Every angle is the front row, so it ends up on every phone in the room.</p></div>
+  </div>
+</section>
+
+<section class="bloom">
+  <img loading="lazy" decoding="async" src="assets/monument-light.webp" alt="">
+  <div class="in reveal">
+    <span class="badge">Cherry Blossom 100 · Mar 20 to Apr 11, 2027</span>
+    <h2 class="display">Spring in DC, in 360°.</h2>
+    <p style="color:#e6e6e6">2027 is the National Cherry Blossom Festival's 100th year. Capital Bloom and Monument Light were made for it: hold a date for your spring reception, gala or activation now.</p>
+    <div class="cta"><a class="btn rd" href="#mockup">Hold a spring date</a></div>
+  </div>
+</section>
+
+<section class="about" style="min-height:560px">
+  <img loading="lazy" decoding="async" src="assets/harbor-moon.webp" alt="">
+  <div class="in reveal"><div class="eyebrow">The vision</div><h2 class="display">Start with a rented sphere. Grow into a landmark.</h2><p>Every event moves microdot. closer to a permanent sphere at National Harbor.</p></div>
+</section>
+
+<section id="mockup" style="background:#020506">
+  <div class="head reveal"><div class="eyebrow">Free mockup</div><h2 class="display">Get your free mockup</h2><p>Tell us about your event. We reply within one business day and send your mockup within 48 hours.</p></div>
+  <div class="wrap">
+    <form class="form" name="mockup-request" method="POST" enctype="multipart/form-data" data-netlify="true" onsubmit="return sendForm(this,'Thank you. Your mockup request is in.')"><input type="hidden" name="form-name" value="mockup-request">
+      <input name="name" placeholder="Your name" required><input name="company" placeholder="Company" required>
+      <input name="email" placeholder="Work email" type="email" required><input name="date" type="date">
+      <select name="city"><option>Washington, DC area</option><option>Los Angeles</option><option>Somewhere else</option></select>
+      <select name="package"><option>Package: not sure yet</option><option>Hero</option><option>Live</option><option>World</option></select>
+      <label class="drop full" style="margin:0">⬆&nbsp; Attach your logo<input name="logo" type="file" hidden></label>
+      <button class="btn rd full" style="padding:17px">Request my free mockup</button>
+    </form>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="sphere3d.js"></script>
+<script>
+const $=s=>document.querySelector(s);let cur=SPHERE_WORLDS[0];
+SPHERE_WORLDS.forEach(w=>{const b=document.createElement('button');b.textContent=w.name;b.onclick=()=>setW(w);$('#pick').append(b);
+ const d=document.createElement('div');d.className='wc reveal in-view';d.innerHTML=`<img loading="lazy" decoding="async" src="${w.img}" alt=""><span class="k">${w.k}</span><div class="t"><b>${w.name}</b><span>${w.blurb}</span></div>`;d.onclick=()=>{setW(w);location.hash='try'};$('#wgrid').append(d)});
+const S3=MicrodotSphere($('#stage3d'));if(!S3){$('#stage3d').hidden=true;$('#stageFlat').hidden=false}else S3.setLogo(logoCanvasFromText('YOUR\nLOGO'));
+function setW(w){cur=w;if(!S3)$('#stageImg').src=w.img;if(S3){S3.setWorld(w.tex);$('#wname').innerHTML='<small>'+w.k+'</small>'+w.name};[...$('#pick').children].forEach(b=>b.classList.toggle('on',b.textContent===w.name));const L=$('#logoLayer'),[x,y,s]=w.c;L.style.left=x+'%';L.style.top=y+'%';L.style.width=s+'%';L.style.height=s*.38+'%'}
+setW(cur);
+function load(f){if(!f)return;const r=new FileReader();r.onload=()=>knock(r.result);r.readAsDataURL(f)}
+$('#file').onchange=e=>load(e.target.files[0]);
+['dragover','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();if(ev==='drop')load(e.dataTransfer.files[0])}));
+function knock(src){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const r=d.data[i],g=d.data[i+1],b=d.data[i+2];if(r>235&&g>235&&b>235){d.data[i+3]=0}else{const l=(r+g+b)/3;d.data[i]=d.data[i+1]=d.data[i+2]=255;d.data[i+3]=Math.min(255,d.data[i+3]*(1-l/400)+80)}}x.putImageData(d,0,0);$('#logoLayer').innerHTML='<img src="'+c.toDataURL()+'">';if(S3)S3.setLogo(logoCanvasFromImage(c));toast('Your logo is on the sphere. Spin it, then try another world.')};im.src=src}
+PACKAGES.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.id;b.onclick=()=>setP(i);$('#tabs').append(b)});
+function setP(i){const p=PACKAGES[i];[...$('#tabs').children].forEach((b,k)=>b.classList.toggle('on',k===i));$('#pkImg').src=p.img;$('#pkFor').textContent=p.for;$('#pkPrice').innerHTML=p.price+' <small>'+p.unit+'</small>';$('#pkList').innerHTML=p.items.map(t=>'<li>'+t+'</li>').join('')}
+setP(0);
+</script>
+</body></html>
