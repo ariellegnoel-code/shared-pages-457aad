@@ -578,7 +578,7 @@ a { color: inherit; }
 }
 
 .philanthropy__more { margin-top: 56px; }
-@media (max-width: 420px) { .philanthropy__more { padding-left: 14px; padding-right: 14px; } }
+@media (max-width: 420px) { .philanthropy__more { padding-left: 14px; padding-right: 14px; letter-spacing: 0.16em; } }
 
 .philanthropy__note {
   margin-top: 46px;
