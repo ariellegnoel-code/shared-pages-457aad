@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101014135">
+<head><meta name="robots" content="noindex,nofollow"><meta name="preview" content="20270101014355">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yarden Iman</title>
@@ -89,7 +89,8 @@ section{position:relative;padding:clamp(6rem,17vh,11rem) var(--pad)}
 .center>.say{max-width:46rem}
 .center p{font-size:clamp(1.3rem,1.9vw,1.65rem);line-height:1.55;margin-top:1.75rem;text-wrap:pretty}
 
-.watch>.say{width:min(46vw,42rem)}
+.watch>.say{max-width:78rem;margin:0 auto}
+@media(min-width:900px){.watch>.say{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:3.5rem;align-items:center}.watch h2{grid-column:1/-1}}
 .screen{position:relative;aspect-ratio:16/9;margin-top:2rem;border-radius:14px;overflow:hidden;background:#060b18;width:100%;border:0;padding:0;display:block;cursor:pointer;color:#fff}
 .screen img,.screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .screen .go{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
@@ -129,7 +130,7 @@ footer a{text-decoration:none;padding:.5rem 0}
   header nav{gap:clamp(1rem,5vw,2rem);font-size:.875rem;letter-spacing:.08em}
   header nav:last-child{display:none}
   .split{display:block;min-height:0;padding-top:0}
-  .split>.say,.hero>.say,.devoted>.say,.watch>.say{width:100%;max-width:34rem;margin:-4.5rem auto 0}
+  .split>.say,.hero>.say,.devoted>.say{width:100%;max-width:34rem;margin:-4.5rem auto 0}
   .her,.beach,.mic{position:relative;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));height:min(124vw,72svh);--b:linear-gradient(#000 78%,transparent 98%)}
   .her.left{left:auto}
   .pink img{top:3%}
@@ -139,7 +140,7 @@ footer a{text-decoration:none;padding:.5rem 0}
   .hero>.say{width:min(64vw,38svh);margin-top:-2.5rem}
   .devoted>.say{margin-top:-3rem}
   .about>.say{margin-top:-1.75rem}
-  .watch>.say{margin-top:1rem}
+  .watch>.say{max-width:34rem}
   .wisp{--t:1300px;--s:46s;height:347px}.far{--t:1200px;--s:66s;height:60vh}.near{--t:800px;--s:30s;height:24vh}
   .music .grid{grid-template-columns:1fr 1fr;margin-top:2rem}
   .pair{grid-template-columns:1fr}
@@ -186,8 +187,7 @@ footer a{text-decoration:none;padding:.5rem 0}
   </div>
 </section>
 
-<section class="split watch" id="watch" data-sky="2">
-  <div class="her mic"><img src="img/yarden-singing.webp" width="1300" height="1973" alt="Yarden Iman singing into a studio microphone in a patterned head wrap"></div>
+<section class="watch" id="watch" data-sky="2">
   <div class="say"><h2>Watch</h2>
     <div id="stage"></div><ol class="reel" id="reel"></ol></div>
 </section>
