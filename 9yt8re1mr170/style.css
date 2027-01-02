@@ -142,6 +142,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
   .links .marks { gap: 62px; }
   .lead { font-size: inherit; }
   .words { margin-top: 1.6em; }
-  .foot { padding: 0 24px 44px; }
+  .foot { padding: 0 24px 44px; gap: 30px; }
   .plain { padding-top: 84px; }
 }
