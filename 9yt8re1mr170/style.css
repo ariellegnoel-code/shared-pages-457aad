@@ -145,3 +145,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
   .foot { padding: 0 24px 44px; gap: 30px; }
   .plain { padding-top: 84px; }
 }
+
+/* on a computer the photo starts where the name starts, whatever the window's shape (the same sum as .title). The photo's size and the space beside it are as they were */
+@media (min-width: 861px) {
+  .about { --name: min(38vw, 74vh); grid-template-columns: calc((100vw - 224px) * 4 / 11) minmax(0, 1fr); padding-left: calc(27.25vw - var(--name) / 2); }
+}
