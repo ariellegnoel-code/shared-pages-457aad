@@ -11,16 +11,17 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
 
-/* ---------- OPENING SCREEN: the name, the A, and nothing else ---------- */
-.open { --w: min(42vw, 64vh); --h: calc(var(--w) * 1.0254); --name: min(38vw, 74vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
-.a { position: absolute; right: 9vw; top: 50%; transform: translateY(-50%); width: var(--w); }
+/* ---------- OPENING SCREEN: the A in the center, the menu, and nothing else (Arielle, 2027-01-02) ---------- */
+.open { --w: min(78vw, 74vh); position: relative; height: 100vh; height: 100svh; min-height: 320px; overflow: hidden; }
+/* the letter's own middle, not its picture's, sits on the middle of the screen: it is 1.58% of the picture right of it and .05% below */
+.a { position: absolute; left: 50%; top: 50%; transform: translate(-51.58%, -50.05%); width: var(--w); }
 .a img { width: 100%; }
 .a canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 nav { position: absolute; z-index: 2; top: 0; left: 0; display: flex; gap: 36px; padding: 40px 64px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 nav a { text-decoration: none; padding: 6px 0; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-/* the name and its line sit together in the open space left of the A, never lower than its foot. 27.25vw and .196 are the middle of the circle Arielle drew */
-.title { position: absolute; z-index: 2; left: calc(27.25vw - var(--name) / 2); top: calc(50% + var(--h) * .196); transform: translateY(-50%); }
+/* ---------- SECOND SCREEN: the name and its line, alone in the middle ---------- */
+.second { --name: min(38vw, 74vh); display: flex; align-items: center; justify-content: center; min-height: 100vh; min-height: 100svh; }
 .title h1 svg { display: block; width: var(--name); height: auto; overflow: visible; }
 .title p { margin-top: 26px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 
@@ -76,9 +77,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 }
 @media (max-width: 860px) {
   nav { padding: 24px; gap: 20px; font-size: 11px; letter-spacing: .26em; }
-  .open { --w: min(78vw, 50vh); --name: min(86vw, 55vh); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .a { position: relative; right: auto; top: auto; transform: none; }
-  .title { position: relative; left: auto; top: 7.5svh; transform: none; margin-top: 10px; text-align: center; }
+  .open { --w: min(86vw, 62vh); }
+  .second { --name: min(86vw, 55vh); text-align: center; }
   .title p { margin-top: 20px; margin-right: -.26em; font-size: 11px; letter-spacing: .26em; }
   .about { display: block; padding: 90px 24px 0; }
   .about .photo { position: static; margin-bottom: 44px; }
@@ -103,9 +103,12 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 
 /* ---------- NEXT ROUND: a little more life (Arielle, 2027-01-01) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* the name is written from left to right while the flowers open, then its line */
-  .js .title h1 svg { animation: write 2.3s .75s cubic-bezier(.45,.05,.3,1) both; }
-  .js .title p { animation: arrive 1.4s 2.5s ease-out both; }
+  /* the name is written from left to right when its screen comes into view, then its line */
+  .js .title.ease { opacity: 1; transform: none; }
+  .js .title h1 svg { clip-path: inset(-5% 100% -5% -2%); }
+  .js .title p { opacity: 0; }
+  .js .title.in h1 svg { animation: write 2.3s .25s cubic-bezier(.45,.05,.3,1) both; }
+  .js .title.in p { animation: arrive 1.4s 2s ease-out both; }
   /* the portrait settles into its frame */
   .js .photo { overflow: hidden; }
   .js .photo img { transform: scale(1.07); transition: transform 2.8s cubic-bezier(.22,.61,.36,1); }
@@ -146,7 +149,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
   .plain { padding-top: 84px; }
 }
 
-/* on a computer the photo starts where the name starts, whatever the window's shape (the same sum as .title). The photo's size and the space beside it are as they were */
+/* on a computer the photo starts here, whatever the window's shape: the place Arielle set on 2027-01-01, when the name stood above it. The photo's size and the space beside it are as they were */
 @media (min-width: 861px) {
   .about { --name: min(38vw, 74vh); grid-template-columns: calc((100vw - 224px) * 4 / 11) minmax(0, 1fr); padding-left: calc(27.25vw - var(--name) / 2); }
 }
