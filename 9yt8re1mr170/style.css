@@ -1,0 +1,115 @@
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600-caps.woff2) format("woff2"); font-display: swap; } /* capitals only */
+:root { --font: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.night { --page: #17110d; --text: #F4F0E8; --soft: #b3a594; --line: #43372e; --accent: #d9b9a8; --logo: #fff;  }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.75 var(--font); }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; font-weight: 400; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+
+/* ---------- OPENING SCREEN: the name, the A, and nothing else ---------- */
+.open { --w: min(42vw, 64vh); --h: calc(var(--w) * 1.0254); --name: min(38vw, 74vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.a { position: absolute; right: 9vw; top: 50%; transform: translateY(-50%); width: var(--w); }
+.a img { width: 100%; }
+.a canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+nav { position: absolute; z-index: 2; top: 0; left: 0; display: flex; gap: 36px; padding: 40px 64px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
+nav a { text-decoration: none; padding: 6px 0; }
+nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+/* the name and its line sit together in the open space left of the A, never lower than its foot. 27.25vw and .196 are the middle of the circle Arielle drew */
+.title { position: absolute; z-index: 2; left: calc(27.25vw - var(--name) / 2); top: calc(50% + var(--h) * .196); transform: translateY(-50%); }
+.title h1 svg { display: block; width: var(--name); height: auto; overflow: visible; }
+.title p { margin-top: 26px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
+
+/* ---------- ABOUT ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px 96px; padding: 140px 64px 0; }
+.about .photo { position: sticky; top: 64px; align-self: start; }
+.about .photo img { width: 100%; }
+.lead { font-size: clamp(22px, 2.05vw, 30px); line-height: 1.45; letter-spacing: -.01em; text-wrap: pretty; }
+.words { max-width: 620px; margin-top: 56px; }
+.words p { text-wrap: pretty; }
+.words p + p { margin-top: 1.6em; }
+.words a { text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.words a:hover { text-decoration-color: currentColor; }
+
+/* ---------- VENTURES AND FOLLOW: only logos ---------- */
+.label { margin-bottom: 72px; text-align: center; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; color: var(--soft); }
+.links { padding: 200px 64px 0; color: var(--logo); }
+.links ul { display: flex; align-items: center; }
+.links svg { display: block; width: auto; fill: currentColor; }
+.links a { display: block; text-decoration: none; transition: opacity .5s; }
+.links a:hover { opacity: .55; }
+.links .marks { justify-content: space-between; gap: 48px; }
+.goshen svg { height: 30px; }
+.wyld svg { height: 15px; }
+.godwave svg { height: 25px; }
+.invitational { font: 600 16px/1 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; }
+.links.follow { padding-top: 170px; }
+.follow .label { margin-bottom: 52px; }
+.links .icons { justify-content: center; gap: 88px; }
+.icons a { display: grid; justify-items: center; gap: 16px; min-width: 76px; font-size: 14px; line-height: 1.4; }
+.icons svg { height: 26px; }
+
+/* ---------- INQUIRIES ---------- */
+.touch { padding: 170px 64px 160px; }
+.touch .label { margin-bottom: 52px; }
+.touch form { max-width: 520px; margin: 0 auto; }
+.touch label { display: block; font-size: 14px; }
+.touch label + label { margin-top: 36px; }
+.touch i { font-style: normal; color: var(--soft); }
+.touch label input, .touch textarea { display: block; width: 100%; padding: 10px 0 12px; border: 0; border-bottom: 1px solid var(--soft); border-radius: 0; background: none; color: inherit; font: 400 17px/1.5 var(--font); -webkit-appearance: none; appearance: none; }
+.touch textarea { min-height: 96px; resize: vertical; }
+.touch label input:focus, .touch textarea:focus { outline: 0; border-color: var(--logo); box-shadow: 0 1px 0 var(--logo); }
+.touch input:-webkit-autofill { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 99px var(--page) inset; }
+.touch .trap { position: absolute; left: -9999px; }
+.touch button { display: block; margin: 44px auto 0; padding: 15px 44px; border: 1px solid var(--soft); border-radius: 0; background: none; color: var(--logo); font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; cursor: pointer; transition: background .4s, color .4s; }
+.touch button:hover, .touch button:focus-visible { background: var(--logo); color: var(--page); outline: 0; }
+.touch button:disabled { opacity: .5; cursor: default; }
+.touch [role=status] { min-height: 1.75em; margin-top: 24px; text-align: center; font-size: 15px; }
+
+/* ---------- PHONE AND SMALL TABLET ---------- */
+@media (max-width: 1180px) {
+  .links .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 48px; justify-items: center; }
+}
+@media (max-width: 860px) {
+  nav { padding: 24px; gap: 20px; font-size: 11px; letter-spacing: .26em; }
+  .open { --w: min(78vw, 50vh); --name: min(86vw, 55vh); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .a { position: relative; right: auto; top: auto; transform: none; }
+  .title { position: relative; left: auto; top: 7.5svh; transform: none; margin-top: 10px; text-align: center; }
+  .title p { margin-top: 20px; margin-right: -.26em; font-size: 11px; letter-spacing: .26em; }
+  .about { display: block; padding: 90px 24px 0; }
+  .about .photo { position: static; margin-bottom: 44px; }
+  .lead { font-size: 22px; }
+  .words { margin-top: 36px; }
+  .label { margin-bottom: 56px; font-size: 11px; letter-spacing: .26em; text-indent: .26em; }
+  .links { padding: 130px 24px 0; }
+  .links.follow { padding-top: 120px; }
+  .touch { padding: 120px 24px 110px; }
+}
+@media (max-width: 620px) {
+  .links .marks { grid-template-columns: 1fr; gap: 58px; }
+  .links .icons { gap: 0; justify-content: space-between; max-width: 320px; margin-left: auto; margin-right: auto; }
+}
+
+/* ---------- WORDS FADE IN ONCE ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .ease { opacity: 0; transform: translateY(14px); }
+  .js .ease.in { opacity: 1; transform: none; transition: opacity 1.6s cubic-bezier(.22,.61,.36,1), transform 1.6s cubic-bezier(.22,.61,.36,1); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .links a { transition: none; } }
+
+/* ---------- NEXT ROUND: a little more life (Arielle, 2027-01-01) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* the name is written from left to right while the flowers open, then its line */
+  .js .title h1 svg { animation: write 2.3s .75s cubic-bezier(.45,.05,.3,1) both; }
+  .js .title p { animation: arrive 1.4s 2.5s ease-out both; }
+  /* the portrait settles into its frame */
+  .js .photo { overflow: hidden; }
+  .js .photo img { transform: scale(1.07); transition: transform 2.8s cubic-bezier(.22,.61,.36,1); }
+  .js .photo.in img { transform: none; }
+}
+@keyframes write { from { clip-path: inset(-5% 100% -5% -2%); opacity: .2; } to { clip-path: inset(-5% -2% -5% -2%); opacity: 1; } }
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
