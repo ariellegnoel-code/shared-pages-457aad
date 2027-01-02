@@ -1,0 +1,58 @@
+/* Arielle's mockup, 2027-01-01, on top of Gary's live files: a cue to touch, and new lettering and color for "The New Earth" and the description. */
+@font-face{font-family:Cormorant;src:url(cormorant-500.woff2)format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:Marcellus;src:url(marcellus-400.woff2)format("woff2");font-display:block}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2)format("woff2");font-weight:400 700;font-display:block}
+
+/* ---- the cue ---- */
+main:not(.awake){cursor:pointer}
+#touch{--breath:0;position:absolute;left:50%;top:74dvh;translate:-50% -44px;z-index:1;display:grid;justify-items:center;gap:14px;width:240px;padding:0;
+  color:#fff;font:var(--label);letter-spacing:var(--label-space);text-shadow:0 0 14px #000,0 0 5px #000,0 1px 2px #000;opacity:0;transition:opacity .5s}
+#touch:before{content:"";position:absolute;z-index:-1;inset:-34px -20px -38px;background:radial-gradient(closest-side,#000000b8,#00000080 50%,#0000)}
+.ring{position:relative;width:88px;height:88px;display:grid;place-items:center}
+.ring:before,.ring:after{content:"";position:absolute;inset:0;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#ffc24a,#ff6a4d,#ff4f93,#9a62ff,#3f8dff,#25d3cf,#ffc24a);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ring:before{scale:calc(.8 + .2*var(--breath));filter:drop-shadow(0 0 calc(4px + 10px*var(--breath)) #ffb25ccc)}
+.ring:after{padding:1.5px;scale:calc(.8 + 1.1*var(--breath));opacity:calc(.75*(1 - var(--breath)))}
+.ring i{width:16px;height:16px;border-radius:50%;background:#fff;scale:calc(.7 + .5*var(--breath));box-shadow:0 0 18px 4px #ffd27a}
+.lit:not(.awake) #touch{opacity:1;transition:opacity 1.4s .9s}
+.awake #touch{visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+main:not(.awake) #open{visibility:hidden;opacity:0}
+
+/* ---- the words ---- */
+main{font-family:var(--say)}
+#open,form button{font:var(--label);letter-spacing:var(--label-space);height:54px;padding:0 28px}
+h2{font:var(--head);letter-spacing:var(--head-space);color:var(--head-ink);text-wrap:balance}
+article{gap:0}
+article p,article p+p{font:var(--body);letter-spacing:var(--body-space,0);color:var(--ink-day);max-width:var(--measure);text-wrap:balance}
+article h2+p{margin-top:clamp(20px,3.4vh,34px)}
+article p+p{margin-top:clamp(16px,2.6vh,26px);color:var(--soft,var(--ink-day))}
+form{margin-top:clamp(20px,3.4vh,36px)}
+form button{margin:0;border-color:var(--line)}
+form button:is(:hover,:focus-visible){--ink:var(--hover-ink);background:var(--hover)}
+article a{color:var(--soft,var(--ink-day));margin-top:clamp(6px,1.6vh,16px)}
+article a:is(:hover,:focus-visible){color:var(--ink-day)}
+.whole{white-space:nowrap}
+@media(orientation:landscape){#touch{top:79dvh}}
+@media(max-height:550px){#touch{top:70dvh;scale:.72}.look-1 article{padding-top:16px}h2{font-size:34px}}
+
+/* 1. Night Sky: the view lifts from the Earth into the open sky above the sunrise. Ivory and sunrise gold. */
+.look-1{--say:Cormorant,Georgia,serif;--label:500 21px/1 Cormorant,Georgia,serif;--label-space:.02em;
+  --head:500 clamp(50px,7vw,104px)/1 Cormorant,Georgia,serif;--head-space:-.02em;--head-ink:#ffdc97;
+  --body:500 clamp(25px,2.35vw,35px)/1.32 Cormorant,Georgia,serif;--measure:31ch;
+  --ink-day:#fff6e8;--soft:#f0e3dc;--line:#ffdc97b0;--hover:#ffdc97;--hover-ink:#150a2e;--morning:linear-gradient(#0a0620,#2a0f45 60%,#a4492f)}
+.look-1 article{position:relative;align-content:start;padding-top:max(28px,13vh);padding-bottom:72px}
+.look-1 article a{position:absolute;bottom:14px;margin:0;text-shadow:0 0 8px #0a0620,0 0 3px #0a0620}
+@media(max-height:720px){.look-1 article{padding-bottom:16px}.look-1 article a{position:static;margin-top:4px}}
+.look-1 dialog[open]{background:linear-gradient(#070418d9,#0a0524b8 52%,#0a052400 84%)}
+
+/* 2. First Light: a soft pearl dawn. Deep blue letters, cut like Roman stone. */
+.look-2{--say:Marcellus,Georgia,serif;--label:400 18px/1 Marcellus,Georgia,serif;--label-space:.02em;
+  --head:400 clamp(42px,6vw,88px)/1.05 Marcellus,Georgia,serif;--head-space:-.015em;--head-ink:#1b2a63;
+  --body:400 clamp(21px,1.95vw,29px)/1.45 Marcellus,Georgia,serif;--measure:33ch;
+  --ink-day:#1b2a63;--soft:#34407a;--line:#1b2a6399;--hover:#1b2a63;--hover-ink:#fff;--morning:radial-gradient(90% 90% at 50% 50%,#fffdf6,#fdebd6 45%,#efdde6 72%,#c4d5ef)}
+
+/* 3. One Voice: the same plain, strong letters as the name, white over a deep dusk. */
+.look-3{--say:"Instrument Sans",Helvetica Neue,Arial,sans-serif;--label:600 16px/1 "Instrument Sans",Helvetica Neue,Arial,sans-serif;--label-space:.01em;
+  --head:700 clamp(41px,6.4vw,96px)/1 "Instrument Sans",Helvetica Neue,Arial,sans-serif;--head-space:-.005em;--head-ink:#fff;
+  --body:400 clamp(20px,1.8vw,27px)/1.45 "Instrument Sans",Helvetica Neue,Arial,sans-serif;--measure:34ch;
+  --ink-day:#fff;--soft:#ffe3d8;--line:#ffffffa6;--hover:#fff;--hover-ink:#2a1150;--morning:linear-gradient(#0b0a2c,#2b1257 42%,#7a2358 74%,#c9502f)}
