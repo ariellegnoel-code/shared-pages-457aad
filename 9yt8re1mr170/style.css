@@ -1,5 +1,4 @@
 @font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600-caps.woff2) format("woff2"); font-display: swap; } /* capitals only */
-@font-face { font-family: "Gallery Serif"; font-weight: 400; src: url(fonts/gallery-serif-400.woff) format("woff"); font-display: swap; } /* the bio only */
 :root { --font: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .night { --page: #17110d; --text: #F4F0E8; --soft: #b3a594; --line: #43372e; --accent: #d9b9a8; --logo: #fff;  }
 
@@ -32,12 +31,12 @@ html { scroll-snap-type: y mandatory; }
 .title p { margin-top: 26px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 
 /* ---------- THIRD SCREEN: the gallery. The portrait hangs in the center, the bio is its description on both sides ---------- */
-.gallery { display: grid; grid-template-columns: minmax(0, 21.5em) min(60vh, 42vw) minmax(0, 21.5em); column-gap: clamp(40px, 5vw, 96px); align-content: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 56px 64px; font: 400 clamp(14px, .95vw, 17px)/1.5 "Gallery Serif", "Hoefler Text", Georgia, serif; }
+.gallery { display: grid; grid-template-columns: minmax(0, 21.5em) min(60vh, 42vw) minmax(0, 21.5em); column-gap: clamp(40px, 5vw, 96px); align-content: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 56px 64px; font: 400 clamp(14px, .95vw, 17px)/1.5 var(--font); }
 .photo { grid-column: 2; grid-row: 1; align-self: start; }
 .photo img { width: 100%; }
 .left { grid-column: 1; grid-row: 1; }
 .right { grid-column: 3; grid-row: 1; }
-.bio { margin-top: -.38em; } /* the first line's capitals meet the top of the picture */
+.bio { margin-top: -.4em; } /* the first line's capitals meet the top of the picture */
 .bio p { text-wrap: pretty; }
 .bio p + p { margin-top: 1.5em; }
 .bio a { text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
