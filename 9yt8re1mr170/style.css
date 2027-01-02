@@ -1,4 +1,5 @@
 @font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600-caps.woff2) format("woff2"); font-display: swap; } /* capitals only */
+@font-face { font-family: "Gallery Serif"; font-weight: 400; src: url(fonts/gallery-serif-400.woff) format("woff"); font-display: swap; } /* the bio only */
 :root { --font: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .night { --page: #17110d; --text: #F4F0E8; --soft: #b3a594; --line: #43372e; --accent: #d9b9a8; --logo: #fff;  }
 
@@ -20,22 +21,27 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
 nav { position: absolute; z-index: 2; top: 0; left: 0; display: flex; gap: 36px; padding: 40px 64px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 nav a { text-decoration: none; padding: 6px 0; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-/* ---------- SECOND SCREEN: the name, its line, and the portrait under them like an album cover, all one width (Arielle, 2027-01-02) ---------- */
-.about { --name: min(38vw, 60vh); }
-.second { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 48px 24px; }
-.photo { width: var(--name); margin-top: 48px; }
-.photo img { width: 100%; }
+/* ---------- EACH SCREEN LOCKS as it arrives, and a flick cannot skip one: the same as truthinthewyld.org (Arielle, 2027-01-02) ---------- */
+html { scroll-snap-type: y mandatory; }
+.open, .second, .gallery, .rest { scroll-snap-align: start; scroll-snap-stop: always; }
+.rest { scroll-margin-bottom: 200px; } /* from Ventures down the page scrolls freely; the margin takes in the foot */
+
+/* ---------- SECOND SCREEN: the name and its line, alone ---------- */
+.second { --name: min(38vw, 60vh); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 48px 24px; }
 .title h1 svg { display: block; width: var(--name); height: auto; overflow: visible; }
 .title p { margin-top: 26px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 
-/* ---------- THE BIO, under the portrait ---------- */
-.bio { width: max(var(--name), 520px); max-width: calc(100% - 48px); margin: 72px auto 0; }
-.lead { font-size: clamp(22px, 2.05vw, 30px); line-height: 1.45; letter-spacing: -.01em; text-wrap: pretty; }
-.words { margin-top: 56px; }
-.words p { text-wrap: pretty; }
-.words p + p { margin-top: 1.6em; }
-.words a { text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.words a:hover { text-decoration-color: currentColor; }
+/* ---------- THIRD SCREEN: the gallery. The portrait hangs in the center, the bio is its description on both sides ---------- */
+.gallery { display: grid; grid-template-columns: minmax(0, 21.5em) min(66vh, 42vw) minmax(0, 21.5em); column-gap: clamp(40px, 5vw, 96px); align-content: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 56px 64px; font: 400 clamp(14px, .95vw, 17px)/1.5 "Gallery Serif", "Hoefler Text", Georgia, serif; }
+.photo { grid-column: 2; grid-row: 1; align-self: start; }
+.photo img { width: 100%; }
+.left { grid-column: 1; grid-row: 1; }
+.right { grid-column: 3; grid-row: 1; }
+.bio { margin-top: -.38em; } /* the first line's capitals meet the top of the picture */
+.bio p { text-wrap: pretty; }
+.bio p + p { margin-top: 1.5em; }
+.bio a { text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.bio a:hover { text-decoration-color: currentColor; }
 
 /* ---------- VENTURES AND FOLLOW: only logos ---------- */
 .label { margin-bottom: 72px; text-align: center; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; color: var(--soft); }
@@ -74,18 +80,22 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 
 /* ---------- PHONE AND SMALL TABLET ---------- */
 @media (max-width: 1180px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 23em)); gap: 48px 56px; font-size: 15px; }
+  .photo { grid-column: 1 / -1; justify-self: center; width: min(56vh, 60vw); }
+  .left { grid-column: 1; grid-row: 2; }
+  .right { grid-column: 2; grid-row: 2; }
   .links .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 48px; justify-items: center; }
 }
 @media (max-width: 860px) {
   nav { padding: 24px; gap: 20px; font-size: 11px; letter-spacing: .26em; }
   .open { --w: min(86vw, 62vh); }
-  .about { --name: min(86vw, 55vh); }
+  .second { --name: min(86vw, 55vh); }
   .title { text-align: center; }
-  .photo { margin-top: 40px; }
-  .bio { width: 86vw; max-width: 620px; margin-top: 20px; }
+  .gallery { display: block; padding: 72px 7vw 90px; }
+  .photo { width: min(86vw, 62vh); margin: 0 auto 44px; }
+  .bio { max-width: 520px; margin: 0 auto; }
+  .right { margin-top: 1.5em; }
   .title p { margin-top: 20px; margin-right: -.26em; font-size: 11px; letter-spacing: .26em; }
-  .lead { font-size: 22px; }
-  .words { margin-top: 36px; }
   .label { margin-bottom: 56px; font-size: 11px; letter-spacing: .26em; text-indent: .26em; }
   .links { padding: 130px 24px 0; }
   .links.follow { padding-top: 120px; }
@@ -115,15 +125,13 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
   .js .photo { overflow: hidden; }
   .js .photo img { transform: scale(1.07); transition: transform 2.8s cubic-bezier(.22,.61,.36,1); }
   .js .photo.in img { transform: none; }
+  /* then its description */
+  .js .bio.in { transition-delay: .5s; }
 }
 @keyframes write { from { clip-path: inset(-5% 100% -5% -2%); opacity: .2; } to { clip-path: inset(-5% -2% -5% -2%); opacity: 1; } }
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 /* the name in ivory: Arielle's pick, 2027-01-01. Its line and the rest of the page keep their color */
 .title h1 { color: #EFE3CC; }
-
-/* the bio is one size from the first word to the last */
-.lead { font-size: inherit; line-height: inherit; letter-spacing: normal; }
-.words { margin-top: 1.6em; }
 
 /* Ventures: one under the other, in Arielle's order. A new one is one more line in the list */
 .links .marks { display: flex; flex-direction: column; justify-content: flex-start; gap: 76px; }
@@ -145,8 +153,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .plain .back { margin-top: 56px; }
 @media (max-width: 860px) {
   .links .marks { gap: 62px; }
-  .lead { font-size: inherit; }
-  .words { margin-top: 1.6em; }
   .foot { padding: 0 24px 44px; gap: 30px; }
   .plain { padding-top: 84px; }
 }
