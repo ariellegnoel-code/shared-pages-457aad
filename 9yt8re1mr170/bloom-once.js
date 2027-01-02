@@ -55,7 +55,7 @@
       }
       function go() { if (!turn && seen && !document.hidden) { last = performance.now(); turn = requestAnimationFrame(frame); } }
       function say() { button.textContent = on ? 'Pause motion' : 'Play motion'; }
-      if (button) { button.hidden = false; say(); button.addEventListener('click', function () { on = !on; try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} say(); go(); }); }
+      if (button) { button.hidden = false; say(); button.addEventListener('click', function () { on = !on; try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} say(); if (!on && !seen) { level = 0; g.clearRect(0, 0, w, h); } go(); }); } // paused from the foot of the page: already still when they scroll back up
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; go(); }).observe(box);
       document.addEventListener('visibilitychange', go); go();
     }
