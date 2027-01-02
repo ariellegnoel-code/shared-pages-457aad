@@ -2,6 +2,9 @@
 @font-face{font-family:Cormorant;src:url(cormorant-500.woff2)format("woff2");font-weight:500;font-display:block}
 @font-face{font-family:Marcellus;src:url(marcellus-400.woff2)format("woff2");font-display:block}
 @font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2)format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:Inter;src:url(inter.woff2)format("woff2");font-weight:300 600;font-display:block}
+@font-face{font-family:"Mona Sans Wide";src:url(mona-sans-wide.woff2)format("woff2");font-weight:300 600;font-stretch:125%;font-display:block}
+@font-face{font-family:Gloock;src:url(gloock-400.woff2)format("woff2");font-display:block}
 
 /* ---- the cue ---- */
 main:not(.awake){cursor:pointer}
@@ -56,3 +59,18 @@ article a:is(:hover,:focus-visible){color:var(--ink-day)}
   --head:700 clamp(41px,6.4vw,96px)/1 "Instrument Sans",Helvetica Neue,Arial,sans-serif;--head-space:-.005em;--head-ink:#fff;
   --body:400 clamp(20px,1.8vw,27px)/1.45 "Instrument Sans",Helvetica Neue,Arial,sans-serif;--measure:34ch;
   --ink-day:#fff;--soft:#ffe3d8;--line:#ffffffa6;--hover:#fff;--hover-ink:#2a1150;--morning:linear-gradient(#0b0a2c,#2b1257 42%,#7a2358 74%,#c9502f)}
+
+/* ---- Night Sky, new lettering only (Arielle, 2027-01-01: "I like night sky, however I also need the font to change"). Colors, sky and words stay. ---- */
+.type-house,.type-cover{--say:Inter,Helvetica Neue,Arial,sans-serif;--label:500 17px/1 Inter,Helvetica Neue,Arial,sans-serif;--label-space:0;
+  --body:400 clamp(20px,1.75vw,26px)/1.5 Inter,Helvetica Neue,Arial,sans-serif;--body-space:-.011em;--measure:35ch}
+/* a. House: GodWave's own title lettering, the one on the invitations, over the golf site's Inter */
+.type-house{--head:400 0/1 Inter,sans-serif}
+.type-house h2{width:min(710px,max(48vw,min(82vw,420px)));aspect-ratio:6178/910;font-size:0;background:var(--head-ink);-webkit-mask:url(the-new-earth.svg) center/contain no-repeat;mask:url(the-new-earth.svg) center/contain no-repeat}
+/* b. Wide: a broad modern sans, kin to the GODWAVE name */
+.type-wide{--say:"Mona Sans Wide",Helvetica Neue,Arial,sans-serif;--label:500 16px/1 "Mona Sans Wide",Helvetica Neue,Arial,sans-serif;--label-space:0;
+  --head:500 clamp(36px,5.5vw,86px)/1.02 "Mona Sans Wide",Helvetica Neue,Arial,sans-serif;--head-space:-.008em;
+  --body:400 clamp(18px,1.6vw,24px)/1.5 "Mona Sans Wide",Helvetica Neue,Arial,sans-serif;--body-space:.005em;--measure:34ch}
+.type-wide,.type-wide :is(h2,p,button,a,span){font-stretch:125%}
+/* c. Cover: a full, upright magazine-cover serif over Inter */
+.type-cover{--head:400 clamp(44px,6.9vw,104px)/1 Gloock,Georgia,serif;--head-space:-.01em}
+@media(max-height:550px){.type-house h2{width:250px}.type-wide h2{font-size:30px}[class*=type-] article{padding:14px 24px 8px}[class*=type-] :is(h2+p,p+p,form){margin-top:10px}}
