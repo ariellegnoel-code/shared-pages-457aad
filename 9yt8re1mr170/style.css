@@ -32,7 +32,7 @@ html { scroll-snap-type: y mandatory; }
 .title p { margin-top: 26px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 
 /* ---------- THIRD SCREEN: the gallery. The portrait hangs in the center, the bio is its description on both sides ---------- */
-.gallery { display: grid; grid-template-columns: minmax(0, 21.5em) min(66vh, 42vw) minmax(0, 21.5em); column-gap: clamp(40px, 5vw, 96px); align-content: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 56px 64px; font: 400 clamp(14px, .95vw, 17px)/1.5 "Gallery Serif", "Hoefler Text", Georgia, serif; }
+.gallery { display: grid; grid-template-columns: minmax(0, 21.5em) min(60vh, 42vw) minmax(0, 21.5em); column-gap: clamp(40px, 5vw, 96px); align-content: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 56px 64px; font: 400 clamp(14px, .95vw, 17px)/1.5 "Gallery Serif", "Hoefler Text", Georgia, serif; }
 .photo { grid-column: 2; grid-row: 1; align-self: start; }
 .photo img { width: 100%; }
 .left { grid-column: 1; grid-row: 1; }
