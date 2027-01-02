@@ -1,5 +1,5 @@
 /* The A blooms once: one rose opens alone, then the flowers around it, until the letter is whole.
-   After that a light breeze crosses it now and then: each flower stirs a little and settles back.
+   After that a gentle wind keeps rustling through it, settling and rising again.
    Without JavaScript, or when the visitor asks for less motion, the finished A is simply there. */
 (function () {
   var box = document.querySelector('.a'), img = box.querySelector('img'), L = window.LETTER;
@@ -37,25 +37,27 @@
       if (t > end - .9) img.style.opacity = Math.min(1, (t - end + .9) / .9);
       if (t < end) requestAnimationFrame(step); else { img.style.opacity = ''; breeze(); }
     });
-    /* the breeze: the same flowers, drawn over the finished letter, turning by a few degrees from left to right */
+    /* the wind: the same flowers, drawn over the finished letter. It rustles from left to right, settles almost to nothing, then rises again.
+       It rests while nobody can see it, and the Pause motion button in the footer lets it die down and stop. */
     function breeze() {
-      var CROSS = 2.2, STIR = 2.6, REST = 7, seen = true, wait = 1400, W2 = [.8, 1, .65];
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(box);
-      (function next() {
-        setTimeout(function () {
-          if (!seen || document.hidden) { g.clearRect(0, 0, w, h); return next(); }
-          var g0 = 0;
-          requestAnimationFrame(function gust(now) {
-            g0 = g0 || now; var t = (now - g0) / 1000; g.clearRect(0, 0, w, h);
-            F.forEach(function (f, n) {
-              var q = (t - (f.x / w) * CROSS - f.s * .5) / STIR; if (q <= 0 || q >= 1) return;
-              var e = Math.sin(Math.PI * q), a = e * e * Math.sin(q * 9) * .1 * W2[n % 3];
-              g.save(); g.globalAlpha = Math.min(1, e * 4); g.translate(f.x + e * e * f.r * .05, f.y); g.rotate(a); g.drawImage(f.pic, -f.r, -f.r, f.r * 2, f.r * 2); g.restore();
-            });
-            if (t < CROSS + STIR + .6) requestAnimationFrame(gust); else { g.clearRect(0, 0, w, h); next(); }
-          });
-        }, wait); wait = REST * 1000;
-      })();
+      var GUST = 11, CALM = .1, clock = 0, last = 0, level = 0, seen = true, turn = 0, button = document.querySelector('.motion');
+      var on = true; try { on = localStorage.getItem('motion') !== 'off'; } catch (e) {}
+      function frame(now) {
+        var dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; level += ((on ? 1 : 0) - level) * Math.min(1, dt * 1.5);
+        g.clearRect(0, 0, w, h); turn = 0;
+        if (!on && level < .01) return;
+        F.forEach(function (f, n) {
+          var t = clock - f.x / w * 1.7 - f.y / h * .4, p = Math.sin(Math.PI * t / GUST), wind = level * (CALM + (1 - CALM) * p * p * (.82 + .18 * Math.sin(t * .41)));
+          var a = wind * (.052 * Math.sin(t * 1.9 + f.s * 6.3) + .03 * Math.sin(t * 3.1 + n * 1.7));
+          g.save(); g.translate(f.x + wind * f.r * .045 * (1 + Math.sin(t * 1.3 + n)), f.y); g.rotate(a); g.drawImage(f.pic, -f.r, -f.r, f.r * 2, f.r * 2); g.restore();
+        });
+        if (seen && !document.hidden) turn = requestAnimationFrame(frame);
+      }
+      function go() { if (!turn && seen && !document.hidden) { last = performance.now(); turn = requestAnimationFrame(frame); } }
+      function say() { button.textContent = on ? 'Pause motion' : 'Play motion'; }
+      if (button) { button.hidden = false; say(); button.addEventListener('click', function () { on = !on; try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} say(); go(); }); }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; go(); }).observe(box);
+      document.addEventListener('visibilitychange', go); go();
     }
   }
   first.onload = ready; first.onerror = function () { img.style.opacity = ''; }; first.src = at[4];

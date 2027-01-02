@@ -115,3 +115,33 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 /* the name in ivory: Arielle's pick, 2027-01-01. Its line and the rest of the page keep their color */
 .title h1 { color: #EFE3CC; }
+
+/* the bio is one size from the first word to the last */
+.lead { max-width: 620px; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.words { margin-top: 1.6em; }
+
+/* Ventures: one under the other, in Arielle's order. A new one is one more line in the list */
+.links .marks { display: flex; flex-direction: column; justify-content: flex-start; gap: 76px; }
+
+/* ---------- FOOT OF THE PAGE ---------- */
+.foot { display: flex; justify-content: center; align-items: center; gap: 44px; padding: 0 64px 56px; font: 400 14px/1.6 var(--font); color: var(--soft); }
+.foot a, .foot button { min-height: 24px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.foot a:hover, .foot button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.foot button:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+.skip { position: absolute; z-index: 3; left: 64px; top: -80px; padding: 10px 16px; background: var(--text); color: var(--page); }
+.skip:focus { top: 16px; }
+
+/* ---------- THE ACCESSIBILITY PAGE ---------- */
+.plain { max-width: 620px; margin: 0 auto; padding: 120px 24px 110px; }
+.plain h1, .plain h2 { font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
+.plain h1 { margin-bottom: 44px; }
+.plain h2 { margin: 52px 0 18px; color: var(--soft); }
+.plain li { margin: 0 0 10px 1.1em; list-style: disc; }
+.plain .back { margin-top: 56px; }
+@media (max-width: 860px) {
+  .links .marks { gap: 62px; }
+  .lead { font-size: inherit; }
+  .words { margin-top: 1.6em; }
+  .foot { padding: 0 24px 44px; }
+  .plain { padding-top: 84px; }
+}
