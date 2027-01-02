@@ -113,3 +113,5 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 }
 @keyframes write { from { clip-path: inset(-5% 100% -5% -2%); opacity: .2; } to { clip-path: inset(-5% -2% -5% -2%); opacity: 1; } }
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+/* the name in ivory: Arielle's pick, 2027-01-01. Its line and the rest of the page keep their color */
+.title h1 { color: #EFE3CC; }
