@@ -20,17 +20,18 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
 nav { position: absolute; z-index: 2; top: 0; left: 0; display: flex; gap: 36px; padding: 40px 64px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 nav a { text-decoration: none; padding: 6px 0; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-/* ---------- SECOND SCREEN: the name and its line, alone in the middle ---------- */
-.second { --name: min(38vw, 74vh); display: flex; align-items: center; justify-content: center; min-height: 100vh; min-height: 100svh; }
+/* ---------- SECOND SCREEN: the name, its line, and the portrait under them like an album cover, all one width (Arielle, 2027-01-02) ---------- */
+.about { --name: min(38vw, 60vh); }
+.second { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 48px 24px; }
+.photo { width: var(--name); margin-top: 48px; }
+.photo img { width: 100%; }
 .title h1 svg { display: block; width: var(--name); height: auto; overflow: visible; }
 .title p { margin-top: 26px; font: 600 13px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
 
-/* ---------- ABOUT ---------- */
-.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px 96px; padding: 140px 64px 0; }
-.about .photo { position: sticky; top: 64px; align-self: start; }
-.about .photo img { width: 100%; }
+/* ---------- THE BIO, under the portrait ---------- */
+.bio { width: max(var(--name), 520px); max-width: calc(100% - 48px); margin: 72px auto 0; }
 .lead { font-size: clamp(22px, 2.05vw, 30px); line-height: 1.45; letter-spacing: -.01em; text-wrap: pretty; }
-.words { max-width: 620px; margin-top: 56px; }
+.words { margin-top: 56px; }
 .words p { text-wrap: pretty; }
 .words p + p { margin-top: 1.6em; }
 .words a { text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 5px; }
@@ -54,7 +55,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .icons a { display: grid; justify-items: center; gap: 16px; min-width: 76px; font-size: 14px; line-height: 1.4; }
 .icons svg { height: 26px; }
 
-/* ---------- INQUIRIES ---------- */
+/* ---------- BOOKINGS ---------- */
 .touch { padding: 170px 64px 160px; }
 .touch .label { margin-bottom: 52px; }
 .touch form { max-width: 520px; margin: 0 auto; }
@@ -78,10 +79,11 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 @media (max-width: 860px) {
   nav { padding: 24px; gap: 20px; font-size: 11px; letter-spacing: .26em; }
   .open { --w: min(86vw, 62vh); }
-  .second { --name: min(86vw, 55vh); text-align: center; }
+  .about { --name: min(86vw, 55vh); }
+  .title { text-align: center; }
+  .photo { margin-top: 40px; }
+  .bio { width: 86vw; max-width: 620px; margin-top: 20px; }
   .title p { margin-top: 20px; margin-right: -.26em; font-size: 11px; letter-spacing: .26em; }
-  .about { display: block; padding: 90px 24px 0; }
-  .about .photo { position: static; margin-bottom: 44px; }
   .lead { font-size: 22px; }
   .words { margin-top: 36px; }
   .label { margin-bottom: 56px; font-size: 11px; letter-spacing: .26em; text-indent: .26em; }
@@ -120,7 +122,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .title h1 { color: #EFE3CC; }
 
 /* the bio is one size from the first word to the last */
-.lead { max-width: 620px; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.lead { font-size: inherit; line-height: inherit; letter-spacing: normal; }
 .words { margin-top: 1.6em; }
 
 /* Ventures: one under the other, in Arielle's order. A new one is one more line in the list */
@@ -149,7 +151,3 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
   .plain { padding-top: 84px; }
 }
 
-/* on a computer the photo starts here, whatever the window's shape: the place Arielle set on 2027-01-01, when the name stood above it. The photo's size and the space beside it are as they were */
-@media (min-width: 861px) {
-  .about { --name: min(38vw, 74vh); grid-template-columns: calc((100vw - 224px) * 4 / 11) minmax(0, 1fr); padding-left: calc(27.25vw - var(--name) / 2); }
-}
